@@ -1142,12 +1142,12 @@ a.mat-dl:hover { color: var(--accent); background: var(--accent-soft); }
 .mat-ch { display: inline-block; min-width: 2.2em; margin-right: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mat-week-files { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 
-/* Exam weeks: no files, just a marker row */
+/* Exam weeks: a marker row, optionally with one chip per past exam (newest first) */
 .mat-week.is-exam { background: color-mix(in srgb, var(--c-thesis) 5%, var(--surface)); }
 .mat-week.is-exam .mat-week-no { color: var(--c-thesis); }
 .mat-exam {
   display: inline-flex; align-items: center; gap: 8px; min-height: 32px;
-  font-size: 0.86rem; font-weight: 600; color: var(--c-thesis);
+  font-size: 0.86rem; font-weight: 600; color: var(--c-thesis); white-space: nowrap;
 }
 .mat-exam .i { width: 15px; height: 15px; }
 .mat-chip {
