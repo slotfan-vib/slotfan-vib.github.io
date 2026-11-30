@@ -48,7 +48,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=20261125a" />
+  <link rel="stylesheet" href="style.css?v=20261130a" />
   <script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -109,7 +109,7 @@
       <ul class="page-stats" aria-label="Teaching at a glance">
         <li><span class="page-stat-n" data-stat="current">4</span><span class="page-stat-l">Current courses</span></li>
         <li><span class="page-stat-n" data-stat="courses">10</span><span class="page-stat-l">Courses taught</span></li>
-        <li><span class="page-stat-n" data-stat="pdfs">47</span><span class="page-stat-l">PDF documents</span></li>
+        <li><span class="page-stat-n" data-stat="pdfs">49</span><span class="page-stat-l">PDF documents</span></li>
       </ul>
       <nav class="course-jump" aria-label="Jump to course materials">
         <span class="course-jump-label">Materials</span>
@@ -248,9 +248,18 @@
                     </div>
                   </div>
                 </li>
+                <!-- Past exams: one chip per term, newest first (file: midterm-<term>-<year>-solutions.pdf) -->
                 <li class="mat-week is-exam">
                   <span class="mat-week-no">W08</span>
-                  <div class="mat-week-body"><span class="mat-exam"><svg class="i" aria-hidden="true"><use href="#i-exam"/></svg>Midterm Exam</span></div>
+                  <div class="mat-week-body">
+                    <div class="mat-topic">
+                      <span class="mat-exam"><svg class="i" aria-hidden="true"><use href="#i-exam"/></svg>Midterm Exam</span>
+                      <span class="mat-week-files">
+                        <a class="mat-chip k-exam" href="TeachingMaterials/ME331/midterm-fall-2026-solutions.pdf" target="_blank" rel="noopener" data-pdf data-title="Midterm Exam · Fall 2026 (with solutions)"><svg class="i" aria-hidden="true"><use href="#i-exam"/></svg>Fall 2026</a>
+                        <a class="mat-chip k-exam" href="TeachingMaterials/ME331/midterm-fall-2025-solutions.pdf" target="_blank" rel="noopener" data-pdf data-title="Midterm Exam · Fall 2025 (with solutions)"><svg class="i" aria-hidden="true"><use href="#i-exam"/></svg>Fall 2025</a>
+                      </span>
+                    </div>
+                  </div>
                 </li>
               </ol>
             </section>
@@ -801,7 +810,7 @@
     </div>
   </dialog>
 
-  <script src="teaching.js?v=20261125a" defer></script>
-  <script src="site.js?v=20261125a" defer></script>
+  <script src="teaching.js?v=20261130a" defer></script>
+  <script src="site.js?v=20261130a" defer></script>
 </body>
 </html>

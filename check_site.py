@@ -171,8 +171,8 @@ if years != sorted(years, reverse=True):
 # ---------------------------------------------------------------- teaching PDFs
 for f in glob.glob("TeachingMaterials/**/*.pdf", recursive=True):
     base = os.path.basename(f)
-    if not re.fullmatch(r"(syllabus|exam-archive|review-problems|(lecture|recitation|homework)\d\d(-[a-z0-9]+)*)\.pdf", base):
-        warn(f"{f}: name does not follow lectureNN-topic.pdf / recitationNN-topic.pdf / syllabus.pdf")
+    if not re.fullmatch(r"(syllabus|exam-archive|review-problems|(lecture|recitation|homework)\d\d(-[a-z0-9]+)*|(midterm|final)\d?-(fall|spring|summer)-\d{4}(-solutions)?)\.pdf", base):
+        warn(f"{f}: name does not follow lectureNN-topic.pdf / recitationNN-topic.pdf / midterm-fall-2026-solutions.pdf / syllabus.pdf")
     if os.path.getsize(f) > 8_000_000:
         warn(f"{f}: {os.path.getsize(f) // 1_000_000} MB (try compressing)")
 for img in glob.glob("newsimages/*") + glob.glob("PublicationPage/*") + glob.glob("ResearchPage/*"):
