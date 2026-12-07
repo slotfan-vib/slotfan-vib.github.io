@@ -27,6 +27,15 @@
     "image": "newsimages/InverseCS-MSSP-2026.png",
     "doi": "https://doi.org/10.1016/j.ymssp.2026.114766"
   },
+  {
+    "type": "Conference",
+    "title": "Inverse Design of Phononic Sandwich Composites Using a 3D Spectral Element Model and Physics-Aware Surrogates",
+    "authors": "Abi, A., Soltanabadi Farshi, S., Lotfan, S., Bediz, B.",
+    "cite": "17th World Congress on Computational Mechanics and 10th ECCOMAS Congress (WCCM-ECCOMAS 2026), Computational Modelling and Optimization of Metamaterials and Phononic Structures, Munich, Germany, 19–24 July 2026.",
+    "abstract": "A three-dimensional spectral-element Bloch model is developed for the dispersion analysis and inverse design of a phononic sandwich composite. A reduced-width formulation suppresses torsional branches while preserving the flexural response and is used to analyze 300 feasible geometries. Eight latent sparse variational Gaussian processes combine symbolic descriptors, automatic relevance determination and differentiable sorting to reproduce the first eight ordered dispersion curves. Coupling the selected surrogate with signed minimal distance and differential evolution yields designs for eight targets from 400 to 5000 Hz. Dense-grid three-dimensional analyses confirm that every target lies inside the verified flexural gap.",
+    "image": "newsimages/Phononic-WCCM-2026.png",
+    "doi": "https://doi.org/10.23967/wccm.2026.149"
+  },
     {
     "type": "Journal",
     "title": "Nonlinear vibrations and modal interactions in rotating pre-twisted blades with thickness and chord variations using high-fidelity models with DICFs and PA",
