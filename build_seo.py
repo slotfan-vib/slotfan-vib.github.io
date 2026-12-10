@@ -36,7 +36,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261130a"
+ASSET_V = "20261210a"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -289,7 +289,9 @@ def build_paper_page(pub, slug, related=(), project=None):
   <meta property="og:image" content="{SITE}/{esc(pub.get('image',''))}" />
   <meta property="og:site_name" content="Saeed Lotfan" />
 
-  <link rel="icon" href="../favicon.png" type="image/png" />
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
   <script>(function(){{try{{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
