@@ -68,6 +68,9 @@ Read this file first, then make the edit in its source and finish with the two c
   add it to `PROJECTS` and `STATIC_PAGES` in `build_seo.py`. Run `build_seo.py`.
 - **A lecture PDF:** compress it, name it like the others (e.g. `lecture07-topic-words.pdf`) in the course
   folder, and copy one row in that course on `teaching.html`. Run `build_seo.py`.
+- **Lecture notes indexed in Google Scholar:** add an entry to `LECTURE_NOTES` in `build_seo.py` (title,
+  author "Last, First", date `YYYY/MM/DD`, report number like "ME 664 Lecture Notes, Week 8", PDF path).
+  Run `build_seo.py`; it writes `notes/<slug>.html` with the `citation_*` tags and adds it to the sitemap.
 - **A past exam:** compress it, name it `midterm-<term>-<year>-solutions.pdf` (e.g. `midterm-fall-2025-solutions.pdf`;
   `final-…` for finals) in the course folder, and add one chip to that exam's row on `teaching.html`
   (newest first, label "Fall 2025", `data-title="Midterm Exam · Fall 2025 (with solutions)"`). Run `build_seo.py`.
