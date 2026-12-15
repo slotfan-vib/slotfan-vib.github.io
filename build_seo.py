@@ -90,6 +90,16 @@ LECTURE_NOTES = [
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture08-harmonic-balance-fundamentals.pdf",
     },
+    {
+        "slug": "me664-week09-computational-harmonic-balance",
+        "title": "Computational Harmonic Balance",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/15",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 9",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture09-computational-harmonic-balance.pdf",
+    },
 ]
 
 STOPWORDS = set("""a an and the of in on for with to by from using based via under
