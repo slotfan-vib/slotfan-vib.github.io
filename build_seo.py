@@ -7,7 +7,10 @@ Produces / updates:
                           + the project links used by the cards (from PROJECTS)
   * papers/<slug>.html -> one landing page per paper (Highwire citation_* meta
                           tags + ScholarlyArticle JSON-LD, for Scholar / AI tools)
-  * sitemap.xml        -> every page including the per-paper landing pages
+  * notes/<slug>.html  -> one landing page per lecture note listed in
+                          LECTURE_NOTES (Highwire citation_* tags with
+                          citation_pdf_url, for Google Scholar)
+  * sitemap.xml        -> every page including the per-paper and note pages
   * robots.txt         -> crawler policy (AI crawlers welcomed) + sitemap pointer
   * every top-level page -> ?v=ASSET_V on style.css / site.js / teaching.js, and
                           the numbers written in the HTML (home tiles, Research,
@@ -72,6 +75,22 @@ PROJECTS = {
         "years": "2023–2025",
     },
 }
+
+# Lecture notes indexed in Google Scholar. Each gets a landing page
+# notes/<slug>.html carrying the citation_* tags Scholar reads; the PDF itself
+# stays in TeachingMaterials/ and its row on teaching.html is unchanged.
+LECTURE_NOTES = [
+    {
+        "slug": "me664-week08-harmonic-balance-fundamentals",
+        "title": "Harmonic Balance Fundamentals",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/10",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 8",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture08-harmonic-balance-fundamentals.pdf",
+    },
+]
 
 STOPWORDS = set("""a an and the of in on for with to by from using based via under
 including its their into toward towards new study analysis approach model models
@@ -339,6 +358,117 @@ def build_paper_page(pub, slug, related=(), project=None):
       <p>{esc(pub['abstract'])}</p>
 
       <p><a class="news-link" href="{esc(source)}" target="_blank" rel="noopener noreferrer">Read paper <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>{project_html}{related_html}
+    </article>
+  </main>
+
+  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <script src="../site.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+
+
+def build_note_page(note):
+    title = note["title"]
+    url = f"{SITE}/notes/{note['slug']}.html"
+    pdf_url = f"{SITE}/{note['pdf']}"
+    meta = [f'<meta name="citation_title" content="{esc(title)}">']
+    for a in note["authors"]:
+        meta.append(f'<meta name="citation_author" content="{esc(a)}">')
+    meta += [
+        f'<meta name="citation_publication_date" content="{esc(note["date"])}">',
+        f'<meta name="citation_technical_report_institution" content="{esc(note["institution"])}">',
+        f'<meta name="citation_technical_report_number" content="{esc(note["number"])}">',
+        f'<meta name="citation_pdf_url" content="{esc(pdf_url)}">',
+    ]
+    citation_meta = "\n  ".join(meta)
+    year = note["date"][:4]
+    desc = f"{title}: {note['number']}, {note['course']}, {note['institution']} ({year})."
+    shown_authors = ", ".join(" ".join(reversed(a.split(", ", 1))) for a in note["authors"])
+
+    def author_node(name):
+        node = {"@type": "Person", "name": " ".join(reversed(name.split(", ", 1)))}
+        if ORCID and name.lower().startswith("lotfan"):
+            node["url"] = f"{SITE}/"
+            node["identifier"] = f"https://orcid.org/{ORCID}"
+            node["sameAs"] = f"https://orcid.org/{ORCID}"
+        return node
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Report",
+        "name": title,
+        "headline": title,
+        "author": [author_node(a) for a in note["authors"]],
+        "reportNumber": note["number"],
+        "datePublished": note["date"].replace("/", "-"),
+        "publisher": {"@type": "CollegeOrUniversity", "name": note["institution"]},
+        "learningResourceType": "Lecture notes",
+        "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": pdf_url},
+        "url": url,
+    }
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)} | {esc(note['number'])} | Saeed Lotfan</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="author" content="Saeed Lotfan" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="{url}" />
+
+  {citation_meta}
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:site_name" content="Saeed Lotfan" />
+
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
+  <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
+  <script>(function(){{try{{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+
+  <script type="application/ld+json">
+  {json.dumps(jsonld, ensure_ascii=False, indent=2)}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="nav-brand" href="../index.html">Saeed&nbsp;Lotfan <span class="brand-tag">Vibrations Lab</span></a>
+    <div class="nav-links" id="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../teaching.html">Teaching</a>
+      <a href="../people.html">People</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+    <article class="publication-detail">
+      <p><a href="../teaching.html">&larr; Teaching</a></p>
+      <h1>{esc(title)}</h1>
+      <p class="pub-authors">{esc(shown_authors)}</p>
+      <p class="pub-cite"><em>{esc(note['number'])}, {esc(note['course'])}, {esc(note['institution'])}, {esc(year)}.</em></p>
+
+      <p><a class="news-link" href="../{esc(note['pdf'])}" target="_blank" rel="noopener">Read lecture notes (PDF) <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
     </article>
   </main>
 
@@ -627,6 +757,9 @@ def build_sitemap(slugs):
     for slug in slugs:
         page = f"papers/{slug}.html"
         urls.append((f"{SITE}/{page}", "0.7", "yearly", lastmod(page)))
+    for note in LECTURE_NOTES:
+        page = f"notes/{note['slug']}.html"
+        urls.append((f"{SITE}/{page}", "0.6", "yearly", lastmod(page)))
 
     body = "\n".join(
         f"  <url>\n"
@@ -664,6 +797,11 @@ def main():
         with open(os.path.join(ROOT, "papers", f"{slug}.html"), "w", encoding="utf-8") as f:
             f.write(build_paper_page(pub, slug, related_for(i, pubs, slugs), project_of(pub)))
 
+    os.makedirs(os.path.join(ROOT, "notes"), exist_ok=True)
+    for note in LECTURE_NOTES:
+        with open(os.path.join(ROOT, "notes", f"{note['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(build_note_page(note))
+
     inject_publications_html(pubs, slugs)
     counts, changed = sync_static_pages(pubs)
 
@@ -672,7 +810,7 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap(slugs))
 
-    print(f"Generated {len(pubs)} paper pages, sitemap.xml, robots.txt, "
+    print(f"Generated {len(pubs)} paper pages, {len(LECTURE_NOTES)} lecture-note pages, sitemap.xml, robots.txt, "
           f"and updated publications.html.")
     print("Counts: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
     print("Pages brought up to date: " + (", ".join(changed) if changed else "none (already in step)"))

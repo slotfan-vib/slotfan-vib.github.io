@@ -24,7 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 MAIN = ["index.html", "research.html", "publications.html", "teaching.html",
         "people.html", "contact.html"] + sorted(glob.glob("projects/*.html"))
-PAPERS = sorted(glob.glob("papers/*.html"))
+PAPERS = sorted(glob.glob("papers/*.html")) + sorted(glob.glob("notes/*.html"))
 NEWS_TAGS = {"Journal paper", "Conference paper", "Talk", "Poster", "M.Sc. thesis",
              "Funded project", "Student project", "Open positions"}
 PUB_TYPES = {"Journal", "Conference", "Presentation", "Poster"}
