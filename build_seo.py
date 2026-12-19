@@ -89,6 +89,13 @@ LECTURE_NOTES = [
         "number": "ME 664 Lecture Notes, Week 8",
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture08-harmonic-balance-fundamentals.pdf",
+        "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 8). "
+                     "These lecture notes introduce the harmonic balance method for the periodic response of "
+                     "nonlinear oscillators: Fourier representation of periodic motion, weighted residuals and "
+                     "dynamic stiffness, single-harmonic solutions of the forced Duffing oscillator and its primary "
+                     "resonance, higher harmonics and orbital stability, asymmetric springs with static offset and "
+                     "backbone curves, and harmonic convergence with error measures. Worked examples, exercises "
+                     "and answers are included."),
     },
     {
         "slug": "me664-week09-computational-harmonic-balance",
@@ -99,6 +106,13 @@ LECTURE_NOTES = [
         "number": "ME 664 Lecture Notes, Week 9",
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture09-computational-harmonic-balance.pdf",
+        "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 9). "
+                     "These lecture notes cover the computational harmonic balance method: evaluating nonlinear "
+                     "force coefficients in closed form, piecewise and by the alternating frequency-time scheme, "
+                     "sampling and aliasing, contact springs, Newton iteration with the Jacobian matrix, sequential "
+                     "and pseudo-arclength continuation around folds, and verification of response curves by "
+                     "accuracy tests, Floquet stability and comparison with time integration. Worked examples, "
+                     "exercises and answers are included."),
     },
 ]
 
@@ -391,9 +405,15 @@ def build_note_page(note):
         f'<meta name="citation_technical_report_number" content="{esc(note["number"])}">',
         f'<meta name="citation_pdf_url" content="{esc(pdf_url)}">',
     ]
+    abstract = note.get("abstract", "")
+    if abstract:
+        meta.append(f'<meta name="citation_abstract" content="{esc(abstract)}">')
     citation_meta = "\n  ".join(meta)
     year = note["date"][:4]
     desc = f"{title}: {note['number']}, {note['course']}, {note['institution']} ({year})."
+    abstract_html = f"\n      <h2>Abstract</h2>\n      <p>{esc(abstract)}</p>\n" if abstract else ""
+    if abstract:
+        desc = abstract[:155].rsplit(" ", 1)[0] + "…"
     shown_authors = ", ".join(" ".join(reversed(a.split(", ", 1))) for a in note["authors"])
 
     def author_node(name):
@@ -414,6 +434,7 @@ def build_note_page(note):
         "datePublished": note["date"].replace("/", "-"),
         "publisher": {"@type": "CollegeOrUniversity", "name": note["institution"]},
         "learningResourceType": "Lecture notes",
+        **({"abstract": abstract, "description": abstract} if abstract else {}),
         "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": pdf_url},
         "url": url,
     }
@@ -477,7 +498,7 @@ def build_note_page(note):
       <h1>{esc(title)}</h1>
       <p class="pub-authors">{esc(shown_authors)}</p>
       <p class="pub-cite"><em>{esc(note['number'])}, {esc(note['course'])}, {esc(note['institution'])}, {esc(year)}.</em></p>
-
+{abstract_html}
       <p><a class="news-link" href="../{esc(note['pdf'])}" target="_blank" rel="noopener">Read lecture notes (PDF) <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
     </article>
   </main>
