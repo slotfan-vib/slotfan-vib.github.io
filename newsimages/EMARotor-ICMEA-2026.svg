@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-labelledby="t">
+  <title id="t">Flexible rotor with an electromagnetic actuator and its softening resonance curve</title>
+  <style>
+    .card{fill:#f6f8fb} .shaft{fill:#9aa5b4;stroke:#5b6573;stroke-width:1.2}
+    .disc{fill:#cfe0f5;stroke:#14417a;stroke-width:1.6} .brg{fill:#d9dee6;stroke:#5b6573;stroke-width:1.4}
+    .ground{stroke:#5b6573;stroke-width:1.4} .hatch{stroke:#5b6573;stroke-width:1}
+    .core{fill:#e7ebf1;stroke:#5b6573;stroke-width:1.4} .coil{fill:#d97706;stroke:#9a5404;stroke-width:1}
+    .flux{fill:none;stroke:#d97706;stroke-width:1.2;stroke-dasharray:3 2}
+    .ub{fill:#b42318} .axis{stroke:#5b6573;stroke-width:1.2;fill:none}
+    .stable{fill:none;stroke:#14417a;stroke-width:2.2;stroke-linecap:round}
+    .unstable{fill:none;stroke:#14417a;stroke-width:2;stroke-dasharray:4 3}
+    .lbl{font:600 10px Inter,Segoe UI,Arial,sans-serif;fill:#3a424d;letter-spacing:.05em}
+  </style>
+  <rect class="card" width="300" height="200" rx="12"/>
+
+  <!-- rotor: shaft, two bearings, unbalanced disc, actuator -->
+  <rect class="shaft" x="18" y="57" width="264" height="6" rx="2"/>
+  <g>
+    <rect class="brg" x="30" y="49" width="14" height="22" rx="2"/>
+    <path class="ground" d="M26 82h22"/><path class="hatch" d="M28 82l-4 6M34 82l-4 6M40 82l-4 6M46 82l-4 6"/>
+    <path class="ground" d="M37 71v11"/>
+    <rect class="brg" x="256" y="49" width="14" height="22" rx="2"/>
+    <path class="ground" d="M252 82h22"/><path class="hatch" d="M254 82l-4 6M260 82l-4 6M266 82l-4 6M272 82l-4 6"/>
+    <path class="ground" d="M263 71v11"/>
+  </g>
+  <rect class="disc" x="186" y="32" width="12" height="56" rx="3"/>
+  <circle class="ub" cx="192" cy="38" r="3.4"/>
+  <text class="lbl" x="178" y="24">UNBALANCE</text>
+
+  <!-- opposing-pole electromagnetic actuator -->
+  <g>
+    <path class="core" d="M86 22h30v24h-8v-12h-14v12h-8z"/>
+    <rect class="coil" x="83" y="36" width="6" height="8" rx="1"/><rect class="coil" x="113" y="36" width="6" height="8" rx="1"/>
+    <path class="core" d="M86 98h30v-24h-8v12h-14v-12h-8z"/>
+    <rect class="coil" x="83" y="76" width="6" height="8" rx="1"/><rect class="coil" x="113" y="76" width="6" height="8" rx="1"/>
+    <rect class="disc" x="92" y="49" width="18" height="22" rx="2"/>
+    <path class="flux" d="M90 46c0-8 22-8 22 0M90 74c0 8 22 8 22 0"/>
+  </g>
+  <text class="lbl" x="86" y="112">EMA</text>
+  <path d="M150 60c0-6 6-10 12-10" fill="none" stroke="#5b6573" stroke-width="1.2"/>
+  <path d="M160 46l4 4-5 2z" fill="#5b6573"/>
+  <text class="lbl" x="146" y="44">Ω</text>
+
+  <!-- softening resonance with fold -->
+  <path class="axis" d="M40 188V124M40 188h220"/>
+  <text class="lbl" x="232" y="182">rpm</text>
+  <text class="lbl" x="46" y="132">|x|</text>
+  <path class="stable" d="M48 184C90 181 125 174 150 162"/>
+  <path class="unstable" d="M150 162C138 158 124 155 118 150"/>
+  <path class="stable" d="M118 150C124 140 140 128 156 128C170 128 180 150 194 166C208 178 228 181 252 182"/>
+</svg>
