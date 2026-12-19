@@ -11,6 +11,15 @@
   },
     {
     "type": "Conference",
+    "title": "Nonlinear Dynamic Analysis of an Electromagnetically Actuated Flexible Rotor Under Uncontrolled and Controlled Operating Conditions",
+    "authors": "Seyran, F., Lotfan, S.",
+    "cite": "International Conference of Mechanical Engineering and Applications (ICMEA 2026), Kocaeli, Türkiye, 21–23 October 2026.",
+    "abstract": "This paper investigates the nonlinear synchronous response and comparative active control of a flexible rotor equipped with a two-axis opposing-pole electromagnetic actuator (EMA). A 14-node, 56-degree-of-freedom Timoshenko finite-element model is coupled to an exact rational magnetic-force law, rotating-shaft material damping, gyroscopic effects, and unbalance at the response station. The EMA is placed away from the unbalance and response locations, creating a noncollocated control problem. Periodic solutions are computed by harmonic balance with alternating frequency-time evaluation and pseudo-arclength continuation. Floquet multipliers, fixed-speed integration, and directional settled sweeps distinguish branch geometry from local stability and history-dependent accessibility. Bias current introduces negative centered magnetic stiffness and a softening-type resonance. Material damping can remove the resolved multivalued branch at low excitation, whereas folds reappear when unbalance increases and the air gap is reduced; a 500 g mm case gives an approximately 54 rpm direction-dependent interval. Ideal proportional-derivative (PD) force control is compared with a current-limited realization obtained through exact force inversion. The ideal case is mechanically useful but optimistic, while current, flux, and gap limits determine the attainable response. Gain selection and actuator placement strongly affect the model-based stable, non-saturated speed. The results provide a traceable workflow for nonlinear branch analysis and actuator-feasibility assessment in noncollocated EMA rotor systems.",
+    "doi": "https://www.icmeaconference.com/ICMEA_2026_Proceeding_Book.pdf",
+    "image": "newsimages/EMARotor-ICMEA-2026.svg"
+    },
+    {
+    "type": "Conference",
     "title": "Learning-Based Motion Cueing for a Six-DOF Stewart Platform",
     "authors": "Güzel, S.B., Lotfan, S.",
     "cite": "27th National Automatic Control Conference (TOK 2026), Ankara, Türkiye, 8–10 October 2026 (in Turkish).",

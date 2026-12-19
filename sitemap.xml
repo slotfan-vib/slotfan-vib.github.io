@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://saeedlotfan.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,13 +14,13 @@
   </url>
   <url>
     <loc>https://saeedlotfan.com/publications.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://saeedlotfan.com/teaching.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -49,8 +49,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://saeedlotfan.com/papers/nonlinear-dynamic-analysis-of-an-electromagnetically-actuated-flexible-rotor-und.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://saeedlotfan.com/papers/learning-based-motion-cueing-for-a-six-dof-stewart-platform.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -110,7 +116,7 @@
   </url>
   <url>
     <loc>https://saeedlotfan.com/papers/internal-dynamic-stability-of-a-turbojet-engine-s-rotor-based-on-complex-coordin.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -236,7 +242,7 @@
   </url>
   <url>
     <loc>https://saeedlotfan.com/papers/statistical-analysis-of-random-uncertainty-in-the-pipes-conveying-multi-phase-fl.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
