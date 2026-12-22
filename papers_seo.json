@@ -1,0 +1,695 @@
+{
+  "authors": {
+    "Lotfan, S.": "Lotfan, Saeed",
+    "Bediz, B.": "Bediz, Bekir",
+    "Ciğeroğlu, E.": "Ciğeroğlu, Ender",
+    "Fallah, A.": "Fallah, Ali",
+    "Yıldızdağ, M.E.": "Yıldızdağ, M. Erden",
+    "Koç, B.": "Koç, Bahattin",
+    "Yousefimiab, H.": "Yousefimiab, Hossein",
+    "Çopur, F.": "Çopur, Furkan",
+    "Dedekoy, D.": "Dedekoy, Demir",
+    "Anamagh, M.R.": "Anamagh, Mirmeysam Rafiei",
+    "Biglari, H.": "Biglari, Hasan",
+    "Choupani, A.": "Choupani, Andisheh",
+    "Farshbaf Zinati, R.": "Farshbaf Zinati, Rana",
+    "Rezaee, M.": "Rezaee, Mousa",
+    "Varahram, S.": "Varahram, Sina",
+    "Jalali, P.": "Jalali, Peyman",
+    "Sadeghi, M.H.": "Sadeghi, Morteza H.",
+    "Shahyad, S.": "Shahyad, Shima",
+    "Khosrowabadi, R.": "Khosrowabadi, Reza",
+    "Mohammadi, A.": "Mohammadi, Alireza",
+    "Hatef, B.": "Hatef, Boshra",
+    "Shervani-Tabar, M.T.": "Shervani-Tabar, Mohammad Taghi",
+    "Ettefagh, M.M.": "Ettefagh, Mir Mohammad",
+    "Safarzadeh, H.": "Safarzadeh, Hamed",
+    "Fathi, R.": "Fathi, Reza",
+    "Salehpour, N.": "Salehpour, Nazanin",
+    "Sadeghi., M.H.": "Sadeghi, Morteza H.",
+    "Seyran, F.": "Seyran, Furkan",
+    "Güzel, S.B.": "Güzel, Said Burak",
+    "Adiban, H.": "Adiban, Hossein",
+    "Mashroutechi, A.": "Mashroutechi, Aydin"
+  },
+  "papers": {
+    "layerwise-spectral-element-method-with-frequency-dependent-material-identificati": {
+      "description": "Layerwise spectral element model of 3D-printed PLA-TPU sandwich beams with core cut-outs, with FRF-identified polymer properties for band-gap prediction.",
+      "note": "Predicts vibration band gaps in 3D-printed PLA-TPU sandwich structures whose soft core has cut-outs. Each layer is modelled with Chebyshev spectral elements and joined to its neighbours only where material exists, which cuts the model from 126,396 to 3,360 degrees of freedom against 3D finite elements. Stiffness and damping of the polymers are identified as functions of frequency from hammer tests on two beams, then used unchanged on beams with one, three and five cells: the mean resonance error falls from 12.7% to 1.9%, and the predicted band gap moves up in frequency and widens by about 13%.",
+      "keywords": [
+        "layerwise spectral element method",
+        "phononic sandwich structure",
+        "vibration band gap",
+        "PLA-TPU",
+        "3D-printed metamaterial",
+        "additive manufacturing",
+        "Bloch-Floquet periodicity",
+        "dispersion analysis",
+        "frequency-dependent viscoelastic properties",
+        "loss factor identification",
+        "frequency response function",
+        "Chebyshev polynomials"
+      ],
+      "online": "2026/11/19"
+    },
+    "nonlinear-dynamic-analysis-of-an-electromagnetically-actuated-flexible-rotor-und": {
+      "description": "Nonlinear unbalance response of a flexible rotor with an electromagnetic actuator, comparing ideal PD control with a current-limited actuator.",
+      "note": "Studies how an electromagnetic actuator changes the unbalance response of a flexible rotor, with and without feedback control. Bias current acts as negative stiffness and bends the resonance to lower speeds, so the response can depend on whether the rotor is speeding up or slowing down. Proportional-derivative control is examined both as an ideal force and with current, flux and air-gap limits, which set what the actuator can really achieve.",
+      "keywords": [
+        "rotordynamics",
+        "electromagnetic actuator",
+        "active vibration control",
+        "flexible rotor",
+        "unbalance response",
+        "harmonic balance method",
+        "pseudo-arclength continuation",
+        "Floquet stability",
+        "PD control",
+        "negative magnetic stiffness",
+        "actuator saturation"
+      ]
+    },
+    "learning-based-motion-cueing-for-a-six-dof-stewart-platform": {
+      "description": "LSTM motion cueing for a six-DOF Stewart platform, trained to imitate model predictive control and run in real time within actuator stroke limits.",
+      "note": "Trains an LSTM neural network to imitate a model predictive motion cueing controller for a six-degree-of-freedom Stewart platform, so that near-predictive quality is available in real time. A physics-informed loss brings the platform's inverse kinematics into training. The network greatly reduces actuator stroke violations compared with classical motion cueing, though it does not strictly guarantee the limits. The paper is in Turkish.",
+      "keywords": [
+        "motion cueing algorithm",
+        "Stewart platform",
+        "driving simulator",
+        "flight simulator",
+        "LSTM",
+        "behavioral cloning",
+        "imitation learning",
+        "model predictive control",
+        "physics-informed loss",
+        "inverse kinematics",
+        "Stewart platformu"
+      ]
+    },
+    "inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon": {
+      "description": "Recovers full displacement and strain fields of beams and plates from a few noisy sensors, using a Chebyshev inverse method with compressed sensing.",
+      "note": "Shows how to rebuild the full deformation of a structure from a small number of noisy strain or displacement sensors, without knowing the loads (shape sensing). Smooth mechanical fields need only a few Chebyshev coefficients, so compressed sensing can recover them from far fewer sensors than unknowns: in the sensor placement study, a plate displacement field on a 225-point grid is recovered from nine well-placed sensors with an error below 1%. For plates instrumented on one side only, adding the equilibrium equations makes the otherwise underdetermined problem solvable: 112 noisy strain sensors on the top face give the displacement within about 1%. Tested on beams, Helmholtz and heat equations, and Mindlin plates, with an inverse finite element (iFEM) result as a reference.",
+      "keywords": [
+        "shape sensing",
+        "full-field reconstruction",
+        "inverse spectral Chebyshev method",
+        "compressed sensing",
+        "sparse sensors",
+        "optimal sensor placement",
+        "strain sensors",
+        "structural health monitoring",
+        "inverse finite element method",
+        "iFEM",
+        "iterative hard thresholding",
+        "Mindlin plate",
+        "Timoshenko beam"
+      ],
+      "online": "2026/08/01"
+    },
+    "inverse-design-of-phononic-sandwich-composites-using-a-3d-spectral-element-model": {
+      "description": "Inverse design of phononic sandwich composites: a 3D spectral element Bloch model and Gaussian process surrogates place flexural band gaps from 400 to 5000 Hz.",
+      "note": "Finds sandwich geometries that block flexural waves around a requested frequency. A three-dimensional spectral element Bloch model supplies dispersion curves for 300 geometries, Gaussian process surrogates learn them, and differential evolution searches for the design. All eight targets between 400 and 5000 Hz were confirmed to lie inside the gap by the full three-dimensional model.",
+      "keywords": [
+        "inverse design",
+        "phononic sandwich composite",
+        "elastic metamaterial",
+        "flexural band gap",
+        "spectral element method",
+        "Bloch analysis",
+        "dispersion curves",
+        "Gaussian process surrogate",
+        "machine learning",
+        "differential evolution",
+        "vibration isolation"
+      ]
+    },
+    "nonlinear-vibrations-and-modal-interactions-in-rotating-pre-twisted-blades-with": {
+      "description": "Large-amplitude vibrations of rotating pre-twisted blades with varying thickness and chord: how centrifugal stiffening models and mode count change results.",
+      "note": "Compares two ways of including centrifugal stiffening in rotating pre-twisted blades with varying thickness and chord: direct integration of centrifugal forces, and pre-stressed analysis about the rotating equilibrium shape. They agree at low speed and separate as rotation deforms the blade more, with nonlinear pre-stressed analysis being the most accurate for natural frequencies. No single rpm limit applies, because the change depends on blade geometry. Reduced models with few modes exaggerate loops and branches in the frequency response, so they should be read qualitatively. Rotation weakens the hardening seen at the primary resonance, but it can strengthen the interaction between higher modes.",
+      "keywords": [
+        "rotating blades",
+        "pre-twisted blade",
+        "turbomachinery blade vibration",
+        "centrifugal stiffening",
+        "direct integration of centrifugal forces",
+        "pre-stressed analysis",
+        "geometric nonlinearity",
+        "internal resonance",
+        "modal interaction",
+        "reduced-order model",
+        "spectral Chebyshev technique",
+        "harmonic balance method",
+        "variable thickness",
+        "chord taper"
+      ],
+      "online": "2025/10/30"
+    },
+    "reduced-order-spectral-chebyshev-models-for-geometrically-nonlinear-vibrations-o": {
+      "description": "Reduced-order Chebyshev models for large-amplitude vibration of beams, plates, shells and twisted blades, keeping the in-plane modes that carry nonlinearity.",
+      "note": "Presents an efficient way to compute large-amplitude vibrations of thin-walled structures of almost any smooth outline without holes. Modes are kept for two reasons: because they matter to the motion, or because they matter to the nonlinear restoring force. The second test finds in-plane modes that hardly move but fix the backbone of the frequency response, which selection by displacement alone misses. An analytical Jacobian makes each harmonic balance iteration about 200 times faster on average. Demonstrated on a beam, a square plate, an arbitrarily shaped plate, a shallow spherical panel and a pre-twisted blade. Open access.",
+      "keywords": [
+        "reduced-order modeling",
+        "geometrically nonlinear vibration",
+        "thin-walled structures",
+        "spectral Chebyshev technique",
+        "mode selection",
+        "in-plane modes",
+        "backbone curve",
+        "harmonic balance method",
+        "analytical Jacobian",
+        "nonlinear frequency response",
+        "plates and shells",
+        "shallow spherical shell",
+        "pre-twisted blade"
+      ],
+      "online": "2025/06/18"
+    },
+    "internal-damping-instability-of-rotors-with-isotropic-and-anisotropic-supports-b": {
+      "description": "Finite element model for rotor instability caused by internal damping from frictional joints and shaft material, on isotropic and anisotropic supports.",
+      "note": "Explains when damping inside a rotor makes it unstable instead of calming it. Internal damping rotates with the shaft, so above a certain speed it can feed whirl. The Timoshenko finite element model covers two sources, frictional joints such as splines and interference fits, and hysteretic material damping. Complex coordinates give a smaller, faster model on isotropic supports, while anisotropic supports need an iterative eigenvalue solution. Four configurations of a five-disk rotor are checked against ANSYS with Campbell diagrams and stability maps. In the example, an interference fit makes the rotor unstable above 5280 rpm, a little material damping lowers that limit to 4370 rpm, and anisotropic supports improve stability. Open access.",
+      "keywords": [
+        "rotordynamics",
+        "internal damping",
+        "rotor instability",
+        "rotating damping",
+        "structural damping",
+        "hysteretic damping",
+        "interference fit",
+        "spline coupling",
+        "complex coordinates",
+        "Campbell diagram",
+        "stability threshold",
+        "anisotropic bearings",
+        "Timoshenko beam finite element",
+        "ANSYS",
+        "rotor iç sönümleme"
+      ]
+    },
+    "coupled-thermo-elastic-dynamics-of-rotating-pre-twisted-blades-exposed-to-therma": {
+      "description": "Thermo-elastic dynamics of rotating pre-twisted blades under sudden heating: why the centrifugal stiffening model changes frequencies and total deformation.",
+      "note": "Studies turbine-type blades that rotate and are hit by a sudden heat flux at the same time. The predicted total deformation depends strongly on whether the steady deformation caused by rotation is included, even at fairly low speeds. A linear pre-stressed analysis can produce spurious natural frequencies in twisted blades at high speed. Coupling between deformation and temperature matters only when the blade is both twisted and rotating. Third-order shear theory cuts the largest error in the fundamental frequency from 3.20% to 0.19% against finite elements, compared with first-order theory.",
+      "keywords": [
+        "thermal shock",
+        "rotating blades",
+        "pre-twisted blade",
+        "turbine blade",
+        "coupled thermoelasticity",
+        "thermally induced vibration",
+        "centrifugal stiffening",
+        "Coriolis effect",
+        "pre-stressed analysis",
+        "third-order shear deformation theory",
+        "spectral Chebyshev technique",
+        "natural frequencies"
+      ],
+      "online": "2024/08/14"
+    },
+    "dynamic-modeling-of-rotating-axially-functionally-graded-pre-twisted-blades-with": {
+      "description": "Dynamics of rotating pre-twisted blades made of axially functionally graded material with curved chord variation, solved by the spectral Chebyshev technique.",
+      "note": "Conference talk on rotating blades that combine pre-twist, a chord that narrows along the span, and material properties graded along the length. A Chebyshev-based solution agrees closely with finite element results in a fraction of the computing time.",
+      "keywords": [
+        "rotating blades",
+        "axially functionally graded material",
+        "pre-twisted blade",
+        "chord length variation",
+        "tapered blade",
+        "centrifugal stiffening",
+        "spectral Chebyshev technique",
+        "composite structures",
+        "natural frequencies"
+      ]
+    },
+    "a-weak-form-spectral-chebyshev-technique-for-nonlinear-vibrations-of-rotating-fu": {
+      "description": "Weak-form spectral Chebyshev method for forced nonlinear vibration of rotating functionally graded beams, solved with harmonic balance.",
+      "note": "Extends the spectral Chebyshev technique to nonlinear vibration through a weak form, so the partial differential equations never have to be derived. Applied to a rotating beam graded along its length, including Coriolis, softening and stiffening effects. Faster rotation reduces the nonlinearity and the axial and flapwise vibration, while chordwise motion, which exists only because of the Coriolis effect, first grows to a peak and then falls. The material grading can switch the response between hardening and softening, so it can serve as a design parameter.",
+      "keywords": [
+        "rotating beam",
+        "functionally graded material",
+        "axially functionally graded beam",
+        "nonlinear vibration",
+        "spectral Chebyshev technique",
+        "weak form",
+        "harmonic balance method",
+        "Coriolis effect",
+        "centrifugal softening",
+        "steady-state equilibrium deformation",
+        "frequency response"
+      ],
+      "online": "2023/03/05"
+    },
+    "on-the-misinterpretation-of-structural-damping-in-harmonic-response-of-rotordyna": {
+      "description": "Why commercial finite element software can underestimate rotor harmonic response when structural damping is applied incorrectly to rotating parts.",
+      "note": "Shows that structural (hysteretic) damping of rotating parts is easily implemented wrongly, and that widely used commercial finite element software can then add damping that is not there. The result is an underestimated harmonic response and possibly unexpected vibration in service. A model in complex vector notation gives the reference solution.",
+      "keywords": [
+        "rotordynamics",
+        "structural damping",
+        "hysteretic damping",
+        "harmonic response analysis",
+        "unbalance response",
+        "commercial finite element software",
+        "complex vector notation",
+        "critical speed",
+        "rotating damping"
+      ]
+    },
+    "internal-dynamic-stability-of-a-turbojet-engine-s-rotor-based-on-complex-coordin": {
+      "description": "Stability of a turbojet engine rotor with rotating internal damping, comparing isotropic and anisotropic supports in complex coordinates.",
+      "note": "Poster on self-excited, sub-synchronous vibration of a turbojet engine rotor caused by friction in joints and by material damping. Rotating structural damping lowers stability, while supports with different stiffness in two directions improve it.",
+      "keywords": [
+        "turbojet engine rotor",
+        "rotordynamic instability",
+        "internal damping",
+        "sub-synchronous vibration",
+        "complex coordinates",
+        "Timoshenko beam",
+        "finite element method",
+        "anisotropic supports",
+        "stability threshold"
+      ]
+    },
+    "free-vibrations-of-rotating-pre-twisted-blades-including-geometrically-nonlinear": {
+      "description": "Natural frequencies of rotating pre-twisted blades: linear pre-stressed analysis is reliable only at very low speed; nonlinear analysis gives lower values.",
+      "note": "Asks whether the deformation caused by centrifugal forces can be treated as small when computing blade natural frequencies. For flat rotating plates at 0 or 90 degree stagger the answer is yes, with differences below 0.1%. For pre-twisted blades it holds only at very low rotating speed; beyond that a nonlinear pre-stressed analysis is needed and gives clearly lower natural frequencies and smaller steady deformations.",
+      "keywords": [
+        "rotating blades",
+        "pre-twisted blade",
+        "free vibration",
+        "natural frequencies",
+        "centrifugal force",
+        "nonlinear pre-stressed analysis",
+        "steady-state equilibrium deformation",
+        "stagger angle",
+        "shell model",
+        "first-order shear deformation theory",
+        "spectral Chebyshev technique",
+        "turbomachinery"
+      ],
+      "online": "2022/06/11"
+    },
+    "nonlinear-resonances-of-axially-functionally-graded-beams-rotating-with-varying": {
+      "description": "Primary, parametric and 2:1 internal resonances of functionally graded beams rotating at varying speed, and why Coriolis effects cannot be ignored.",
+      "note": "Examines a rotating beam, graded along its length, whose speed fluctuates slightly around a mean value. The fluctuation excites the beam directly in the chordwise direction and parametrically in all directions, and tuning speed and material grading brings the beam to 2:1 internal resonance. Leaving out Coriolis effects strongly changes the frequency response and hides much of the energy passed to the second mode.",
+      "keywords": [
+        "rotating beam",
+        "varying rotating speed",
+        "axially functionally graded material",
+        "parametric resonance",
+        "primary resonance",
+        "2:1 internal resonance",
+        "Coriolis effect",
+        "gyroscopic system",
+        "method of multiple scales",
+        "spectral Chebyshev approach",
+        "nonlinear vibration"
+      ],
+      "online": "2021/11/24"
+    },
+    "nonlinear-modal-interactions-in-a-beam-mass-system-tuned-to-3-1-and-combination": {
+      "description": "Detects energy exchange between vibration modes of a beam with a mass-spring-damper directly from time signals, by linking multiple scales theory with EMD.",
+      "note": "Links theory and signal processing for a beam carrying a mass-spring-damper under 3:1 and combination internal resonances. Amplitudes of the intrinsic mode functions extracted from a vibration signal are close to the modal amplitudes given by the multiple time scales method, so energy passing between modes can be read from the signal alone. Beating in these amplitudes appears when the response is unstable, that is quasi-periodic or chaotic.",
+      "keywords": [
+        "internal resonance",
+        "3:1 internal resonance",
+        "combination resonance",
+        "modal interaction",
+        "energy transfer between modes",
+        "nonlinear system identification",
+        "empirical mode decomposition",
+        "intrinsic mode functions",
+        "multiple time scales method",
+        "beam with mass-spring-damper",
+        "chaos",
+        "Morlet wavelet"
+      ],
+      "online": "2021/07/14"
+    },
+    "a-general-higher-order-model-for-vibration-analysis-of-axially-moving-doubly-cur": {
+      "description": "Free vibration and stability of axially moving flat, cylindrical and doubly-curved panels, using higher-order shear theory with thickness stretching.",
+      "note": "Treats panels that travel along a curved path, covering flat, singly curved and doubly curved shapes in one model. With small curvature the frequencies drop with speed as for a moving flat plate. With larger curvature and supported edges they rise and fall instead of decreasing steadily, while panels with free edges still behave much like flat plates. Higher curvature delays divergence, and including thickness stretching lowers the predicted divergence velocity slightly, by up to 1.2%.",
+      "keywords": [
+        "axially moving structures",
+        "doubly-curved panel",
+        "doubly-curved shell",
+        "moving plate",
+        "cylindrical shell",
+        "higher-order shear deformation theory",
+        "thickness stretching",
+        "divergence velocity",
+        "stability",
+        "natural frequencies",
+        "spectral Chebyshev approach"
+      ],
+      "online": "2021/04/21"
+    },
+    "dynamics-of-carbon-nanotubes-under-thermally-induced-nanoparticle-transport-on-h": {
+      "description": "Vibration of a carbon nanotube carrying a nanoparticle driven along a helical track by a temperature difference, including random stop-and-go motion.",
+      "note": "Models a nanoparticle that a temperature difference drives along a helical path inside a carbon nanotube, based on published molecular dynamics results. Unlike straight-line motion, helical motion gives more than one critical velocity, and their number grows for heavier particles and smaller pitch angles. Random stops and reversals of the particle are treated statistically with Monte Carlo simulation; heavier particles and smaller pitch angles make the nanotube response more uncertain.",
+      "keywords": [
+        "carbon nanotube",
+        "nanoparticle transport",
+        "helical motion",
+        "thermophoresis",
+        "temperature gradient",
+        "moving nanoparticle",
+        "nonlocal beam theory",
+        "Floquet theory",
+        "critical velocity",
+        "Monte Carlo simulation",
+        "random uncertainty",
+        "nanoconveyor"
+      ],
+      "online": "2021/01/12"
+    },
+    "nonlinear-vibration-and-stability-analysis-of-viscoelastic-rayleigh-beams-axiall": {
+      "description": "Nonlinear vibration and stability of an axially moving viscoelastic beam on a nonlinear intermediate support: effect of support position and stiffness.",
+      "note": "Looks at a moving beam, such as a belt or band, with an extra spring support between its ends. Moving the support toward the middle or making it stiffer raises the natural frequencies, shrinks the unstable region in parametric resonance and helps vibration die out faster. Rotary inertia lowers the frequencies, but the support has the stronger effect.",
+      "keywords": [
+        "axially moving beam",
+        "intermediate support",
+        "viscoelastic beam",
+        "Rayleigh beam",
+        "Kelvin-Voigt damping",
+        "parametric resonance",
+        "critical velocity",
+        "method of multiple scales",
+        "Routh-Hurwitz criterion",
+        "nonlinear vibration",
+        "stability"
+      ],
+      "online": "2019/07/22"
+    },
+    "a-new-approach-for-optimization-of-combined-cycle-system-based-on-first-level-of": {
+      "description": "Multi-objective NSGA-II optimization of a gas and steam combined cycle with blade cooling, using avoidable exergy destruction, efficiency and CO2 emission.",
+      "note": "Optimizes a combined gas and steam turbine plant with air-cooled blades for three goals at once: higher second law efficiency, a higher share of exergy destruction that is avoidable, and lower CO2 emission. Turbine inlet temperature and compressor pressure ratio turned out to be the most influential variables. The resulting Pareto points improve clearly on the base case for several cooling air fractions.",
+      "keywords": [
+        "combined cycle power plant",
+        "gas turbine",
+        "steam turbine",
+        "turbine blade cooling",
+        "advanced exergy analysis",
+        "avoidable exergy destruction",
+        "exergy destruction splitting",
+        "NSGA-II",
+        "multi-objective optimization",
+        "second law efficiency",
+        "CO2 emission",
+        "Pareto front"
+      ]
+    },
+    "experimental-study-on-the-effect-of-excitation-type-on-the-output-only-modal-ana": {
+      "description": "Beam tests comparing shaker, acoustic and ambient excitation for output-only modal analysis: acoustic and ambient noise gave far smaller frequency errors.",
+      "note": "Tests how the kind of excitation affects output-only (operational) modal analysis of a simply supported beam. With frequency domain decomposition, sound waves gave an average natural frequency error of about 0.55% and ambient noise about 0.58%, but a shaker attached to the beam gave about 10.3%, because its connection influences the structure. Among the three output-only tests, acoustic excitation also gave the mode shapes closest to theory.",
+      "keywords": [
+        "output-only modal analysis",
+        "operational modal analysis",
+        "OMA",
+        "experimental modal analysis",
+        "frequency domain decomposition",
+        "acoustic excitation",
+        "ambient vibration",
+        "shaker testing",
+        "modal assurance criterion",
+        "natural frequency identification",
+        "mode shapes",
+        "simply supported beam"
+      ]
+    },
+    "identification-of-nonlinear-modal-interactions-in-a-beam-mass-spring-damper-syst": {
+      "description": "Identifies 1:3 internal resonance in a beam with a mass-spring-damper from its vibration signal, using empirical mode decomposition. In Persian.",
+      "note": "Studies one-to-three internal resonance in a beam carrying a mass-spring-damper by splitting the vibration signal into single-frequency components. Masking signals keep the interacting modes from mixing. Modal interaction can be stationary or non-stationary depending on whether the response is periodic, quasi-periodic or chaotic. The paper is in Persian.",
+      "keywords": [
+        "nonlinear system identification",
+        "one-to-three internal resonance",
+        "empirical mode decomposition",
+        "masking signal",
+        "intrinsic mode functions",
+        "slow flow dynamics",
+        "modal interaction",
+        "beating",
+        "beam with mass-spring-damper",
+        "Morlet wavelet"
+      ]
+    },
+    "support-vector-machine-classification-of-brain-states-exposed-to-social-stress-t": {
+      "description": "Classifies stress states from EEG brain networks with support vector machines; beta-wave networks detected social stress best, with over 92% accuracy.",
+      "note": "Uses EEG recordings of 23 men before, right after and 20 minutes after the Trier Social Stress Test to recognize stress. Connections between EEG channels form a brain network, summarized by four graph measures and classified by a support vector machine. Networks built from beta waves detected the stressed state with about 92 to 94% accuracy, and alpha waves worked well only with eyes closed. Twenty minutes later the networks again looked much like those before stress.",
+      "keywords": [
+        "EEG",
+        "stress detection",
+        "Trier Social Stress Test",
+        "brain network",
+        "functional connectivity",
+        "synchronization likelihood",
+        "graph theory",
+        "support vector machine",
+        "alpha and beta waves",
+        "salivary cortisol",
+        "feature selection",
+        "machine learning"
+      ],
+      "online": "2018/11/12"
+    },
+    "cavitation-intensity-monitoring-in-an-axial-flow-pump-based-on-vibration-signals": {
+      "description": "Recognizes five levels of cavitation in an axial flow pump from vibration signals with a support vector machine, at about 97% average accuracy.",
+      "note": "Monitors how severe cavitation is in an axial flow pump, not only whether it occurs. Vibration was recorded at five cavitation levels and three blade angles, and features were taken from the raw signal and from its first intrinsic mode function. An accelerometer on the pump casing, near the impeller, was the most useful, giving about 97% average accuracy, while one on the discharge pipe was not reliable.",
+      "keywords": [
+        "cavitation monitoring",
+        "axial flow pump",
+        "condition monitoring",
+        "fault diagnosis",
+        "vibration signal",
+        "accelerometer placement",
+        "empirical mode decomposition",
+        "Hilbert-Huang transform",
+        "feature selection",
+        "multi-class support vector machine",
+        "pump maintenance"
+      ]
+    },
+    "parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s": {
+      "description": "Estimates the nonlocal constant of carbon nanotubes from simulated vibration signals, using ARMA time series models and a neural network.",
+      "note": "Offers a low-cost way to find the small-scale (nonlocal) constant needed in beam models of carbon nanotubes. The simulated response to an impulse is fitted with an ARMA time series model, and a neural network maps its coefficients to the constant. Estimates match the true values with correlation above 0.998, for both linear and nonlinear vibration, and the relative error is smaller in the nonlinear case.",
+      "keywords": [
+        "carbon nanotube",
+        "nonlocal elasticity",
+        "nonlocal parameter estimation",
+        "small scale effect",
+        "ARMA model",
+        "time series",
+        "artificial neural network",
+        "multi-layer perceptron",
+        "impulse response",
+        "feature reduction",
+        "inverse problem"
+      ]
+    },
+    "identification-of-non-linear-parameter-of-a-cantilever-beam-model-with-boundary": {
+      "description": "Estimates the strength of a nonlinear end spring on a cantilever beam from noisy impulse response, combining EMD-based identification and a neural network.",
+      "note": "Estimates how nonlinear the end support of a cantilever beam is from its noisy response to an impact. The signal is denoised and split by empirical mode decomposition, and the forcing found for each component feeds a neural network that returns the nonlinear stiffness. Resonance frequencies alone cannot reveal this local nonlinearity, but the forcing amplitudes can, even with a low signal-to-noise ratio.",
+      "keywords": [
+        "nonlinear system identification",
+        "cantilever beam",
+        "boundary condition nonlinearity",
+        "nonlinear spring",
+        "parameter estimation",
+        "empirical mode decomposition",
+        "intrinsic modal oscillator",
+        "noise reduction",
+        "artificial neural network",
+        "impulse response"
+      ],
+      "online": "2017/08/18"
+    },
+    "large-amplitude-free-vibration-of-a-viscoelastic-beam-carrying-a-lumped-mass-spr": {
+      "description": "Free nonlinear vibration of a viscoelastic beam with an attached mass-spring-damper, mapping when 3:1 internal resonance moves energy between modes.",
+      "note": "Shows that a mass-spring-damper attached to a beam to calm vibration can also move energy from a lower mode to a higher one through 3:1 internal resonance. Maps for pinned and clamped ends show which attachment positions and frequencies cause this: modes 1-2 and 2-3 interact for pinned-pinned and pinned-clamped beams, and modes 1-2 and 1-3 for clamped-clamped beams. With damping present, the exchange dies out over time.",
+      "keywords": [
+        "beam with mass-spring-damper",
+        "vibration absorber",
+        "large amplitude vibration",
+        "3:1 internal resonance",
+        "viscoelastic beam",
+        "Rayleigh beam",
+        "Kelvin-Voigt model",
+        "method of multiple scales",
+        "Green function",
+        "power series method",
+        "boundary conditions",
+        "stability"
+      ],
+      "online": "2017/08/31"
+    },
+    "stability-and-bifurcation-analysis-of-a-beam-mass-spring-damper-system-under-pri": {
+      "description": "Forced vibration of a beam with a mass-spring-damper under primary and 1:3 internal resonance: jumps, Hopf bifurcation and chaos. In Persian.",
+      "note": "Follows the forced response of a viscoelastic beam carrying a mass-spring-damper when excitation near the first natural frequency also triggers one-to-three internal resonance. The response loses stability through jumps and Hopf bifurcation and can become quasi-periodic or chaotic. The paper is in Persian.",
+      "keywords": [
+        "bifurcation analysis",
+        "Hopf bifurcation",
+        "jump phenomenon",
+        "primary resonance",
+        "one-to-three internal resonance",
+        "beam with mass-spring-damper",
+        "Rayleigh beam",
+        "method of multiple scales",
+        "chaotic vibration",
+        "Poincare map",
+        "stability"
+      ]
+    },
+    "influence-of-imperfect-end-boundary-condition-on-the-nonlocal-dynamics-of-cnts": {
+      "description": "How an imperfect end support changes the vibration of a cantilever carbon nanotube, and how to estimate the defect from its frequency response.",
+      "note": "Represents a defective end condition of a cantilever carbon nanotube by a strongly nonlinear spring. The defect disturbs the low-frequency part of the frequency response like noise and spreads upward as it grows, but a clean high-frequency range remains. That range gives the nonlocal constant, and the size of the disturbance gives the defect.",
+      "keywords": [
+        "carbon nanotube",
+        "imperfect boundary condition",
+        "manufacturing defect",
+        "nonlocal elasticity",
+        "nonlinear spring",
+        "frequency response function",
+        "parameter estimation",
+        "cantilever beam",
+        "Rayleigh-Ritz method",
+        "small scale effect"
+      ],
+      "online": "2016/10/27"
+    },
+    "nonparametric-system-identification-of-a-cantilever-beam-model-with-local-nonlin": {
+      "description": "Removes noise from the response of a cantilever beam with a local nonlinearity, using masking signals in empirical mode decomposition. In Persian.",
+      "note": "Shows that measurement noise creates false components when the response of a nonlinear cantilever beam is decomposed. Using noise itself as the masking signal isolates these components, so that a cleaned response can be rebuilt with suitable accuracy. The paper is in Persian.",
+      "keywords": [
+        "nonparametric system identification",
+        "empirical mode decomposition",
+        "masking signal",
+        "measurement noise",
+        "noise reduction",
+        "cantilever beam",
+        "local nonlinearity",
+        "intrinsic modal oscillator",
+        "Rayleigh-Ritz method",
+        "impulse response"
+      ]
+    },
+    "size-dependent-nonlinear-vibration-analysis-of-carbon-nanotubes-conveying-multip": {
+      "description": "Random vibration of carbon nanotubes carrying multiphase flow, using nonlocal theory and Monte Carlo simulation to find confidence bands of the response.",
+      "note": "Treats multiphase flow inside a carbon nanotube as a random load and computes the average response and its confidence band by Monte Carlo simulation. Faster flow and more molecular (higher Knudsen number) flow make the response more uncertain, while stronger small-scale effects reduce the uncertainty slightly. Both small-scale effects and slip at the tube wall lower the critical flow velocity.",
+      "keywords": [
+        "carbon nanotube conveying fluid",
+        "multiphase flow",
+        "nonlocal elasticity",
+        "Knudsen number",
+        "slip flow",
+        "Monte Carlo simulation",
+        "confidence interval",
+        "random vibration",
+        "uncertainty",
+        "nonlinear vibration",
+        "fluid-structure interaction"
+      ],
+      "online": "2016/07/26"
+    },
+    "the-effect-of-calibrated-nonlocal-constant-on-the-modal-parameters-and-stability": {
+      "description": "Calibrates the nonlocal constant of a carbon nanotube for each vibration mode and shows how strongly it affects damping and buckling under axial load.",
+      "note": "Shows that the small-scale constant of a carbon nanotube is not one number: it differs from mode to mode and with length and end conditions. It is calibrated against published molecular dynamics frequencies. Larger values lower both natural frequencies and modal damping, and the critical compressive force is very sensitive to them, so the first mode may lose stability earlier than a single fixed constant suggests.",
+      "keywords": [
+        "carbon nanotube",
+        "nonlocal elasticity",
+        "small scale parameter calibration",
+        "mode-dependent nonlocal constant",
+        "molecular dynamics",
+        "axial compression",
+        "buckling",
+        "critical axial force",
+        "modal damping",
+        "modal analysis",
+        "power series method"
+      ],
+      "online": "2015/12/29"
+    },
+    "nonlinear-vibration-and-stability-of-carbon-nanotube-conveying-fluid-embedded-in": {
+      "description": "Analytical critical flow velocity of a fluid-conveying carbon nanotube in an elastic medium, including geometric nonlinearity. In Persian.",
+      "note": "Derives a closed-form relation for the fluid velocity at which a carbon nanotube embedded in an elastic medium becomes unstable, taking large deflection into account. At larger amplitudes the instability appears at a higher flow velocity than linear theory predicts. The paper is in Persian.",
+      "keywords": [
+        "carbon nanotube conveying fluid",
+        "elastic medium",
+        "critical flow velocity",
+        "Lindstedt-Poincare method",
+        "geometric nonlinearity",
+        "Rayleigh beam",
+        "nonlinear resonance frequency",
+        "stability"
+      ]
+    },
+    "statistical-analysis-of-random-uncertainty-in-the-pipes-conveying-multi-phase-fl": {
+      "description": "Monte Carlo study of pipes conveying multiphase flow: how flow velocity and large deflection affect response uncertainty and failure risk. In Persian.",
+      "note": "Studies the vibration of pipes carrying multiphase flow, where the flow acts as a random load. Monte Carlo simulation gives confidence bands of the deflection. Uncertainty falls as flow velocity rises, and the nonlinear model predicts higher failure probabilities. The paper is in Persian.",
+      "keywords": [
+        "pipe conveying fluid",
+        "multiphase flow",
+        "flow-induced vibration",
+        "random excitation",
+        "Monte Carlo simulation",
+        "confidence interval",
+        "uncertainty analysis",
+        "nonlinear vibration",
+        "Galerkin method",
+        "failure probability"
+      ]
+    },
+    "non-linear-nonlocal-vibration-and-stability-analysis-of-axially-moving-nanoscale": {
+      "description": "Stability and parametric resonance of axially moving nanoscale beams with fluctuating speed, showing how nonlocal small-scale effects shift instability.",
+      "note": "Studies a nanoscale beam, such as a carbon nanotube, moving along its axis at a speed that fluctuates slightly. Small-scale effects lower the speeds at which divergence and flutter begin, yet reduce the unstable region and the amplitude when the fluctuation is near twice a natural frequency. Axial motion makes the mode shapes asymmetric.",
+      "keywords": [
+        "axially moving nanobeam",
+        "carbon nanotube",
+        "nonlocal elasticity",
+        "parametric resonance",
+        "divergence instability",
+        "flutter",
+        "time-dependent velocity",
+        "Rayleigh beam",
+        "Kelvin-Voigt model",
+        "method of multiple scales",
+        "nonlinear vibration",
+        "stability"
+      ],
+      "online": "2015/03/28"
+    },
+    "ann-based-modeling-and-reducing-dual-fuel-engine-s-challenging-emissions-by-mult": {
+      "description": "Neural network model of CO and NOx from a diesel-CNG dual-fuel engine, optimized with NSGA-II to find fuel settings that lower both emissions.",
+      "note": "Trains a neural network on 400 measured operating points of a heavy-duty diesel-natural gas engine to predict carbon monoxide and nitrogen oxides, then optimizes the engine settings with a genetic algorithm. The two emissions normally trade off against each other, but the right amounts of natural gas and diesel, together with intake temperature, reduce both. Training correlations were 0.997 for CO and 0.995 for NOx.",
+      "keywords": [
+        "dual-fuel engine",
+        "diesel-CNG engine",
+        "natural gas",
+        "CO emission",
+        "NOx emission",
+        "emission reduction",
+        "artificial neural network",
+        "multi-layer perceptron",
+        "NSGA-II",
+        "multi-objective optimization",
+        "Pareto front",
+        "uncertainty analysis"
+      ],
+      "online": "2016/05/04"
+    },
+    "bearing-fault-detection-using-fuzzy-c-means-and-hybrid-c-means-subtractive-algor": {
+      "description": "Detects ball bearing faults from vibration spectra with fuzzy C-means and a hybrid subtractive clustering method that corrects its wrong diagnoses.",
+      "note": "Diagnoses ball bearings from measured vibration by clustering the first four extremes of the signal spectrum. Six conditions are covered: healthy, inner ring, outer ring and ball damage, and looseness at the shaft or at the support. Choosing the starting points by subtractive clustering let the hybrid method identify all six test cases, while ordinary fuzzy C-means got two of them wrong.",
+      "keywords": [
+        "bearing fault detection",
+        "ball bearing",
+        "fault diagnosis",
+        "condition monitoring",
+        "vibration signal",
+        "fuzzy C-means",
+        "subtractive clustering",
+        "power spectral density",
+        "inner ring fault",
+        "outer ring fault",
+        "predictive maintenance",
+        "pattern recognition"
+      ]
+    }
+  }
+}

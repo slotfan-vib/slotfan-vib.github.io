@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parametric modeling of carbon nanotubes and estimating nonlocal constant using simulated vibration signals-ARMA and ANN based approach | Saeed Lotfan</title>
-  <meta name="description" content="Nonlocal continuum mechanics is a popular growing theory for investigating the dynamic behavior of Carbon nanotubes (CNTs). Estimating the nonlocal…" />
+  <meta name="description" content="Estimates the nonlocal constant of carbon nanotubes from simulated vibration signals, using ARMA time series models and a neural network." />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://saeedlotfan.com/papers/parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s.html" />
 
   <meta name="citation_title" content="Parametric modeling of carbon nanotubes and estimating nonlocal constant using simulated vibration signals-ARMA and ANN based approach">
-  <meta name="citation_author" content="Lotfan, S.">
-  <meta name="citation_author" content="Fathi, R.">
+  <meta name="citation_author" content="Lotfan, Saeed">
+  <meta name="citation_author" content="Fathi, Reza">
   <meta name="citation_publication_date" content="2018">
   <meta name="citation_online_date" content="2018">
   <meta name="citation_journal_title" content="Journal of Central South University">
@@ -19,11 +19,12 @@
   <meta name="citation_firstpage" content="461">
   <meta name="citation_lastpage" content="472">
   <meta name="citation_doi" content="10.1007/s11771-018-3750-7">
-  <meta name="citation_abstract_html_url" content="https://doi.org/10.1007/s11771-018-3750-7">
+  <meta name="citation_abstract_html_url" content="https://saeedlotfan.com/papers/parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s.html">
+  <meta name="citation_keywords" content="carbon nanotube; nonlocal elasticity; nonlocal parameter estimation; small scale effect; ARMA model; time series; artificial neural network; multi-layer perceptron; impulse response; feature reduction; inverse problem">
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Parametric modeling of carbon nanotubes and estimating nonlocal constant using simulated vibration signals-ARMA and ANN based approach" />
-  <meta property="og:description" content="Nonlocal continuum mechanics is a popular growing theory for investigating the dynamic behavior of Carbon nanotubes (CNTs). Estimating the nonlocal…" />
+  <meta property="og:description" content="Estimates the nonlocal constant of carbon nanotubes from simulated vibration signals, using ARMA time series models and a neural network." />
   <meta property="og:url" content="https://saeedlotfan.com/papers/parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s.html" />
   <meta property="og:image" content="https://saeedlotfan.com/PublicationPage/Prametric-JCSU-Lotfan-2018.png" />
   <meta property="og:site_name" content="Saeed Lotfan" />
@@ -44,14 +45,20 @@
   "author": [
     {
       "@type": "Person",
-      "name": "Lotfan, S.",
+      "name": "Saeed Lotfan",
+      "givenName": "Saeed",
+      "familyName": "Lotfan",
+      "alternateName": "Lotfan, S.",
       "url": "https://saeedlotfan.com/",
       "identifier": "https://orcid.org/0000-0001-8616-2120",
       "sameAs": "https://orcid.org/0000-0001-8616-2120"
     },
     {
       "@type": "Person",
-      "name": "Fathi, R."
+      "name": "Reza Fathi",
+      "givenName": "Reza",
+      "familyName": "Fathi",
+      "alternateName": "Fathi, R."
     }
   ],
   "isPartOf": {
@@ -61,6 +68,20 @@
   "abstract": "Nonlocal continuum mechanics is a popular growing theory for investigating the dynamic behavior of Carbon nanotubes (CNTs). Estimating the nonlocal constant is a crucial step in mathematical modeling of CNTs vibration behavior based on this theory. Accordingly, in this study a vibration-based nonlocal parameter estimation technique, which can be competitive because of its lower instrumentation and data analysis costs, is proposed. To this end, the nonlocal models of the CNT by using the linear and nonlinear theories are established. Then, time response of the CNT to impulsive force is derived by solving the governing equations numerically. By using these time responses the parametric model of the CNT is constructed via the autoregressive moving average (ARMA) method. The appropriate ARMA parameters, which are chosen by an introduced feature reduction technique, are considered features to identify the value of the nonlocal constant. In this regard, a multi-layer perceptron (MLP) network has been trained to construct the complex relation between the ARMA parameters and the nonlocal constant. After training the MLP, based on the assumed linear and nonlinear models, the ability of the proposed method is evaluated and it is shown that the nonlocal parameter can be estimated with high accuracy in the presence/absence of nonlinearity.",
   "url": "https://saeedlotfan.com/papers/parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s.html",
   "datePublished": "2018",
+  "description": "Offers a low-cost way to find the small-scale (nonlocal) constant needed in beam models of carbon nanotubes. The simulated response to an impulse is fitted with an ARMA time series model, and a neural network maps its coefficients to the constant. Estimates match the true values with correlation above 0.998, for both linear and nonlinear vibration, and the relative error is smaller in the nonlinear case.",
+  "keywords": [
+    "carbon nanotube",
+    "nonlocal elasticity",
+    "nonlocal parameter estimation",
+    "small scale effect",
+    "ARMA model",
+    "time series",
+    "artificial neural network",
+    "multi-layer perceptron",
+    "impulse response",
+    "feature reduction",
+    "inverse problem"
+  ],
   "identifier": {
     "@type": "PropertyValue",
     "propertyName": "DOI",

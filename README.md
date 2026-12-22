@@ -9,6 +9,7 @@ Change a fact in its source and every page that shows it follows.
 | What | Source | Shown on |
 |---|---|---|
 | Publications (title, authors, abstract, DOI, figure) | `publications_data.json` | Publications, paper pages `papers/*.html`, home counts, Research counts and themes |
+| Search description, note, keywords and full author names of each paper | `papers_seo.json` (keyed by page slug; own words, never paper text) | Not visible: meta tags and JSON-LD of `papers/*.html` |
 | Which project a paper belongs to | `"project": "<key>"` in `publications_data.json` | "Part of project" on Publications and paper pages, project paper counts |
 | Funded projects that have papers | `PROJECTS` in `build_seo.py` (page = its story page, or its card `research.html#project-…`) + the card on `research.html` | Research, paper pages, Publications links, home "Funded projects" |
 | Research themes | `THEMES` in `site.js` (optional `"themes": [...]` in a paper places it by hand) | Research theme links and counts, Publications theme filter |
@@ -60,7 +61,7 @@ Read this file first, then make the edit in its source and finish with the two c
 
 - **A paper:** add an entry to `publications_data.json` (newest first; `type` is `Journal`, `Conference`,
   `Presentation` or `Poster`; figure in `PublicationPage/`). Add `"project": "<key>"` if a funded project
-  produced it. Run `build_seo.py`. Add a news card on the home page if wanted.
+  produced it. Add its search notes to `papers_seo.json`. Run `build_seo.py`. Add a news card on the home page if wanted.
 - **A news card:** copy one `<article class="news-item">` on `index.html`, newest first. Follow the
   wording patterns below. The "Show all news (N)" count updates itself.
 - **A student:** copy one `person-card` on `people.html` into the right group. Run `build_seo.py`.
