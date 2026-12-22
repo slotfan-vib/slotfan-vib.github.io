@@ -13,7 +13,7 @@ Produces / updates:
   * sitemap.xml        -> every page including the per-paper and note pages
   * robots.txt         -> crawler policy (AI crawlers welcomed) + sitemap pointer
   * every page          -> the header (menu, logo) and footer
-  * index.html          -> the short project list, from the cards on research.html
+  * index.html          -> the short project list and student photos, from research.html and people.html
   * every top-level page -> ?v=ASSET_V on style.css / site.js / teaching.js, and
                           the numbers written in the HTML (home tiles, Research,
                           Publications and Teaching headers) recounted from
@@ -41,7 +41,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222g"
+ASSET_V = "20261222h"
 
 # The lab's name. The header and footer of every page come from here. The hand-written
 # pages also say it in their text and <title>: replace it there too (see README.md),
@@ -782,6 +782,16 @@ def home_projects():
     return '      <ul class="home-projects">\n' + "\n".join(rows) + "\n      </ul>\n"
 
 
+def home_people():
+    """Photos of the current students and M.Sc. alumni for the home page."""
+    people = strip_comments(read_page("people.html")).replace("\r\n", "\n")
+    people = people[:people.index('id="ug-heading-list"')]
+    faces = re.findall(r'<img class="person-photo" src="([^"]+)" alt="([^"]+)"', people)[:6]
+    rows = "".join(f'<li><img src="{src}" alt="{alt}" title="{alt}" width="44" height="44" loading="lazy" decoding="async"></li>'
+                   for src, alt in faces)
+    return f'            <ul class="lab-faces">{rows}</ul>\n'
+
+
 def sync_static_pages(pubs):
     counts = site_counts(pubs)
     changed = []
@@ -798,6 +808,8 @@ def sync_static_pages(pubs):
         if page == "index.html":
             new = re.sub(r"(<!-- home-projects:start -->\n).*?( *<!-- home-projects:end -->)",
                          lambda m: m.group(1) + home_projects() + m.group(2), new, count=1, flags=re.S)
+            new = re.sub(r"(<!-- home-people:start -->\n).*?( *<!-- home-people:end -->)",
+                         lambda m: m.group(1) + home_people() + m.group(2), new, count=1, flags=re.S)
         for key in ("publications", "journal", "project-papers", "students", "projects"):
             new = set_numbers(new, "data-count", key, counts[key])
         for key in PROJECTS:

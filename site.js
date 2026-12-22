@@ -76,8 +76,8 @@
       btn.textContent = open ? 'Show less' : 'Read more';
     });
   });
-  /* Show the latest six items; "Show all news" reveals the rest in place. */
-  var LATEST = 6;
+  /* Show the latest three items; "Show all news" reveals the rest in place. */
+  var LATEST = 3;
   var newsList = document.getElementById('news-list');
   var newsToggle = document.querySelector('.news-toggle');
   if (newsList && newsToggle && newsCards.length > LATEST) {
