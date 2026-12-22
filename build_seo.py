@@ -41,7 +41,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222i"
+ASSET_V = "20261222j"
 
 # The lab's name. The header and footer of every page come from here. The hand-written
 # pages also say it in their text and <title>: replace it there too (see README.md),
@@ -799,7 +799,7 @@ def sync_static_pages(pubs):
         raw = read_page(page)
         eol = "\r\n" if "\r\n" in raw else "\n"   # keep each file's own line endings
         doc = raw.replace("\r\n", "\n")
-        new = re.sub(r'((?:style|site|teaching|publications-style)\.(?:css|js))\?v=[\w.-]+', rf"\1?v={ASSET_V}", doc)
+        new = re.sub(r'((?:style|site|teaching|figures|publications-style)\.(?:css|js))\?v=[\w.-]+', rf"\1?v={ASSET_V}", doc)
         up = "../" * page.count("/")
         active = re.search(r'<a href="(?:\.\./)*([\w.-]+)" class="active"', new)
         nav, foot = site_nav(active.group(1) if active else page, up), site_footer()

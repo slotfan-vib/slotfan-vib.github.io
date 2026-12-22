@@ -22,7 +22,7 @@ Change a fact in its source and every page that shows it follows.
 | Biography, positions, degrees | `saeed-lotfan.html` | Profile page, CV |
 | Short project list on the home page | cards on `research.html` | Home "Research Projects" |
 | Student photos on the home page | cards on `people.html` (current students, M.Sc. alumni) | Home "Our Team" |
-| Research figures on the home page | the models in `build_figures.py` (needs numpy, scipy, scikit-learn, Pillow) | Home "Who We Are", `figures/` |
+| Research figures on the home page | the drawings in `figures.js`; after a change run `node figures.js` to rewrite the still versions | Home "Who We Are" |
 | Logo files, site icons, share image | `build_brand.py` | `brand/`, `favicon.png`, `apple-touch-icon.png` |
 | Asset version (cache busting) | `ASSET_V` in `build_seo.py` | `?v=` on every page |
 

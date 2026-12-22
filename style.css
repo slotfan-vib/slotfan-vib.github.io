@@ -417,23 +417,145 @@ main.container { min-height: 60vh; }
 .home-page #news { margin-top: 60px; }
 
 .lab-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; margin: 0; padding: 0; list-style: none; }
-.theme-fig { display: block; width: 100%; height: auto; margin-bottom: 12px; padding: 10px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-sans); }
-.theme-fig text { fill: var(--ink); font-size: 13px; }
-.theme-fig .f-tick { fill: var(--ink-2); font-size: 12px; }
-.theme-fig .f-lab { fill: var(--accent); font-weight: 600; }
-.theme-fig path, .theme-fig circle { fill: none; stroke-linejoin: round; }
-.theme-fig .f-axis { stroke: var(--ink-2); stroke-width: 1; }
-.theme-fig .f-frame { fill: none; stroke: var(--line-strong); stroke-width: 1; }
-.theme-fig .f-bar { stroke: var(--line-strong); }
-.theme-fig .f-ghost { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
-.theme-fig .f-clamp { stroke: var(--ink); stroke-width: 4; }
-.theme-fig .f-c1 { stroke: var(--accent); stroke-width: 2; }
-.theme-fig .f-c2 { stroke: var(--c-project); stroke-width: 2; }
-.theme-fig .f-c3 { stroke: var(--c-presentation); stroke-width: 2; stroke-dasharray: 9 3; }
-.theme-fig .f-dash { stroke-width: 1.6; stroke-dasharray: 4 3; }
-.theme-fig .f-gap { fill: var(--c-project); fill-opacity: 0.14; }
-.theme-fig .f-open { fill: var(--surface); stroke: var(--c-project); stroke-width: 1.8; }
-.theme-fig .f-sensor { fill: #ffffff; stroke: #101317; stroke-width: 1.6; }
+/* Theme figures: schematics drawn by build_figures.py. Tones k (structure), n (supports) and
+   w (highlight) run from shade (0) to lit (11); the two ends are set per colour theme below. */
+.theme-fig { display: block; width: 100%; height: auto; margin-bottom: 12px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-sans);
+  --f-hi: #b86a08;
+  --k-lit: color-mix(in srgb, var(--accent) 10%, #ffffff); --k-shade: color-mix(in srgb, var(--accent) 92%, #000000);
+  --n-lit: #f3f5f8; --n-shade: #7c8794;
+  --w-lit: #fbe3bd; --w-shade: #b86a08; }
+:root[data-theme='dark'] .theme-fig { --f-hi: #f0b35f;
+  --k-lit: color-mix(in srgb, var(--accent) 80%, #ffffff); --k-shade: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  --n-lit: #aeb9c7; --n-shade: #2a3340;
+  --w-lit: #ffd9a0; --w-shade: #7a4a12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme-fig { --f-hi: #f0b35f;
+  --k-lit: color-mix(in srgb, var(--accent) 80%, #ffffff); --k-shade: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  --n-lit: #aeb9c7; --n-shade: #2a3340;
+  --w-lit: #ffd9a0; --w-shade: #7a4a12; } }
+.theme-fig path, .theme-fig circle, .theme-fig ellipse, .theme-fig rect { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.theme-fig [class^="k"], .theme-fig [class^="n"], .theme-fig [class^="w"] { fill: currentColor; stroke: none; }
+.theme-fig .s { stroke: currentColor; stroke-width: 0.7; }
+.theme-fig .k0 { color: color-mix(in srgb, var(--k-lit) 0.0%, var(--k-shade)); }
+.theme-fig .k1 { color: color-mix(in srgb, var(--k-lit) 2.1%, var(--k-shade)); }
+.theme-fig .k2 { color: color-mix(in srgb, var(--k-lit) 4.3%, var(--k-shade)); }
+.theme-fig .k3 { color: color-mix(in srgb, var(--k-lit) 6.4%, var(--k-shade)); }
+.theme-fig .k4 { color: color-mix(in srgb, var(--k-lit) 8.5%, var(--k-shade)); }
+.theme-fig .k5 { color: color-mix(in srgb, var(--k-lit) 10.6%, var(--k-shade)); }
+.theme-fig .k6 { color: color-mix(in srgb, var(--k-lit) 12.8%, var(--k-shade)); }
+.theme-fig .k7 { color: color-mix(in srgb, var(--k-lit) 14.9%, var(--k-shade)); }
+.theme-fig .k8 { color: color-mix(in srgb, var(--k-lit) 17.0%, var(--k-shade)); }
+.theme-fig .k9 { color: color-mix(in srgb, var(--k-lit) 19.1%, var(--k-shade)); }
+.theme-fig .k10 { color: color-mix(in srgb, var(--k-lit) 21.3%, var(--k-shade)); }
+.theme-fig .k11 { color: color-mix(in srgb, var(--k-lit) 23.4%, var(--k-shade)); }
+.theme-fig .k12 { color: color-mix(in srgb, var(--k-lit) 25.5%, var(--k-shade)); }
+.theme-fig .k13 { color: color-mix(in srgb, var(--k-lit) 27.7%, var(--k-shade)); }
+.theme-fig .k14 { color: color-mix(in srgb, var(--k-lit) 29.8%, var(--k-shade)); }
+.theme-fig .k15 { color: color-mix(in srgb, var(--k-lit) 31.9%, var(--k-shade)); }
+.theme-fig .k16 { color: color-mix(in srgb, var(--k-lit) 34.0%, var(--k-shade)); }
+.theme-fig .k17 { color: color-mix(in srgb, var(--k-lit) 36.2%, var(--k-shade)); }
+.theme-fig .k18 { color: color-mix(in srgb, var(--k-lit) 38.3%, var(--k-shade)); }
+.theme-fig .k19 { color: color-mix(in srgb, var(--k-lit) 40.4%, var(--k-shade)); }
+.theme-fig .k20 { color: color-mix(in srgb, var(--k-lit) 42.6%, var(--k-shade)); }
+.theme-fig .k21 { color: color-mix(in srgb, var(--k-lit) 44.7%, var(--k-shade)); }
+.theme-fig .k22 { color: color-mix(in srgb, var(--k-lit) 46.8%, var(--k-shade)); }
+.theme-fig .k23 { color: color-mix(in srgb, var(--k-lit) 48.9%, var(--k-shade)); }
+.theme-fig .k24 { color: color-mix(in srgb, var(--k-lit) 51.1%, var(--k-shade)); }
+.theme-fig .k25 { color: color-mix(in srgb, var(--k-lit) 53.2%, var(--k-shade)); }
+.theme-fig .k26 { color: color-mix(in srgb, var(--k-lit) 55.3%, var(--k-shade)); }
+.theme-fig .k27 { color: color-mix(in srgb, var(--k-lit) 57.4%, var(--k-shade)); }
+.theme-fig .k28 { color: color-mix(in srgb, var(--k-lit) 59.6%, var(--k-shade)); }
+.theme-fig .k29 { color: color-mix(in srgb, var(--k-lit) 61.7%, var(--k-shade)); }
+.theme-fig .k30 { color: color-mix(in srgb, var(--k-lit) 63.8%, var(--k-shade)); }
+.theme-fig .k31 { color: color-mix(in srgb, var(--k-lit) 66.0%, var(--k-shade)); }
+.theme-fig .k32 { color: color-mix(in srgb, var(--k-lit) 68.1%, var(--k-shade)); }
+.theme-fig .k33 { color: color-mix(in srgb, var(--k-lit) 70.2%, var(--k-shade)); }
+.theme-fig .k34 { color: color-mix(in srgb, var(--k-lit) 72.3%, var(--k-shade)); }
+.theme-fig .k35 { color: color-mix(in srgb, var(--k-lit) 74.5%, var(--k-shade)); }
+.theme-fig .k36 { color: color-mix(in srgb, var(--k-lit) 76.6%, var(--k-shade)); }
+.theme-fig .k37 { color: color-mix(in srgb, var(--k-lit) 78.7%, var(--k-shade)); }
+.theme-fig .k38 { color: color-mix(in srgb, var(--k-lit) 80.9%, var(--k-shade)); }
+.theme-fig .k39 { color: color-mix(in srgb, var(--k-lit) 83.0%, var(--k-shade)); }
+.theme-fig .k40 { color: color-mix(in srgb, var(--k-lit) 85.1%, var(--k-shade)); }
+.theme-fig .k41 { color: color-mix(in srgb, var(--k-lit) 87.2%, var(--k-shade)); }
+.theme-fig .k42 { color: color-mix(in srgb, var(--k-lit) 89.4%, var(--k-shade)); }
+.theme-fig .k43 { color: color-mix(in srgb, var(--k-lit) 91.5%, var(--k-shade)); }
+.theme-fig .k44 { color: color-mix(in srgb, var(--k-lit) 93.6%, var(--k-shade)); }
+.theme-fig .k45 { color: color-mix(in srgb, var(--k-lit) 95.7%, var(--k-shade)); }
+.theme-fig .k46 { color: color-mix(in srgb, var(--k-lit) 97.9%, var(--k-shade)); }
+.theme-fig .k47 { color: color-mix(in srgb, var(--k-lit) 100.0%, var(--k-shade)); }
+.theme-fig .n0 { color: color-mix(in srgb, var(--n-lit) 0%, var(--n-shade)); }
+.theme-fig .n1 { color: color-mix(in srgb, var(--n-lit) 4%, var(--n-shade)); }
+.theme-fig .n2 { color: color-mix(in srgb, var(--n-lit) 9%, var(--n-shade)); }
+.theme-fig .n3 { color: color-mix(in srgb, var(--n-lit) 13%, var(--n-shade)); }
+.theme-fig .n4 { color: color-mix(in srgb, var(--n-lit) 17%, var(--n-shade)); }
+.theme-fig .n5 { color: color-mix(in srgb, var(--n-lit) 22%, var(--n-shade)); }
+.theme-fig .n6 { color: color-mix(in srgb, var(--n-lit) 26%, var(--n-shade)); }
+.theme-fig .n7 { color: color-mix(in srgb, var(--n-lit) 30%, var(--n-shade)); }
+.theme-fig .n8 { color: color-mix(in srgb, var(--n-lit) 35%, var(--n-shade)); }
+.theme-fig .n9 { color: color-mix(in srgb, var(--n-lit) 39%, var(--n-shade)); }
+.theme-fig .n10 { color: color-mix(in srgb, var(--n-lit) 43%, var(--n-shade)); }
+.theme-fig .n11 { color: color-mix(in srgb, var(--n-lit) 48%, var(--n-shade)); }
+.theme-fig .n12 { color: color-mix(in srgb, var(--n-lit) 52%, var(--n-shade)); }
+.theme-fig .n13 { color: color-mix(in srgb, var(--n-lit) 57%, var(--n-shade)); }
+.theme-fig .n14 { color: color-mix(in srgb, var(--n-lit) 61%, var(--n-shade)); }
+.theme-fig .n15 { color: color-mix(in srgb, var(--n-lit) 65%, var(--n-shade)); }
+.theme-fig .n16 { color: color-mix(in srgb, var(--n-lit) 70%, var(--n-shade)); }
+.theme-fig .n17 { color: color-mix(in srgb, var(--n-lit) 74%, var(--n-shade)); }
+.theme-fig .n18 { color: color-mix(in srgb, var(--n-lit) 78%, var(--n-shade)); }
+.theme-fig .n19 { color: color-mix(in srgb, var(--n-lit) 83%, var(--n-shade)); }
+.theme-fig .n20 { color: color-mix(in srgb, var(--n-lit) 87%, var(--n-shade)); }
+.theme-fig .n21 { color: color-mix(in srgb, var(--n-lit) 91%, var(--n-shade)); }
+.theme-fig .n22 { color: color-mix(in srgb, var(--n-lit) 96%, var(--n-shade)); }
+.theme-fig .n23 { color: color-mix(in srgb, var(--n-lit) 100%, var(--n-shade)); }
+.theme-fig .w0 { color: color-mix(in srgb, var(--w-lit) 0%, var(--w-shade)); }
+.theme-fig .w1 { color: color-mix(in srgb, var(--w-lit) 4%, var(--w-shade)); }
+.theme-fig .w2 { color: color-mix(in srgb, var(--w-lit) 9%, var(--w-shade)); }
+.theme-fig .w3 { color: color-mix(in srgb, var(--w-lit) 13%, var(--w-shade)); }
+.theme-fig .w4 { color: color-mix(in srgb, var(--w-lit) 17%, var(--w-shade)); }
+.theme-fig .w5 { color: color-mix(in srgb, var(--w-lit) 22%, var(--w-shade)); }
+.theme-fig .w6 { color: color-mix(in srgb, var(--w-lit) 26%, var(--w-shade)); }
+.theme-fig .w7 { color: color-mix(in srgb, var(--w-lit) 30%, var(--w-shade)); }
+.theme-fig .w8 { color: color-mix(in srgb, var(--w-lit) 35%, var(--w-shade)); }
+.theme-fig .w9 { color: color-mix(in srgb, var(--w-lit) 39%, var(--w-shade)); }
+.theme-fig .w10 { color: color-mix(in srgb, var(--w-lit) 43%, var(--w-shade)); }
+.theme-fig .w11 { color: color-mix(in srgb, var(--w-lit) 48%, var(--w-shade)); }
+.theme-fig .w12 { color: color-mix(in srgb, var(--w-lit) 52%, var(--w-shade)); }
+.theme-fig .w13 { color: color-mix(in srgb, var(--w-lit) 57%, var(--w-shade)); }
+.theme-fig .w14 { color: color-mix(in srgb, var(--w-lit) 61%, var(--w-shade)); }
+.theme-fig .w15 { color: color-mix(in srgb, var(--w-lit) 65%, var(--w-shade)); }
+.theme-fig .w16 { color: color-mix(in srgb, var(--w-lit) 70%, var(--w-shade)); }
+.theme-fig .w17 { color: color-mix(in srgb, var(--w-lit) 74%, var(--w-shade)); }
+.theme-fig .w18 { color: color-mix(in srgb, var(--w-lit) 78%, var(--w-shade)); }
+.theme-fig .w19 { color: color-mix(in srgb, var(--w-lit) 83%, var(--w-shade)); }
+.theme-fig .w20 { color: color-mix(in srgb, var(--w-lit) 87%, var(--w-shade)); }
+.theme-fig .w21 { color: color-mix(in srgb, var(--w-lit) 91%, var(--w-shade)); }
+.theme-fig .w22 { color: color-mix(in srgb, var(--w-lit) 96%, var(--w-shade)); }
+.theme-fig .w23 { color: color-mix(in srgb, var(--w-lit) 100%, var(--w-shade)); }
+.theme-fig.is-live { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.theme-fig.is-dragging { cursor: grabbing; }
+.theme-fig .e { stroke: var(--ink); stroke-width: 1.3; }
+.theme-fig .e-on { stroke: var(--ink); stroke-width: 1.3; }
+.theme-fig .e2 { stroke: var(--ink); stroke-width: 0.8; stroke-opacity: 0.4; }
+.theme-fig .ax { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 9 3 2 3; stroke-linecap: butt; }
+.theme-fig .g { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 4 3; }
+.theme-fig .a { stroke: var(--f-hi); stroke-width: 2; }
+.theme-fig .af { fill: var(--f-hi); stroke: var(--f-hi); stroke-width: 1; }
+.theme-fig .shadow { fill: var(--ink); fill-opacity: 0.06; }
+.theme-fig text { fill: var(--ink-2); font-size: 15px; }
+.theme-fig .m { stroke: var(--surface); stroke-width: 0.7; }
+.theme-fig .lk { stroke: var(--f-hi); stroke-width: 1; stroke-dasharray: 2 3; }
+.theme-fig .node { stroke: var(--ink); stroke-width: 3.8; }
+.theme-fig .sens { fill: var(--f-hi); stroke: var(--ink); stroke-width: 1; }
+.theme-fig .ln { stroke: var(--accent); }
+.theme-fig .nd { fill: var(--k-lit); stroke: var(--ink); stroke-width: 1.3; }
+.theme-fig .nd-io { fill: var(--w-lit); }
+.theme-fig .nd-hi { fill: #ffffff; fill-opacity: 0.75; }
+.theme-fig .cnt-b { stroke: var(--accent); stroke-width: 1; stroke-opacity: 0.3; }
+.theme-fig .cnt-f { stroke: var(--accent); stroke-width: 1.9; }
+.theme-fig .atom { stroke: var(--ink); stroke-width: 4.4; }
+.theme-fig .fluid { stroke: var(--f-hi); stroke-opacity: 0.2; stroke-linecap: butt; }
+.theme-fig .it { font-style: italic; fill: var(--ink); }
+.theme-fig text { stroke: none; font-weight: 500; }
 .lab-themes h3, .home-projects h3, .lab-person h3 { margin: 0 0 4px; font-size: 1.04rem; line-height: 1.4; }
 .lab-themes h3 a, .home-projects h3 a, .lab-person h3 a { color: var(--ink); }
 .lab-themes h3 a:hover, .home-projects h3 a:hover, .lab-person h3 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
@@ -1623,4 +1745,33 @@ html.pv-lock { overflow: hidden; }
   .contact-grid, .contact-paths { grid-template-columns: 1fr; }
   .contact-card { padding: 20px 18px; }
 
+}
+
+/* ---------------------------------------------------------------------------
+   Home page as a lab site, not a weblog: a wider page, three figures in a row,
+   and news as a grid of picture tiles instead of a feed of posts. Phones keep
+   the single-column layout above.
+   --------------------------------------------------------------------------- */
+.home-page { max-width: var(--container); }
+@media (min-width: 761px) {
+  .lab-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 22px; }
+  .home-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .news-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .home-page .news-item {
+    display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0; padding: 0; overflow: hidden;
+    border-left-width: 1px; border-left-color: var(--line);
+  }
+  .home-page .featured-news { background: var(--surface); border-color: var(--accent); }
+  .home-page .news-content { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 14px; }
+  .home-page .news-thumbnail {
+    width: 100%; height: 150px; padding: 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  }
+  .home-page .news-title { font-size: 0.97rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .home-page .news-desc { display: none; }
+  .home-page .news-item.open .news-desc { display: block; font-size: 0.86rem; }
+  .home-page .news-actions { margin-top: auto; padding-top: 8px; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .lab-themes, .home-page .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-projects { grid-template-columns: minmax(0, 1fr); }
 }
