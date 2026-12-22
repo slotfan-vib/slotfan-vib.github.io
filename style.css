@@ -1,5 +1,5 @@
 /* ============================================================================
-   Vibrations Lab / Saeed Lotfan — site design system
+   Eigen Lab / Saeed Lotfan — site design system
    Style: Swiss / Technical · elegant, minimal, fast, responsive, themed.
    Fonts: Inter (UI/body) + JetBrains Mono (labels, indices, data).
    All interactive motion respects prefers-reduced-motion.
@@ -407,6 +407,7 @@ main.container { min-height: 60vh; }
   margin: 12px 0 52px;
 }
 .lab-hero h1 { margin-bottom: 8px; font-size: clamp(2.3rem, 1.5rem + 3vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+.lab-field { margin-bottom: 14px; font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--accent); text-wrap: balance; }
 .lab-place { margin-bottom: 20px; color: var(--ink-2); }
 .lab-place a { font-weight: 500; }
 .lab-lead { margin-bottom: 26px; font-size: 1.1rem; line-height: 1.65; color: var(--ink); text-wrap: pretty; }

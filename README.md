@@ -1,6 +1,6 @@
 # slotfan-vib.github.io
 
-The website of the Vibrations Lab at Gebze Technical University and of its director, Saeed Lotfan:
+The website of Eigen Lab at Gebze Technical University and of its director, Saeed Lotfan:
 [saeedlotfan.com](https://saeedlotfan.com) (GitHub Pages, plain HTML/CSS/JS). The home page (`index.html`)
 speaks for the lab; `saeed-lotfan.html` holds the photo, biography, timeline and CV.
 
@@ -70,8 +70,8 @@ Read this file first, then make the edit in its source and finish with the comma
 
 ## Renaming the lab
 
-1. Replace `Vibrations Lab at GTU` and then `Vibrations Lab` in the hand-written files: the top-level
-   `*.html` pages, `projects/*.html`, `build_seo.py` (`LAB`, `LAB_FULL`) and this file. Leave
+1. Replace `Eigen Lab at GTU` and then `Eigen Lab` in the hand-written files: the top-level
+   `*.html` pages, `projects/*.html`, `build_seo.py` (`LAB`, `LAB_FULL`; `LAB_FIELD` is the subtitle) and this file. Leave
    "Vibration and Modal Analysis Lab" (Tabriz) alone.
 2. Run `python build_brand.py`, `python build_seo.py` and `python check_site.py`.
 

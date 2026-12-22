@@ -30,6 +30,7 @@ OUT = ROOT / "brand"
 BLUE = "#14417a"
 SHAPE = re.search(r'<path d="([^"]+)"', build_seo.site_nav()).group(1)
 NAME = html.escape(build_seo.LAB)
+FIELD = html.escape(build_seo.LAB_FIELD)
 
 
 def mark(radius=14):
@@ -58,9 +59,9 @@ def shoot(body, w, h, target):
 def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "mark.svg").write_text(svg(mark(), 64, 64) + "\n", encoding="utf-8")
-    width = 84 + round(len(build_seo.LAB) * 17.5)
+    width = 84 + round(max(len(build_seo.LAB) * 17.5, len(build_seo.LAB_FIELD) * 7.2))
     words = (f'<text x="80" y="33" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#101317">{NAME}</text>'
-             '<text x="81" y="55" font-family="Inter, Arial, sans-serif" font-size="14" fill="#5f6873">Gebze Technical University</text>')
+             f'<text x="81" y="55" font-family="Inter, Arial, sans-serif" font-size="14" fill="#5f6873">{FIELD}</text>')
     (OUT / "logo.svg").write_text(svg(mark() + words, width, 64) + "\n", encoding="utf-8")
 
     for name, px, radius in (("brand/icon-512.png", 512, 14), ("apple-touch-icon.png", 180, 0), ("favicon.png", 96, 14)):
@@ -68,8 +69,8 @@ def main():
     card = (f'<div style="width:1200px;height:630px;padding:0 90px;background:#fbfbfc;display:flex;align-items:center;gap:56px">'
             f'{svg(mark(), 64, 64, " width=240 height=240 style=flex-shrink:0")}<div>'
             f'<div style="font-size:82px;font-weight:700;letter-spacing:-2.5px;line-height:1.08;color:#101317">{NAME}</div>'
-            '<div style="margin-top:20px;font-size:36px;color:#3a424d">Gebze Technical University</div>'
-            '<div style="margin-top:8px;font-size:30px;color:#5f6873">saeedlotfan.com</div></div></div>')
+            f'<div style="margin-top:20px;font-size:32px;font-weight:600;white-space:nowrap;color:{BLUE}">{FIELD}</div>'
+            '<div style="margin-top:10px;font-size:30px;color:#5f6873">Gebze Technical University</div></div></div>')
     shoot(card, 1200, 630, OUT / "share-card.png")
     print("Brand: wrote brand/, favicon.png and apple-touch-icon.png.")
 
