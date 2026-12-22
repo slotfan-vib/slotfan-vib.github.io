@@ -261,7 +261,7 @@ main.container { min-height: 60vh; }
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
 
-/* The lab's mark: a resonance peak leaning over, as in the home page figure */
+/* The lab's mark: a resonance peak leaning over */
 .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .brand-mark rect { fill: var(--accent); }
 .brand-mark path { fill: none; stroke: var(--on-accent); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -346,7 +346,7 @@ main.container { min-height: 60vh; }
    news all share the same edges. Wider than a reading measure, still balanced. */
 .home-page { max-width: 880px; padding-bottom: 20px; }
 .home-page .about-section, .home-page .metrics { max-width: none; }
-.home-page .metrics { margin: 4px 0 0; }
+.home-page .metrics { margin: 32px 0 0; }
 .home-page #timeline { max-width: none; margin: 0; }
 .home-page .timeline-block { max-width: none; margin: 28px 0 8px; }
 
@@ -401,52 +401,39 @@ main.container { min-height: 60vh; }
 
 .section-divider { height: 1px; background: var(--line); border: 0; margin: 48px 0; }
 
-/* Lab introduction: who we are beside a live resonance curve (site.js) */
+/* Lab name and actions */
 .lab-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center;
-  margin: 12px 0 52px;
+  margin: 12px 0 44px;
 }
 .lab-hero h1 { margin-bottom: 8px; font-size: clamp(2.3rem, 1.5rem + 3vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
 .lab-field { margin-bottom: 14px; font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--accent); text-wrap: balance; }
 .lab-place { margin-bottom: 20px; color: var(--ink-2); }
 .lab-place a { font-weight: 500; }
-.lab-lead { margin-bottom: 26px; font-size: 1.1rem; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .lab-actions .i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-.resonance { margin: 0; }
-.resonance svg { display: block; width: 100%; height: auto; }
-.resonance path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.res-axis { stroke: var(--line-strong); stroke-width: 1.2; }
-.res-ghost { stroke: var(--accent); stroke-width: 1.2; opacity: 0.28; }
-.res-stable { stroke: var(--accent); stroke-width: 3.2; }
-.res-unstable { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 1 6; }
-.res-label { fill: var(--muted); font-family: var(--font-sans); font-size: 12px; }
-.res-control { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
-.res-control[hidden] { display: none; }
-.res-control input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.resonance figcaption { font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
 
 .home-section { margin: 60px 0 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
 .home-section h2 { margin-top: 0; }
 .home-page #news { margin-top: 60px; }
 
-.lab-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; margin: 0; padding: 0; list-style: none; }
-.theme-fig { display: block; width: 100%; height: auto; margin-bottom: 12px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.theme-fig path, .theme-fig rect, .theme-fig ellipse { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.theme-fig .f-main { stroke: var(--accent); stroke-width: 1.8; }
-.theme-fig .f-fine { stroke-width: 1.3; }
-.theme-fig .f-second { stroke: var(--c-project); stroke-width: 1.5; }
-.theme-fig .f-thin, .theme-fig .f-thin2 { stroke: var(--accent); stroke-width: 0.7; opacity: 0.7; }
-.theme-fig .f-thin2 { stroke-width: 0.9; opacity: 1; }
-.theme-fig .f-ghost { stroke: var(--line-strong); stroke-width: 1; }
-.theme-fig .f-dash { stroke: var(--c-project); stroke-width: 0.9; stroke-dasharray: 2 3; }
-.theme-fig .f-soft { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 0.8; }
-.theme-fig .f-block, .theme-fig .f-fill { fill: var(--accent); fill-opacity: 0.22; stroke: none; }
-.theme-fig .f-fill { fill: var(--accent-soft); fill-opacity: 1; stroke: var(--accent); stroke-width: 1.4; }
-.theme-fig .f-dot { fill: var(--accent); }
-.theme-fig .f-dot2 { fill: var(--c-project); }
-.theme-fig .f-node { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.lab-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; margin: 0; padding: 0; list-style: none; }
+.theme-fig { display: block; width: 100%; height: auto; margin-bottom: 12px; padding: 10px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-sans); }
+.theme-fig text { fill: var(--ink); font-size: 13px; }
+.theme-fig .f-tick { fill: var(--ink-2); font-size: 12px; }
+.theme-fig .f-lab { fill: var(--accent); font-weight: 600; }
+.theme-fig path, .theme-fig circle { fill: none; stroke-linejoin: round; }
+.theme-fig .f-axis { stroke: var(--ink-2); stroke-width: 1; }
+.theme-fig .f-frame { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.theme-fig .f-bar { stroke: var(--line-strong); }
+.theme-fig .f-ghost { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.theme-fig .f-clamp { stroke: var(--ink); stroke-width: 4; }
+.theme-fig .f-c1 { stroke: var(--accent); stroke-width: 2; }
+.theme-fig .f-c2 { stroke: var(--c-project); stroke-width: 2; }
+.theme-fig .f-c3 { stroke: var(--c-presentation); stroke-width: 2; stroke-dasharray: 9 3; }
+.theme-fig .f-dash { stroke-width: 1.6; stroke-dasharray: 4 3; }
+.theme-fig .f-gap { fill: var(--c-project); fill-opacity: 0.14; }
+.theme-fig .f-open { fill: var(--surface); stroke: var(--c-project); stroke-width: 1.8; }
+.theme-fig .f-sensor { fill: #ffffff; stroke: #101317; stroke-width: 1.6; }
 .lab-themes h3, .home-projects h3, .lab-person h3 { margin: 0 0 4px; font-size: 1.04rem; line-height: 1.4; }
 .lab-themes h3 a, .home-projects h3 a, .lab-person h3 a { color: var(--ink); }
 .lab-themes h3 a:hover, .home-projects h3 a:hover, .lab-person h3 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
@@ -476,13 +463,12 @@ main.container { min-height: 60vh; }
 .lab-faces li + li { margin-left: -8px; }
 
 @media (max-width: 760px) {
-  .lab-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; margin: 0 0 40px; }
-  .lab-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .lab-hero { margin: 0 0 36px; }
+  .lab-themes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .lab-people { grid-template-columns: minmax(0, 1fr); }
   .home-section, .home-page #news { margin-top: 48px; }
 }
 @media (max-width: 480px) {
-  .lab-themes p { display: none; }   /* the figure and the name are enough on a phone */
   .home-projects li { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; }
   .home-projects img { width: 76px; height: 64px; padding: 3px; }
   .lab-person { padding: 18px 16px; gap: 16px; }

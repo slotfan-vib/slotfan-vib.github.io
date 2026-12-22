@@ -41,7 +41,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222h"
+ASSET_V = "20261222i"
 
 # The lab's name. The header and footer of every page come from here. The hand-written
 # pages also say it in their text and <title>: replace it there too (see README.md),
