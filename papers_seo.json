@@ -88,7 +88,7 @@
     },
     "inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon": {
       "description": "Recovers full displacement and strain fields of beams and plates from a few noisy sensors, using a Chebyshev inverse method with compressed sensing.",
-      "note": "Shows how to rebuild the full deformation of a structure from a small number of noisy strain or displacement sensors, without knowing the loads (shape sensing). Smooth mechanical fields need only a few Chebyshev coefficients, so compressed sensing can recover them from far fewer sensors than unknowns: a plate displacement field with 225 unknowns is recovered from 11 well-placed sensors with an error below 1%. For plates instrumented on one side only, adding the equilibrium equations makes the otherwise underdetermined problem solvable. Tested on beams, Helmholtz and heat equations, and Mindlin plates, with an inverse finite element (iFEM) result as a reference.",
+      "note": "Shows how to rebuild the full deformation of a structure from a small number of noisy strain or displacement sensors, without knowing the loads (shape sensing). Smooth mechanical fields need only a few Chebyshev coefficients, so compressed sensing can recover them from far fewer sensors than unknowns: in the sensor placement study, a plate displacement field on a 225-point grid is recovered from nine well-placed sensors with an error below 1%. For plates instrumented on one side only, adding the equilibrium equations makes the otherwise underdetermined problem solvable: 112 noisy strain sensors on the top face give the displacement within about 1%. Tested on beams, Helmholtz and heat equations, and Mindlin plates, with an inverse finite element (iFEM) result as a reference.",
       "keywords": [
         "shape sensing",
         "full-field reconstruction",
@@ -125,7 +125,7 @@
     },
     "nonlinear-vibrations-and-modal-interactions-in-rotating-pre-twisted-blades-with": {
       "description": "Large-amplitude vibrations of rotating pre-twisted blades with varying thickness and chord: how centrifugal stiffening models and mode count change results.",
-      "note": "Compares two ways of including centrifugal stiffening in rotating pre-twisted blades with varying thickness and chord: direct integration of centrifugal forces, and pre-stressed analysis about the rotating equilibrium shape. They agree at low speed and separate as rotation deforms the blade more, with nonlinear pre-stressed analysis being the most accurate for natural frequencies. No single rpm limit applies, because the change depends on blade geometry. Reduced models with few modes exaggerate loops and branches in the frequency response, so they should be read qualitatively.",
+      "note": "Compares two ways of including centrifugal stiffening in rotating pre-twisted blades with varying thickness and chord: direct integration of centrifugal forces, and pre-stressed analysis about the rotating equilibrium shape. They agree at low speed and separate as rotation deforms the blade more, with nonlinear pre-stressed analysis being the most accurate for natural frequencies. No single rpm limit applies, because the change depends on blade geometry. Reduced models with few modes exaggerate loops and branches in the frequency response, so they should be read qualitatively. Rotation weakens the hardening seen at the primary resonance, but it can strengthen the interaction between higher modes.",
       "keywords": [
         "rotating blades",
         "pre-twisted blade",
@@ -146,7 +146,7 @@
     },
     "reduced-order-spectral-chebyshev-models-for-geometrically-nonlinear-vibrations-o": {
       "description": "Reduced-order Chebyshev models for large-amplitude vibration of beams, plates, shells and twisted blades, keeping the in-plane modes that carry nonlinearity.",
-      "note": "Presents an efficient way to compute large-amplitude vibrations of thin-walled structures of almost any smooth outline. Modes are kept for two reasons: because they matter to the motion, or because they matter to the nonlinear restoring force. The second test finds in-plane modes that hardly move but fix the backbone of the frequency response, which selection by displacement alone misses. An analytical Jacobian speeds up the harmonic balance solution. Demonstrated on a beam, a square plate, an arbitrarily shaped plate, a shallow spherical panel and a pre-twisted blade. Open access.",
+      "note": "Presents an efficient way to compute large-amplitude vibrations of thin-walled structures of almost any smooth outline without holes. Modes are kept for two reasons: because they matter to the motion, or because they matter to the nonlinear restoring force. The second test finds in-plane modes that hardly move but fix the backbone of the frequency response, which selection by displacement alone misses. An analytical Jacobian makes each harmonic balance iteration about 200 times faster on average. Demonstrated on a beam, a square plate, an arbitrarily shaped plate, a shallow spherical panel and a pre-twisted blade. Open access.",
       "keywords": [
         "reduced-order modeling",
         "geometrically nonlinear vibration",
@@ -166,7 +166,7 @@
     },
     "internal-damping-instability-of-rotors-with-isotropic-and-anisotropic-supports-b": {
       "description": "Finite element model for rotor instability caused by internal damping from frictional joints and shaft material, on isotropic and anisotropic supports.",
-      "note": "Explains when damping inside a rotor makes it unstable instead of calming it. Internal damping rotates with the shaft, so above a certain speed it can feed whirl. The Timoshenko finite element model covers two sources, frictional joints such as splines and interference fits, and hysteretic material damping. Complex coordinates give a smaller, faster model on isotropic supports, while anisotropic supports need an iterative eigenvalue solution. Four configurations of a five-disk rotor are checked against ANSYS with Campbell diagrams and stability maps. Open access.",
+      "note": "Explains when damping inside a rotor makes it unstable instead of calming it. Internal damping rotates with the shaft, so above a certain speed it can feed whirl. The Timoshenko finite element model covers two sources, frictional joints such as splines and interference fits, and hysteretic material damping. Complex coordinates give a smaller, faster model on isotropic supports, while anisotropic supports need an iterative eigenvalue solution. Four configurations of a five-disk rotor are checked against ANSYS with Campbell diagrams and stability maps. In the example, an interference fit makes the rotor unstable above 5280 rpm, a little material damping lowers that limit to 4370 rpm, and anisotropic supports improve stability. Open access.",
       "keywords": [
         "rotordynamics",
         "internal damping",
@@ -187,7 +187,7 @@
     },
     "coupled-thermo-elastic-dynamics-of-rotating-pre-twisted-blades-exposed-to-therma": {
       "description": "Thermo-elastic dynamics of rotating pre-twisted blades under sudden heating: why the centrifugal stiffening model changes frequencies and total deformation.",
-      "note": "Studies turbine-type blades that rotate and are hit by a sudden heat flux at the same time. The predicted total deformation depends strongly on whether the steady deformation caused by rotation is included, even at fairly low speeds. A linear pre-stressed analysis can produce spurious natural frequencies in twisted blades at high speed. Coupling between deformation and temperature matters only when the blade is both twisted and rotating.",
+      "note": "Studies turbine-type blades that rotate and are hit by a sudden heat flux at the same time. The predicted total deformation depends strongly on whether the steady deformation caused by rotation is included, even at fairly low speeds. A linear pre-stressed analysis can produce spurious natural frequencies in twisted blades at high speed. Coupling between deformation and temperature matters only when the blade is both twisted and rotating. Third-order shear theory cuts the largest error in the fundamental frequency from 3.20% to 0.19% against finite elements, compared with first-order theory.",
       "keywords": [
         "thermal shock",
         "rotating blades",
@@ -221,7 +221,7 @@
     },
     "a-weak-form-spectral-chebyshev-technique-for-nonlinear-vibrations-of-rotating-fu": {
       "description": "Weak-form spectral Chebyshev method for forced nonlinear vibration of rotating functionally graded beams, solved with harmonic balance.",
-      "note": "Extends the spectral Chebyshev technique to nonlinear vibration through a weak form, so the partial differential equations never have to be derived. Applied to a rotating beam graded along its length, including Coriolis, softening and stiffening effects. Faster rotation reduces both the vibration amplitude and the nonlinearity, and the material grading can be tuned until the beam behaves almost linearly.",
+      "note": "Extends the spectral Chebyshev technique to nonlinear vibration through a weak form, so the partial differential equations never have to be derived. Applied to a rotating beam graded along its length, including Coriolis, softening and stiffening effects. Faster rotation reduces the nonlinearity and the axial and flapwise vibration, while chordwise motion, which exists only because of the Coriolis effect, first grows to a peak and then falls. The material grading can switch the response between hardening and softening, so it can serve as a design parameter.",
       "keywords": [
         "rotating beam",
         "functionally graded material",
@@ -325,7 +325,7 @@
     },
     "a-general-higher-order-model-for-vibration-analysis-of-axially-moving-doubly-cur": {
       "description": "Free vibration and stability of axially moving flat, cylindrical and doubly-curved panels, using higher-order shear theory with thickness stretching.",
-      "note": "Treats panels that travel along a curved path, covering flat, singly curved and doubly curved shapes in one model. With small curvature the frequencies drop with speed as for a moving flat plate. With larger curvature and supported edges they rise and fall instead of decreasing steadily, while panels with free edges still behave much like flat plates.",
+      "note": "Treats panels that travel along a curved path, covering flat, singly curved and doubly curved shapes in one model. With small curvature the frequencies drop with speed as for a moving flat plate. With larger curvature and supported edges they rise and fall instead of decreasing steadily, while panels with free edges still behave much like flat plates. Higher curvature delays divergence, and including thickness stretching lowers the predicted divergence velocity slightly, by up to 1.2%.",
       "keywords": [
         "axially moving structures",
         "doubly-curved panel",
@@ -343,7 +343,7 @@
     },
     "dynamics-of-carbon-nanotubes-under-thermally-induced-nanoparticle-transport-on-h": {
       "description": "Vibration of a carbon nanotube carrying a nanoparticle driven along a helical track by a temperature difference, including random stop-and-go motion.",
-      "note": "Models a nanoparticle that a temperature difference drives along a helical path inside a carbon nanotube, based on published molecular dynamics results. Unlike straight-line motion, helical motion gives more than one critical velocity. Random stops and reversals of the particle are treated statistically with Monte Carlo simulation; heavier particles and smaller pitch angles make the nanotube response more uncertain.",
+      "note": "Models a nanoparticle that a temperature difference drives along a helical path inside a carbon nanotube, based on published molecular dynamics results. Unlike straight-line motion, helical motion gives more than one critical velocity, and their number grows for heavier particles and smaller pitch angles. Random stops and reversals of the particle are treated statistically with Monte Carlo simulation; heavier particles and smaller pitch angles make the nanotube response more uncertain.",
       "keywords": [
         "carbon nanotube",
         "nanoparticle transport",
@@ -398,7 +398,7 @@
     },
     "experimental-study-on-the-effect-of-excitation-type-on-the-output-only-modal-ana": {
       "description": "Beam tests comparing shaker, acoustic and ambient excitation for output-only modal analysis: acoustic and ambient noise gave far smaller frequency errors.",
-      "note": "Tests how the kind of excitation affects output-only (operational) modal analysis of a simply supported beam. With frequency domain decomposition, sound waves gave an average natural frequency error of about 0.55% and ambient noise about 0.58%, but a shaker attached to the beam gave about 10.3%, because its connection influences the structure. Mode shapes were also closest to theory with acoustic excitation.",
+      "note": "Tests how the kind of excitation affects output-only (operational) modal analysis of a simply supported beam. With frequency domain decomposition, sound waves gave an average natural frequency error of about 0.55% and ambient noise about 0.58%, but a shaker attached to the beam gave about 10.3%, because its connection influences the structure. Among the three output-only tests, acoustic excitation also gave the mode shapes closest to theory.",
       "keywords": [
         "output-only modal analysis",
         "operational modal analysis",
@@ -468,7 +468,7 @@
     },
     "parametric-modeling-of-carbon-nanotubes-and-estimating-nonlocal-constant-using-s": {
       "description": "Estimates the nonlocal constant of carbon nanotubes from simulated vibration signals, using ARMA time series models and a neural network.",
-      "note": "Offers a low-cost way to find the small-scale (nonlocal) constant needed in beam models of carbon nanotubes. The simulated response to an impulse is fitted with an ARMA time series model, and a neural network maps its coefficients to the constant. Estimates match the true values with correlation above 0.998, for both linear and nonlinear vibration.",
+      "note": "Offers a low-cost way to find the small-scale (nonlocal) constant needed in beam models of carbon nanotubes. The simulated response to an impulse is fitted with an ARMA time series model, and a neural network maps its coefficients to the constant. Estimates match the true values with correlation above 0.998, for both linear and nonlinear vibration, and the relative error is smaller in the nonlinear case.",
       "keywords": [
         "carbon nanotube",
         "nonlocal elasticity",
@@ -502,7 +502,7 @@
     },
     "large-amplitude-free-vibration-of-a-viscoelastic-beam-carrying-a-lumped-mass-spr": {
       "description": "Free nonlinear vibration of a viscoelastic beam with an attached mass-spring-damper, mapping when 3:1 internal resonance moves energy between modes.",
-      "note": "Shows that a mass-spring-damper attached to a beam to calm vibration can also move energy from a lower mode to a higher one through 3:1 internal resonance. Maps for pinned and clamped ends show which attachment positions and frequencies cause this: modes 1-2 and 2-3 interact for pinned-pinned and pinned-clamped beams, and modes 1-2 and 1-3 for clamped-clamped beams.",
+      "note": "Shows that a mass-spring-damper attached to a beam to calm vibration can also move energy from a lower mode to a higher one through 3:1 internal resonance. Maps for pinned and clamped ends show which attachment positions and frequencies cause this: modes 1-2 and 2-3 interact for pinned-pinned and pinned-clamped beams, and modes 1-2 and 1-3 for clamped-clamped beams. With damping present, the exchange dies out over time.",
       "keywords": [
         "beam with mass-spring-damper",
         "vibration absorber",
@@ -571,7 +571,7 @@
     },
     "size-dependent-nonlinear-vibration-analysis-of-carbon-nanotubes-conveying-multip": {
       "description": "Random vibration of carbon nanotubes carrying multiphase flow, using nonlocal theory and Monte Carlo simulation to find confidence bands of the response.",
-      "note": "Treats multiphase flow inside a carbon nanotube as a random load and computes the average response and its confidence band by Monte Carlo simulation. Faster flow and more molecular (higher Knudsen number) flow make the response more uncertain, while stronger small-scale effects reduce the uncertainty slightly.",
+      "note": "Treats multiphase flow inside a carbon nanotube as a random load and computes the average response and its confidence band by Monte Carlo simulation. Faster flow and more molecular (higher Knudsen number) flow make the response more uncertain, while stronger small-scale effects reduce the uncertainty slightly. Both small-scale effects and slip at the tube wall lower the critical flow velocity.",
       "keywords": [
         "carbon nanotube conveying fluid",
         "multiphase flow",
