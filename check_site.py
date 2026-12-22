@@ -179,6 +179,12 @@ for img in glob.glob("newsimages/*") + glob.glob("PublicationPage/*") + glob.glo
     if os.path.getsize(img) > 600_000:
         warn(f"{img}: {os.path.getsize(img) // 1024} KB (compress it)")
 
+# ---------------------------------------------------------------- CV
+sys.dont_write_bytecode = True
+import build_cv
+if not build_cv.is_current():
+    err("cv/Saeed-Lotfan-CV.pdf is out of date with the site - run build_cv.py")
+
 # ---------------------------------------------------------------- report
 for w in warns:
     print("WARN ", w)

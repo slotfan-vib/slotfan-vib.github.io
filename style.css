@@ -1368,13 +1368,23 @@ html.pv-lock { overflow: hidden; }
 
 /* Openings call to action */
 .people-join {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
   margin: 8px 0 56px; padding: 30px 32px;
   background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
 }
-.people-join > div { max-width: 60ch; }
 .people-join h2 { margin-bottom: 8px; }
-.people-join p:last-child { margin: 0; color: var(--ink-2); }
+.join-intro { max-width: 68ch; margin: 0 0 24px; color: var(--ink-2); }
+.join-label { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.join-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.join-topics li {
+  padding: 5px 12px; font-size: 0.87rem; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px;
+}
+.join-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
+.join-levels { margin: 0; }
+.join-levels > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.93rem; }
+.join-levels dt { font-weight: 600; color: var(--ink); }
+.join-levels dd { margin: 0; color: var(--ink-2); }
+.join-send { margin: 0 0 20px; padding-left: 1.2em; font-size: 0.93rem; line-height: 1.7; color: var(--ink-2); }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
   font-weight: 600; font-size: 0.92rem; color: var(--on-accent); background: var(--accent);
@@ -1406,6 +1416,7 @@ html.pv-lock { overflow: hidden; }
   }
   .person-link .i { width: 18px; height: 18px; }
   .people-join { padding: 22px 20px; }
+  .join-grid { grid-template-columns: minmax(0, 1fr); }
   .people-join .btn-primary { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1438,6 +1449,7 @@ html.pv-lock { overflow: hidden; }
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .btn-secondary[hidden] { display: none; }
+.cv-link { margin-top: 14px; text-decoration: none; }
 .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
