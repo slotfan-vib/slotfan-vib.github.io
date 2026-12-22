@@ -39,8 +39,8 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261210a" />
-  <link rel="stylesheet" href="publications-style.css?v=20261210a" />
+  <link rel="stylesheet" href="style.css?v=20261222a" />
+  <link rel="stylesheet" href="publications-style.css?v=20261222a" />
 
   <script type="application/ld+json">
   {
@@ -1419,7 +1419,12 @@
     const filterButtons = document.querySelectorAll('.filter-btn');
 
     let activeFilter = 'All';
-    let searchTerm = '';
+    let searchWords = [];
+
+    // Lower case without accents, so "cigeroglu" finds "Ciğeroğlu" (ı has no accent to strip).
+    function searchable(text) {
+      return (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    }
     let allCards = [];
 
     function extractYear(citation) {
@@ -1456,7 +1461,7 @@
       const card = document.createElement('article');
       card.className = `publication-card ${pub.type} show`;
       card.setAttribute('data-type', pub.type);
-      card.setAttribute('data-search', `${pub.title} ${pub.authors} ${pub.cite} ${pub.abstract} ${pub.type}`.toLowerCase());
+      card.setAttribute('data-search', searchable(`${pub.title} ${pub.authors} ${pub.cite} ${pub.abstract} ${pub.type}`));
       card.dataset.year = String(extractYear(pub.cite) || '');
       card._pub = pub;
 
@@ -1539,7 +1544,7 @@
         // 'Talks & posters' covers both kinds of conference presentation.
         const matchesType = activeFilter === 'All' || card.dataset.type === activeFilter ||
           (activeFilter === 'Presentation' && card.dataset.type === 'Poster');
-        const matchesSearch = !searchTerm || card.dataset.search.includes(searchTerm);
+        const matchesSearch = searchWords.every(word => card.dataset.search.includes(word));
         const matchesTheme = !activeTheme || (window.SiteThemes && window.SiteThemes.inTheme(card._pub, activeTheme));
         const isVisible = matchesType && matchesSearch && matchesTheme;
         card.classList.toggle('show', isVisible);
@@ -1649,7 +1654,7 @@
     });
 
     publicationSearch.addEventListener('input', event => {
-      searchTerm = event.target.value.trim().toLowerCase();
+      searchWords = searchable(event.target.value).split(/\s+/).filter(Boolean);
       applyPublicationControls();
     });
 
@@ -1663,6 +1668,6 @@
       loadPublications();
     });
   </script>
-  <script src="site.js?v=20261210a" defer></script>
+  <script src="site.js?v=20261222a" defer></script>
 </body>
 </html>
