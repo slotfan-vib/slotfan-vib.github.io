@@ -29,7 +29,7 @@
   /* -------------------------------------------------------- Mobile nav */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
-  var NAV_BREAKPOINT = 880;   // same width as the menu's media query in style.css
+  var NAV_BREAKPOINT = 960;   // same width as the menu's media query in style.css
   if (toggle && links) {
     var closeNav = function () {
       links.classList.remove('open');
@@ -197,6 +197,41 @@
   }
   countOnPage('students', 'people.html', '.people-grid .person-card');
   countOnPage('projects', 'research.html', '#research-projects .project-card');
+
+  /* ----------------------------------------------- Resonance figure (home) */
+  /* Steady response of a hardening Duffing oscillator (first-order averaging):
+     s = K a^2 -/+ sqrt((F/a)^2 - MU^2), with a the amplitude and s the frequency
+     offset. Where the curve turns back on itself the motion is unstable.
+     The page already holds the drawing for F = 0.85; the slider redraws it. */
+  document.querySelectorAll('[data-resonance]').forEach(function (fig) {
+    var MU = 0.35, K = 0.3, N = 90;
+    var control = fig.querySelector('.res-control');
+    var input = control.querySelector('input');
+    function draw(F) {
+      var top = F / MU, points = [], d = { stable: '', unstable: '' }, last = null, prev = null, i;
+      function add(i, side) {
+        var a = top * Math.sin(Math.PI / 2 * i / N);
+        var s = K * a * a + side * Math.sqrt(Math.max(F * F / (a * a) - MU * MU, 0));
+        if (s >= -1.6 && s <= 3.4) points.push([20 + (s + 1.6) * 72, 220 - a * 200 / 3]);
+      }
+      for (i = 1; i <= N; i++) add(i, -1);
+      for (i = N - 1; i >= 1; i--) add(i, 1);
+      points.forEach(function (p) {
+        if (prev) {
+          var kind = p[0] < prev[0] - 1e-6 ? 'unstable' : 'stable';
+          if (kind !== last) d[kind] += 'M' + prev[0].toFixed(1) + ' ' + prev[1].toFixed(1);
+          d[kind] += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+          last = kind;
+        }
+        prev = p;
+      });
+      fig.querySelector('.res-stable').setAttribute('d', d.stable);
+      fig.querySelector('.res-unstable').setAttribute('d', d.unstable);
+    }
+    input.addEventListener('input', function () { draw(input.value / 100); });
+    control.hidden = false;
+    if (input.value !== '85') draw(input.value / 100);   // value restored by the browser
+  });
 
   /* ------------------------------------------------------- Scroll reveal */
   var reduce = window.matchMedia &&

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Saeed Lotfan — Academic site design system
+   Vibrations Lab / Saeed Lotfan — site design system
    Style: Swiss / Technical · elegant, minimal, fast, responsive, themed.
    Fonts: Inter (UI/body) + JetBrains Mono (labels, indices, data).
    All interactive motion respects prefers-reduced-motion.
@@ -251,7 +251,7 @@ main.container { min-height: 60vh; }
 }
 
 .nav-brand {
-  display: inline-flex; align-items: baseline; gap: 8px;
+  display: inline-flex; align-items: center; gap: 9px;
   font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em;
   color: var(--ink); white-space: nowrap; padding: 8px 0;
 }
@@ -260,6 +260,11 @@ main.container { min-height: 60vh; }
   font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
+
+/* The lab's mark: a resonance peak leaning over, as in the home page figure */
+.brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+.brand-mark rect { fill: var(--accent); }
+.brand-mark path { fill: none; stroke: var(--on-accent); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .nav-links {
   display: flex; align-items: center; gap: 4px;
@@ -315,7 +320,7 @@ main.container { min-height: 60vh; }
 @media (max-width: 360px) { .nav-brand .brand-tag { display: none; } }
 
 /* Keep this width in step with NAV_BREAKPOINT in site.js */
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .navbar { padding: 0 28px; }   /* same edges as .container */
   .nav-toggle { display: inline-flex; }
   .nav-actions { margin-left: auto; }
@@ -395,6 +400,74 @@ main.container { min-height: 60vh; }
 .about-section + .about-section { margin-top: 18px; }
 
 .section-divider { height: 1px; background: var(--line); border: 0; margin: 48px 0; }
+
+/* Lab introduction: who we are beside a live resonance curve (site.js) */
+.lab-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center;
+  margin: 12px 0 52px;
+}
+.lab-hero h1 { margin-bottom: 8px; font-size: clamp(2.3rem, 1.5rem + 3vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+.lab-place { margin-bottom: 20px; color: var(--ink-2); }
+.lab-place a { font-weight: 500; }
+.lab-lead { margin-bottom: 26px; font-size: 1.1rem; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lab-actions .i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.resonance { margin: 0; }
+.resonance svg { display: block; width: 100%; height: auto; }
+.resonance path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.res-axis { stroke: var(--line-strong); stroke-width: 1.2; }
+.res-ghost { stroke: var(--accent); stroke-width: 1.2; opacity: 0.28; }
+.res-stable { stroke: var(--accent); stroke-width: 3.2; }
+.res-unstable { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 1 6; }
+.res-label { fill: var(--muted); font-family: var(--font-sans); font-size: 12px; }
+.res-control { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
+.res-control[hidden] { display: none; }
+.res-control input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.resonance figcaption { font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
+
+.home-section { margin: 60px 0 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.home-section h2 { margin-top: 0; }
+.home-page #news { margin-top: 60px; }
+
+.lab-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
+.lab-themes li { padding: 18px 0; border-top: 1px solid var(--line); }
+.lab-themes h3, .home-projects h3, .lab-person h3 { margin: 0 0 4px; font-size: 1.04rem; line-height: 1.4; }
+.lab-themes h3 a, .home-projects h3 a, .lab-person h3 a { color: var(--ink); }
+.lab-themes h3 a:hover, .home-projects h3 a:hover, .lab-person h3 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.lab-themes p, .home-projects p, .lab-person p { margin: 0; font-size: 0.93rem; line-height: 1.6; color: var(--ink-2); }
+
+.home-projects { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.home-projects li {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 22px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.home-projects img { width: 132px; height: 96px; object-fit: contain; padding: 6px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); }
+.home-projects .project-tags { margin-bottom: 6px; }
+:root[data-theme='dark'] .home-projects img { filter: invert(0.92) hue-rotate(180deg); background: #fff; border-color: #dcdcdc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .home-projects img { filter: invert(0.92) hue-rotate(180deg); background: #fff; border-color: #dcdcdc; } }
+
+/* Lab director and group (home, People) */
+.lab-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lab-person {
+  display: flex; align-items: center; gap: 20px; padding: 20px 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.lab-person img { flex-shrink: 0; width: 96px; height: 96px; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 1px solid var(--line-strong); }
+.lab-person .news-link { margin-top: 6px; }
+
+@media (max-width: 760px) {
+  .lab-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; margin: 0 0 40px; }
+  .lab-themes, .lab-people { grid-template-columns: minmax(0, 1fr); }
+  .home-section, .home-page #news { margin-top: 48px; }
+}
+@media (max-width: 480px) {
+  .home-projects li { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; }
+  .home-projects img { width: 76px; height: 64px; padding: 3px; }
+  .lab-person { padding: 18px 16px; gap: 16px; }
+  .lab-person img { width: 72px; height: 72px; }
+}
 
 /* Credibility metrics strip */
 .metrics {

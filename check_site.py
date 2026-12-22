@@ -22,7 +22,7 @@ os.chdir(ROOT)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-MAIN = ["index.html", "research.html", "publications.html", "teaching.html",
+MAIN = ["index.html", "saeed-lotfan.html", "research.html", "publications.html", "teaching.html",
         "people.html", "contact.html"] + sorted(glob.glob("projects/*.html"))
 PAPERS = sorted(glob.glob("papers/*.html")) + sorted(glob.glob("notes/*.html"))
 NEWS_TAGS = {"Journal paper", "Conference paper", "Talk", "Poster", "M.Sc. thesis",
@@ -140,6 +140,12 @@ for i, art in enumerate(re.findall(r'<article class="news-item.*?</article>', id
             warn(f"news '{label}': external link without the ↗ icon")
     if 'class="news-thumbnail"' in art and 'width="164" height="108"' not in art:
         err(f"news '{label}': thumbnail must be width=\"164\" height=\"108\"")
+
+# ---------------------------------------------------------------- home page themes
+themes = re.findall(r"key: '([^']+)', name: '([^']+)'", read("site.js"))
+shown = re.findall(r'<h3><a href="publications\.html\?theme=([\w-]+)">([^<]+)</a></h3>', idx)
+if shown != themes:
+    err("index.html: the themes under What We Study differ from THEMES in site.js")
 
 # ---------------------------------------------------------------- publications data
 data = json.load(io.open("publications_data.json", encoding="utf-8"))
