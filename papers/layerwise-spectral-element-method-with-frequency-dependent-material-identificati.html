@@ -4,28 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Layerwise spectral element method with frequency-dependent material identification for band-gap analysis in periodic polymeric sandwich structures | Saeed Lotfan</title>
-  <meta name="description" content="Accurate band-gap prediction in additively manufactured polymeric sandwich structures with core cut-outs requires both efficient treatment of locally…" />
+  <meta name="description" content="Layerwise spectral element model of 3D-printed PLA-TPU sandwich beams with core cut-outs, with FRF-identified polymer properties for band-gap prediction." />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://saeedlotfan.com/papers/layerwise-spectral-element-method-with-frequency-dependent-material-identificati.html" />
 
   <meta name="citation_title" content="Layerwise spectral element method with frequency-dependent material identification for band-gap analysis in periodic polymeric sandwich structures">
-  <meta name="citation_author" content="Lotfan, S.">
-  <meta name="citation_author" content="Fallah, A.">
-  <meta name="citation_author" content="Yıldızdağ, M.E.">
-  <meta name="citation_author" content="Bediz, B.">
-  <meta name="citation_author" content="Koç, B.">
+  <meta name="citation_author" content="Lotfan, Saeed">
+  <meta name="citation_author" content="Fallah, Ali">
+  <meta name="citation_author" content="Yıldızdağ, M. Erden">
+  <meta name="citation_author" content="Bediz, Bekir">
+  <meta name="citation_author" content="Koç, Bahattin">
   <meta name="citation_publication_date" content="2027">
-  <meta name="citation_online_date" content="2027">
+  <meta name="citation_online_date" content="2026/11/19">
   <meta name="citation_journal_title" content="Composite Structures">
   <meta name="citation_volume" content="402">
   <meta name="citation_firstpage" content="121117">
   <meta name="citation_doi" content="10.1016/j.compstruct.2026.121117">
-  <meta name="citation_abstract_html_url" content="https://doi.org/10.1016/j.compstruct.2026.121117">
+  <meta name="citation_abstract_html_url" content="https://saeedlotfan.com/papers/layerwise-spectral-element-method-with-frequency-dependent-material-identificati.html">
+  <meta name="citation_keywords" content="layerwise spectral element method; phononic sandwich structure; vibration band gap; PLA-TPU; 3D-printed metamaterial; additive manufacturing; Bloch-Floquet periodicity; dispersion analysis; frequency-dependent viscoelastic properties; loss factor identification; frequency response function; Chebyshev polynomials">
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Layerwise spectral element method with frequency-dependent material identification for band-gap analysis in periodic polymeric sandwich structures" />
-  <meta property="og:description" content="Accurate band-gap prediction in additively manufactured polymeric sandwich structures with core cut-outs requires both efficient treatment of locally…" />
+  <meta property="og:description" content="Layerwise spectral element model of 3D-printed PLA-TPU sandwich beams with core cut-outs, with FRF-identified polymer properties for band-gap prediction." />
   <meta property="og:url" content="https://saeedlotfan.com/papers/layerwise-spectral-element-method-with-frequency-dependent-material-identificati.html" />
   <meta property="og:image" content="https://saeedlotfan.com/newsimages/LWSEM-CompStruct-2026.png" />
   <meta property="og:site_name" content="Saeed Lotfan" />
@@ -46,26 +47,41 @@
   "author": [
     {
       "@type": "Person",
-      "name": "Lotfan, S.",
+      "name": "Saeed Lotfan",
+      "givenName": "Saeed",
+      "familyName": "Lotfan",
+      "alternateName": "Lotfan, S.",
       "url": "https://saeedlotfan.com/",
       "identifier": "https://orcid.org/0000-0001-8616-2120",
       "sameAs": "https://orcid.org/0000-0001-8616-2120"
     },
     {
       "@type": "Person",
-      "name": "Fallah, A."
+      "name": "Ali Fallah",
+      "givenName": "Ali",
+      "familyName": "Fallah",
+      "alternateName": "Fallah, A."
     },
     {
       "@type": "Person",
-      "name": "Yıldızdağ, M.E."
+      "name": "M. Erden Yıldızdağ",
+      "givenName": "M. Erden",
+      "familyName": "Yıldızdağ",
+      "alternateName": "Yıldızdağ, M.E."
     },
     {
       "@type": "Person",
-      "name": "Bediz, B."
+      "name": "Bekir Bediz",
+      "givenName": "Bekir",
+      "familyName": "Bediz",
+      "alternateName": "Bediz, B."
     },
     {
       "@type": "Person",
-      "name": "Koç, B."
+      "name": "Bahattin Koç",
+      "givenName": "Bahattin",
+      "familyName": "Koç",
+      "alternateName": "Koç, B."
     }
   ],
   "isPartOf": {
@@ -75,6 +91,21 @@
   "abstract": "Accurate band-gap prediction in additively manufactured polymeric sandwich structures with core cut-outs requires both efficient treatment of locally disconnected layers and realistic representation of polymer viscoelasticity. To address the former, this study develops a new layerwise spectral element method (LW-SEM) combining spectral Chebyshev discretization, layerwise first-order shear deformation kinematics, Bloch–Floquet periodicity, and pointwise transformation-based coupling. The formulation enforces inter-layer continuity while accommodating cut-out-induced disconnections without artificial void properties. To address the latter, an identification strategy based on experimental frequency response functions (FRFs) updates dynamic mechanical analysis (DMA)-derived properties into frequency-dependent storage modulus and loss factor functions. The framework is applied to polylactic acid-thermoplastic polyurethane (PLA-TPU) sandwich beams. PLA properties are calibrated using a single-material beam, while TPU properties are identified from a baseline sandwich beam through modal strain–energy partitioning. Compared with three-dimensional finite element method (FEM) results, LW-SEM reproduces natural frequencies, mode shapes, and dispersion curves with substantially fewer degrees-of-freedom (DOFs). Without further adjustment, the identified effective properties reduce the mean error relative to the measured resonances of beams containing one, three, and five periodic cells from 12.7% to 1.9%. The efficiency of LW-SEM is particularly advantageous for iterative dispersion analysis with frequency-dependent properties, where repeated high-DOF FEM solutions can become computationally prohibitive.",
   "url": "https://saeedlotfan.com/papers/layerwise-spectral-element-method-with-frequency-dependent-material-identificati.html",
   "datePublished": "2027",
+  "description": "Predicts vibration band gaps in 3D-printed PLA-TPU sandwich structures whose soft core has cut-outs. Each layer is modelled with Chebyshev spectral elements and joined to its neighbours only where material exists, which cuts the model from 126,396 to 3,360 degrees of freedom against 3D finite elements. Stiffness and damping of the polymers are identified as functions of frequency from hammer tests on two beams, then used unchanged on beams with one, three and five cells: the mean resonance error falls from 12.7% to 1.9%, and the predicted band gap moves up in frequency and widens by about 13%.",
+  "keywords": [
+    "layerwise spectral element method",
+    "phononic sandwich structure",
+    "vibration band gap",
+    "PLA-TPU",
+    "3D-printed metamaterial",
+    "additive manufacturing",
+    "Bloch-Floquet periodicity",
+    "dispersion analysis",
+    "frequency-dependent viscoelastic properties",
+    "loss factor identification",
+    "frequency response function",
+    "Chebyshev polynomials"
+  ],
   "identifier": {
     "@type": "PropertyValue",
     "propertyName": "DOI",

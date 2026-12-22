@@ -129,6 +129,22 @@ def load_pubs():
         return json.load(f)
 
 
+def load_seo():
+    """Background search data (papers_seo.json): for each paper slug a short
+    description, a plain-language note, keywords and the online date, plus the
+    full author names. Written in our own words; never paste paper text here."""
+    with open(os.path.join(ROOT, "papers_seo.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+SEO = load_seo()
+
+
+def full_name(author):
+    """'Lotfan, S.' -> 'Lotfan, Saeed' when the full name is known."""
+    return SEO["authors"].get(author, author)
+
+
 def slugify(title):
     s = title.lower()
     s = re.sub(r"[^a-z0-9]+", "-", s)
@@ -231,16 +247,18 @@ def build_paper_page(pub, slug, related=(), project=None):
     doi = parse_doi(pub)
     source = pub.get("doi", "")
     url = f"{SITE}/papers/{slug}.html"
+    seo = SEO["papers"].get(slug, {})
+    keywords = seo.get("keywords", [])
 
     is_journal = pub["type"] == "Journal"
     venue_tag = "citation_journal_title" if is_journal else "citation_conference_title"
 
     meta = [f'<meta name="citation_title" content="{esc(title)}">']
     for a in authors:
-        meta.append(f'<meta name="citation_author" content="{esc(a)}">')
+        meta.append(f'<meta name="citation_author" content="{esc(full_name(a))}">')
     if year:
         meta.append(f'<meta name="citation_publication_date" content="{esc(year)}">')
-        meta.append(f'<meta name="citation_online_date" content="{esc(year)}">')
+        meta.append(f'<meta name="citation_online_date" content="{esc(seo.get("online", year))}">')
     meta.append(f'<meta name="{venue_tag}" content="{esc(venue)}">')
     if volume:
         meta.append(f'<meta name="citation_volume" content="{esc(volume)}">')
@@ -252,13 +270,19 @@ def build_paper_page(pub, slug, related=(), project=None):
         meta.append(f'<meta name="citation_lastpage" content="{esc(lastpage)}">')
     if doi:
         meta.append(f'<meta name="citation_doi" content="{esc(doi)}">')
-    if source:
-        meta.append(f'<meta name="citation_abstract_html_url" content="{esc(source)}">')
+    meta.append(f'<meta name="citation_abstract_html_url" content="{esc(url)}">')
+    if keywords:
+        meta.append(f'<meta name="citation_keywords" content="{esc("; ".join(keywords))}">')
     citation_meta = "\n  ".join(meta)
 
     # JSON-LD ScholarlyArticle — attach ORCID to the site owner's author entry.
     def author_node(name):
+        full = full_name(name)
         node = {"@type": "Person", "name": name}
+        if full != name:
+            family, given = full.split(", ", 1)
+            node = {"@type": "Person", "name": f"{given} {family}",
+                    "givenName": given, "familyName": family, "alternateName": name}
         if ORCID and name.lower().startswith("lotfan"):
             node["url"] = f"{SITE}/"
             node["identifier"] = f"https://orcid.org/{ORCID}"
@@ -277,6 +301,10 @@ def build_paper_page(pub, slug, related=(), project=None):
     }
     if year:
         jsonld["datePublished"] = year
+    if seo.get("note"):
+        jsonld["description"] = seo["note"]
+    if keywords:
+        jsonld["keywords"] = keywords
     if doi:
         jsonld["identifier"] = {"@type": "PropertyValue", "propertyName": "DOI", "value": doi}
         jsonld["sameAs"] = f"https://doi.org/{doi}"
@@ -311,6 +339,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 
     type_label = TYPE_LABELS.get(pub["type"], pub["type"])
     desc = (pub["abstract"][:155].rsplit(" ", 1)[0] + "…") if pub["abstract"] else title
+    desc = seo.get("description", desc)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -812,7 +841,7 @@ def build_sitemap(slugs):
 def main():
     pubs = load_pubs()
 
-    # Stable, unique slugs.
+    # Stable, unique slugs (papers_seo.json is keyed by them).
     slugs, seen = [], {}
     for pub in pubs:
         base = slugify(pub["title"])
@@ -822,6 +851,10 @@ def main():
             slug = f"{base}-{n + 1}"
         seen[base] = n + 1
         slugs.append(slug)
+
+    missing = [s for s in slugs if s not in SEO["papers"]]
+    if missing:
+        print("No search notes in papers_seo.json (abstract used instead): " + ", ".join(missing))
 
     os.makedirs(os.path.join(ROOT, "papers"), exist_ok=True)
     for i, (pub, slug) in enumerate(zip(pubs, slugs)):

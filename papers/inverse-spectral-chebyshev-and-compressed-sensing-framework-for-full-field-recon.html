@@ -4,26 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inverse spectral Chebyshev and compressed sensing framework for full-field reconstruction in computational mechanics | Saeed Lotfan</title>
-  <meta name="description" content="This paper presents an inverse spectral Chebyshev (ISC) operator framework and its compressed-sensing extension (ISC-CS) for full-field reconstruction of…" />
+  <meta name="description" content="Recovers full displacement and strain fields of beams and plates from a few noisy sensors, using a Chebyshev inverse method with compressed sensing." />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://saeedlotfan.com/papers/inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon.html" />
 
   <meta name="citation_title" content="Inverse spectral Chebyshev and compressed sensing framework for full-field reconstruction in computational mechanics">
-  <meta name="citation_author" content="Yousefimiab, H.">
-  <meta name="citation_author" content="Lotfan, S.">
-  <meta name="citation_author" content="Bediz, B.">
+  <meta name="citation_author" content="Yousefimiab, Hossein">
+  <meta name="citation_author" content="Lotfan, Saeed">
+  <meta name="citation_author" content="Bediz, Bekir">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_online_date" content="2026">
+  <meta name="citation_online_date" content="2026/08/01">
   <meta name="citation_journal_title" content="Mechanical Systems and Signal Processing">
   <meta name="citation_volume" content="258">
   <meta name="citation_firstpage" content="114766">
   <meta name="citation_doi" content="10.1016/j.ymssp.2026.114766">
-  <meta name="citation_abstract_html_url" content="https://doi.org/10.1016/j.ymssp.2026.114766">
+  <meta name="citation_abstract_html_url" content="https://saeedlotfan.com/papers/inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon.html">
+  <meta name="citation_keywords" content="shape sensing; full-field reconstruction; inverse spectral Chebyshev method; compressed sensing; sparse sensors; optimal sensor placement; strain sensors; structural health monitoring; inverse finite element method; iFEM; iterative hard thresholding; Mindlin plate; Timoshenko beam">
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Inverse spectral Chebyshev and compressed sensing framework for full-field reconstruction in computational mechanics" />
-  <meta property="og:description" content="This paper presents an inverse spectral Chebyshev (ISC) operator framework and its compressed-sensing extension (ISC-CS) for full-field reconstruction of…" />
+  <meta property="og:description" content="Recovers full displacement and strain fields of beams and plates from a few noisy sensors, using a Chebyshev inverse method with compressed sensing." />
   <meta property="og:url" content="https://saeedlotfan.com/papers/inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon.html" />
   <meta property="og:image" content="https://saeedlotfan.com/newsimages/InverseCS-MSSP-2026.png" />
   <meta property="og:site_name" content="Saeed Lotfan" />
@@ -44,18 +45,27 @@
   "author": [
     {
       "@type": "Person",
-      "name": "Yousefimiab, H."
+      "name": "Hossein Yousefimiab",
+      "givenName": "Hossein",
+      "familyName": "Yousefimiab",
+      "alternateName": "Yousefimiab, H."
     },
     {
       "@type": "Person",
-      "name": "Lotfan, S.",
+      "name": "Saeed Lotfan",
+      "givenName": "Saeed",
+      "familyName": "Lotfan",
+      "alternateName": "Lotfan, S.",
       "url": "https://saeedlotfan.com/",
       "identifier": "https://orcid.org/0000-0001-8616-2120",
       "sameAs": "https://orcid.org/0000-0001-8616-2120"
     },
     {
       "@type": "Person",
-      "name": "Bediz, B."
+      "name": "Bekir Bediz",
+      "givenName": "Bekir",
+      "familyName": "Bediz",
+      "alternateName": "Bediz, B."
     }
   ],
   "isPartOf": {
@@ -65,6 +75,22 @@
   "abstract": "This paper presents an inverse spectral Chebyshev (ISC) operator framework and its compressed-sensing extension (ISC-CS) for full-field reconstruction of structural responses from sparse and noisy measurement data. The ISC formulation is developed as a deterministic variational/least-squares inverse technique in which the equations governing the unknown structural fields are discretized based on spectral Chebyshev (SC) method with boundary conditions, strain–displacement relations, and equilibrium constraints enforced through the associated spectral operators. When the available measurements are far fewer than the unknown degrees-of-freedom (DOFs), the framework is extended to ISC-CS by exploiting the intrinsic sparsity/compressibility of mechanical fields in the Chebyshev coefficient space. The Chebyshev representation is particularly suitable for bounded non-periodic structural domains because it provides endpoint-compatible interpolation, rapid coefficient decay for smooth fields, and direct construction of differentiation, integration, and inner-product operators. The sparse inverse problem is solved using an equilibrium-informed iterative hard-thresholding algorithm with adaptive step-size control and momentum acceleration, tailored to the matrix-operator structure of the SC method. This enables robust reconstruction without requiring prior knowledge of the external loads. A theory-guided sparsity selection strategy based on Bernstein-type analyticity arguments is introduced, linking spectral coefficient decay to measurement noise levels and providing conservative, physics-informed sparsity bounds. Dedicated numerical studies using a forward SC method substantiate these theoretical insights by quantifying effective sparsity levels for displacement, curvature, and shear strain fields, demonstrating their suitability for compressed-sensing-based reconstruction despite the presence of spatial derivatives. Building on these findings, the proposed framework is validated through numerical case studies involving a Timoshenko beam and a Mindlin plate under both two-sided and single-sided strain-based sensing configurations. In the two-sided plate case, a purely kinematic ISC reconstruction is achieved, whereas the single-sided configuration, which is known to be ill-conditioned in classical inverse finite element formulations, is stabilized by enforcing equilibrium constraints. Across all cases, accurate recovery of displacement, rotation, curvature, and shear strain fields is demonstrated using significantly fewer sensors than DOFs, with low reconstruction errors even in the presence of additive Gaussian noise. The results highlight the robustness, noise tolerance, and scalability of the proposed ISC/ISC-CS framework, establishing it as a promising alternative to conventional inverse finite element approaches for shape sensing and structural health monitoring applications.",
   "url": "https://saeedlotfan.com/papers/inverse-spectral-chebyshev-and-compressed-sensing-framework-for-full-field-recon.html",
   "datePublished": "2026",
+  "description": "Shows how to rebuild the full deformation of a structure from a small number of noisy strain or displacement sensors, without knowing the loads (shape sensing). Smooth mechanical fields need only a few Chebyshev coefficients, so compressed sensing can recover them from far fewer sensors than unknowns: a plate displacement field with 225 unknowns is recovered from 11 well-placed sensors with an error below 1%. For plates instrumented on one side only, adding the equilibrium equations makes the otherwise underdetermined problem solvable. Tested on beams, Helmholtz and heat equations, and Mindlin plates, with an inverse finite element (iFEM) result as a reference.",
+  "keywords": [
+    "shape sensing",
+    "full-field reconstruction",
+    "inverse spectral Chebyshev method",
+    "compressed sensing",
+    "sparse sensors",
+    "optimal sensor placement",
+    "strain sensors",
+    "structural health monitoring",
+    "inverse finite element method",
+    "iFEM",
+    "iterative hard thresholding",
+    "Mindlin plate",
+    "Timoshenko beam"
+  ],
   "identifier": {
     "@type": "PropertyValue",
     "propertyName": "DOI",

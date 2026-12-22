@@ -4,23 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learning-Based Motion Cueing for a Six-DOF Stewart Platform | Saeed Lotfan</title>
-  <meta name="description" content="This study proposes a neural network-based Motion Cueing Algorithm for a six-DOF Stewart platform to maximize workspace utilization and generate accurate…" />
+  <meta name="description" content="LSTM motion cueing for a six-DOF Stewart platform, trained to imitate model predictive control and run in real time within actuator stroke limits." />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://saeedlotfan.com/papers/learning-based-motion-cueing-for-a-six-dof-stewart-platform.html" />
 
   <meta name="citation_title" content="Learning-Based Motion Cueing for a Six-DOF Stewart Platform">
-  <meta name="citation_author" content="Güzel, S.B.">
-  <meta name="citation_author" content="Lotfan, S.">
+  <meta name="citation_author" content="Güzel, Said Burak">
+  <meta name="citation_author" content="Lotfan, Saeed">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_online_date" content="2026">
   <meta name="citation_conference_title" content="27th National Automatic Control Conference (TOK 2026)">
   <meta name="citation_doi" content="10.5281/zenodo.24197568">
-  <meta name="citation_abstract_html_url" content="https://doi.org/10.5281/zenodo.24197568">
+  <meta name="citation_abstract_html_url" content="https://saeedlotfan.com/papers/learning-based-motion-cueing-for-a-six-dof-stewart-platform.html">
+  <meta name="citation_keywords" content="motion cueing algorithm; Stewart platform; driving simulator; flight simulator; LSTM; behavioral cloning; imitation learning; model predictive control; physics-informed loss; inverse kinematics; Stewart platformu">
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Learning-Based Motion Cueing for a Six-DOF Stewart Platform" />
-  <meta property="og:description" content="This study proposes a neural network-based Motion Cueing Algorithm for a six-DOF Stewart platform to maximize workspace utilization and generate accurate…" />
+  <meta property="og:description" content="LSTM motion cueing for a six-DOF Stewart platform, trained to imitate model predictive control and run in real time within actuator stroke limits." />
   <meta property="og:url" content="https://saeedlotfan.com/papers/learning-based-motion-cueing-for-a-six-dof-stewart-platform.html" />
   <meta property="og:image" content="https://saeedlotfan.com/PublicationPage/MotionCueing-TOK-2026.jpg" />
   <meta property="og:site_name" content="Saeed Lotfan" />
@@ -41,11 +42,17 @@
   "author": [
     {
       "@type": "Person",
-      "name": "Güzel, S.B."
+      "name": "Said Burak Güzel",
+      "givenName": "Said Burak",
+      "familyName": "Güzel",
+      "alternateName": "Güzel, S.B."
     },
     {
       "@type": "Person",
-      "name": "Lotfan, S.",
+      "name": "Saeed Lotfan",
+      "givenName": "Saeed",
+      "familyName": "Lotfan",
+      "alternateName": "Lotfan, S.",
       "url": "https://saeedlotfan.com/",
       "identifier": "https://orcid.org/0000-0001-8616-2120",
       "sameAs": "https://orcid.org/0000-0001-8616-2120"
@@ -58,6 +65,20 @@
   "abstract": "This study proposes a neural network-based Motion Cueing Algorithm for a six-DOF Stewart platform to maximize workspace utilization and generate accurate motion cues. Traditional algorithms ignore kinematics and actuator constraints, forcing conservative tuning that limits performance. Model Predictive (MP) algorithms imperfectly obey constraints while utilizing the full workspace, but their computational cost prevents real-time application. We introduce a Long Short-Term Memory (LSTM) network trained via behavioral cloning of MP trajectories. By integrating a physics-informed loss function, the network explicitly accounts for inverse kinematics and coupling effects. Results demonstrate that while the neural method does not guarantee physical bounds, it substantially restricts actuator stroke violations over classical baselines, with axis exceedances confined to brief spikes. The LSTM executes in real time, outperforming traditional algorithms in directional accuracy, false-cue mitigation, and stroke containment, although it exhibits higher high-frequency errors due to preview-free tilt dynamics.",
   "url": "https://saeedlotfan.com/papers/learning-based-motion-cueing-for-a-six-dof-stewart-platform.html",
   "datePublished": "2026",
+  "description": "Trains an LSTM neural network to imitate a model predictive motion cueing controller for a six-degree-of-freedom Stewart platform, so that near-predictive quality is available in real time. A physics-informed loss brings the platform's inverse kinematics into training. The network greatly reduces actuator stroke violations compared with classical motion cueing, though it does not strictly guarantee the limits. The paper is in Turkish.",
+  "keywords": [
+    "motion cueing algorithm",
+    "Stewart platform",
+    "driving simulator",
+    "flight simulator",
+    "LSTM",
+    "behavioral cloning",
+    "imitation learning",
+    "model predictive control",
+    "physics-informed loss",
+    "inverse kinematics",
+    "Stewart platformu"
+  ],
   "identifier": {
     "@type": "PropertyValue",
     "propertyName": "DOI",
