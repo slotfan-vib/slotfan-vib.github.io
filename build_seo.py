@@ -41,13 +41,12 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222f"
+ASSET_V = "20261222g"
 
 # The lab's name. The header and footer of every page come from here. The hand-written
 # pages also say it in their text and <title>: replace it there too (see README.md),
 # then run build_brand.py for the share image.
 LAB = "Eigen Lab"
-LAB_FULL = "Eigen Lab at GTU"
 LAB_FIELD = "Vibrations, Waves & Nonlinear Dynamics"   # subtitle: logo, share image, home page
 PROFILE_PAGE = "saeed-lotfan.html"
 
@@ -149,7 +148,7 @@ def site_nav(active="", up=""):
     return f"""<nav class="navbar" aria-label="Main navigation">
     <a class="nav-brand" href="{up}index.html">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M8 45C25 42 34 24 50 15C47 23 38 28 38 37C38 43 46 46 56 47"/></svg>
-      {LAB.replace(" ", "&nbsp;")} <span class="brand-tag">GTU</span></a>
+      {LAB.replace(" ", "&nbsp;")}</a>
     <div class="nav-links" id="site-nav">
 {links}
     </div>
@@ -413,7 +412,7 @@ def build_paper_page(pub, slug, related=(), project=None):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{SITE}/{esc(pub.get('image',''))}" />
-  <meta property="og:site_name" content="{esc(LAB_FULL)}" />
+  <meta property="og:site_name" content="{esc(LAB)}" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -520,7 +519,7 @@ def build_note_page(note):
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:site_name" content="{esc(LAB_FULL)}" />
+  <meta property="og:site_name" content="{esc(LAB)}" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />

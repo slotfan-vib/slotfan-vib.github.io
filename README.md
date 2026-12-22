@@ -70,8 +70,8 @@ Read this file first, then make the edit in its source and finish with the comma
 
 ## Renaming the lab
 
-1. Replace `Eigen Lab at GTU` and then `Eigen Lab` in the hand-written files: the top-level
-   `*.html` pages, `projects/*.html`, `build_seo.py` (`LAB`, `LAB_FULL`; `LAB_FIELD` is the subtitle) and this file. Leave
+1. Replace `Eigen Lab` in the hand-written files: the top-level
+   `*.html` pages, `projects/*.html`, `build_seo.py` (`LAB`; `LAB_FIELD` is the subtitle) and this file. Leave
    "Vibration and Modal Analysis Lab" (Tabriz) alone.
 2. Run `python build_brand.py`, `python build_seo.py` and `python check_site.py`.
 
