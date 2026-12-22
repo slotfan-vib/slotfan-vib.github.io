@@ -13,6 +13,7 @@ there. Run after changing either:  python3 build_brand.py
 Needs Chrome, Edge or Chromium, like build_cv.py.
 """
 
+import base64
 import html
 import os
 import re
@@ -42,18 +43,41 @@ def svg(inner, w, h, size=""):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"{size}>{inner}</svg>'
 
 
-def shoot(body, w, h, target):
-    page = (f"<!DOCTYPE html><meta charset='utf-8'><style>{build_cv.fonts()}*{{margin:0;box-sizing:border-box}}"
-            f"html,body{{width:{w}px;height:{h}px;overflow:hidden;background:transparent;font-family:Inter}}svg{{display:block}}</style>{body}")
+def icon(px, radius, target):
+    """Draw the mark on a canvas of exactly px x px. (A browser window this small
+    is partly covered by its own frame, so a screenshot would cut the icon off.)"""
+    data = base64.b64encode(svg(mark(radius), 64, 64, f' width="{px}" height="{px}"').encode()).decode()
+    page = f"""<!DOCTYPE html><body><script>
+var i = new Image();
+i.onload = function () {{
+  var c = document.createElement('canvas'); c.width = c.height = {px};
+  c.getContext('2d').drawImage(i, 0, 0, {px}, {px});
+  document.body.textContent = c.toDataURL('image/png');
+}};
+i.src = 'data:image/svg+xml;base64,{data}';
+</script></body>"""
+    out = browse(page, "--virtual-time-budget=3000", "--dump-dom")
+    png = re.search(r"data:image/png;base64,([A-Za-z0-9+/=]+)", out)
+    if not png:
+        sys.exit(f"build_brand.py: the browser did not draw {target.name}.")
+    target.write_bytes(base64.b64decode(png.group(1)))
+
+
+def browse(page, *options):
+    """Open page in a headless browser and return what it prints."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         src = Path(tmp) / "page.html"
         src.write_text(page, encoding="utf-8")
-        cmd = [build_cv.find_browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-               "--force-device-scale-factor=1", "--default-background-color=00000000",
-               f"--user-data-dir={tmp}/profile", f"--window-size={w},{h}", f"--screenshot={target}", src.as_uri()]
+        cmd = [build_cv.find_browser(), "--headless=new", "--disable-gpu", f"--user-data-dir={tmp}/profile", *options, src.as_uri()]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             cmd.insert(1, "--no-sandbox")
-        subprocess.run(cmd, capture_output=True, timeout=120, check=True)
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=True).stdout
+
+
+def shoot(body, w, h, target):
+    page = (f"<!DOCTYPE html><meta charset='utf-8'><style>{build_cv.fonts()}*{{margin:0;box-sizing:border-box}}"
+            f"html,body{{width:{w}px;height:{h}px;overflow:hidden;background:transparent;font-family:Inter}}svg{{display:block}}</style>{body}")
+    browse(page, "--hide-scrollbars", "--force-device-scale-factor=1", f"--window-size={w},{h}", f"--screenshot={target}")
 
 
 def main():
@@ -66,7 +90,7 @@ def main():
     (OUT / "logo.svg").write_text(svg(mark() + words, width, 64) + "\n", encoding="utf-8")
 
     for name, px, radius in (("brand/icon-512.png", 512, 14), ("apple-touch-icon.png", 180, 0), ("favicon.png", 96, 14)):
-        shoot(svg(mark(radius), 64, 64, f' width="{px}" height="{px}"'), px, px, ROOT / name)
+        icon(px, radius, ROOT / name)
     card = (f'<div style="width:1200px;height:630px;padding:0 90px;background:#fbfbfc;display:flex;align-items:center;gap:56px">'
             f'{svg(mark(), 64, 64, " width=240 height=240 style=flex-shrink:0")}<div>'
             f'<div style="font-size:82px;font-weight:700;letter-spacing:-2.5px;line-height:1.08;color:#101317">{NAME}</div>'
