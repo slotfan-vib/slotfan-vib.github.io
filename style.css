@@ -1449,6 +1449,7 @@ html.pv-lock { overflow: hidden; }
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .btn-secondary[hidden] { display: none; }
+.cv-link { margin-top: 14px; text-decoration: none; }
 .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

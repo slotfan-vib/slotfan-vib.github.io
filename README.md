@@ -15,6 +15,7 @@ Change a fact in its source and every page that shows it follows.
 | Research themes | `THEMES` in `site.js` (optional `"themes": [...]` in a paper places it by hand) | Research theme links and counts, Publications theme filter |
 | Students | `<article class="person-card">` blocks on `people.html` | People, home "Students mentored" |
 | Courses and PDFs | `teaching.html` (folders in `TeachingMaterials/`) | Teaching header counts, download names (`teaching.js`) |
+| CV (PDF) | none of its own: `build_cv.py` reads the pages, `publications_data.json` and `THEMES` | Home "CV (PDF)" button |
 | Asset version (cache busting) | `ASSET_V` in `build_seo.py` | `?v=` on every page |
 
 Numbers are never typed by hand: `site.js` / `teaching.js` recount them in the browser, and
@@ -24,6 +25,7 @@ Numbers are never typed by hand: `site.js` / `teaching.js` recount them in the b
 
 ```bash
 python build_seo.py
+python build_cv.py
 python check_site.py
 ```
 
@@ -31,12 +33,15 @@ python check_site.py
 `robots.txt`, writes `ASSET_V` into every page, and recounts the numbers in the HTML. It is safe to
 run repeatedly; "Pages brought up to date: none" means everything was already in step.
 
+`build_cv.py` rebuilds `cv/Saeed-Lotfan-CV.pdf` when its content changed. Never edit the PDF: every part
+of it is read from the pages. It needs Chrome, Edge or Chromium. Project budgets and student names stay out.
+
 `check_site.py` checks the conventions below (versions, links, image sizes, news labels and dates,
 publication fields, wording, PDF names and sizes) and must end with `0 error(s)` before a push.
 
 ## Checklist for every update (handoff)
 
-Read this file first, then make the edit in its source and finish with the two commands above.
+Read this file first, then make the edit in its source and finish with the commands above.
 
 1. **Source, not copies.** Change the fact where it lives (table above). Never type a count by hand.
 2. **Same wording as the existing cards.** Copy the nearest existing block of the same kind and
