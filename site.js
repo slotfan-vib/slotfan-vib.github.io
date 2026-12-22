@@ -29,6 +29,7 @@
   /* -------------------------------------------------------- Mobile nav */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
+  var NAV_BREAKPOINT = 880;   // same width as the menu's media query in style.css
   if (toggle && links) {
     var closeNav = function () {
       links.classList.remove('open');
@@ -42,10 +43,15 @@
       a.addEventListener('click', closeNav);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 760) closeNav();
+      if (window.innerWidth > NAV_BREAKPOINT) closeNav();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeNav();
+      if (e.key !== 'Escape' || !links.classList.contains('open')) return;
+      if (links.contains(document.activeElement)) toggle.focus();
+      closeNav();
+    });
+    document.addEventListener('click', function (e) {
+      if (!links.contains(e.target) && !toggle.contains(e.target)) closeNav();
     });
   }
 
