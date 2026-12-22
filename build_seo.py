@@ -41,14 +41,14 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222e"
+ASSET_V = "20261222f"
 
 # The lab's name. The header and footer of every page come from here. The hand-written
 # pages also say it in their text and <title>: replace it there too (see README.md),
 # then run build_brand.py for the share image.
 LAB = "Eigen Lab"
 LAB_FULL = "Eigen Lab at GTU"
-LAB_FIELD = "Vibrations and structural dynamics research"   # subtitle: logo, share image, home page
+LAB_FIELD = "Vibrations, Waves & Nonlinear Dynamics"   # subtitle: logo, share image, home page
 PROFILE_PAGE = "saeed-lotfan.html"
 
 # Display names for publication types (data keys stay Journal/Conference/

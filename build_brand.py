@@ -60,8 +60,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "mark.svg").write_text(svg(mark(), 64, 64) + "\n", encoding="utf-8")
     width = 84 + round(max(len(build_seo.LAB) * 17.5, len(build_seo.LAB_FIELD) * 7.2))
-    words = (f'<text x="80" y="33" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#101317">{NAME}</text>'
-             f'<text x="81" y="55" font-family="Inter, Arial, sans-serif" font-size="14" fill="#5f6873">{FIELD}</text>')
+    words = (f'<text x="80" y="25" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6" fill="#101317">{NAME}</text>'
+             f'<text x="81" y="44" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="{BLUE}">{FIELD}</text>'
+             '<text x="81" y="61" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5f6873">Gebze Technical University</text>')
     (OUT / "logo.svg").write_text(svg(mark() + words, width, 64) + "\n", encoding="utf-8")
 
     for name, px, radius in (("brand/icon-512.png", 512, 14), ("apple-touch-icon.png", 180, 0), ("favicon.png", 96, 14)):
