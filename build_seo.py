@@ -12,6 +12,8 @@ Produces / updates:
                           citation_pdf_url, for Google Scholar)
   * sitemap.xml        -> every page including the per-paper and note pages
   * robots.txt         -> crawler policy (AI crawlers welcomed) + sitemap pointer
+  * every page          -> the header (menu, logo) and footer
+  * index.html          -> the short project list, from the cards on research.html
   * every top-level page -> ?v=ASSET_V on style.css / site.js / teaching.js, and
                           the numbers written in the HTML (home tiles, Research,
                           Publications and Teaching headers) recounted from
@@ -39,7 +41,14 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222c"
+ASSET_V = "20261222g"
+
+# The lab's name. The header and footer of every page come from here. The hand-written
+# pages also say it in their text and <title>: replace it there too (see README.md),
+# then run build_brand.py for the share image.
+LAB = "Eigen Lab"
+LAB_FIELD = "Vibrations, Waves & Nonlinear Dynamics"   # subtitle: logo, share image, home page
+PROFILE_PAGE = "saeed-lotfan.html"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -48,6 +57,7 @@ TYPE_LABELS = {"Journal": "Journal paper", "Conference": "Conference paper", "Pr
 
 STATIC_PAGES = [
     ("index.html", "1.0", "weekly"),
+    (PROFILE_PAGE, "0.9", "monthly"),
     ("research.html", "0.8", "monthly"),
     ("publications.html", "0.9", "weekly"),
     ("teaching.html", "0.6", "monthly"),
@@ -115,6 +125,49 @@ LECTURE_NOTES = [
                      "exercises and answers are included."),
     },
 ]
+
+# --------------------------------------------------------------------------- #
+# Header and footer, the same on every page
+
+MENU = [
+    ("index.html", "Home"),
+    ("research.html", "Research"),
+    ("publications.html", "Publications"),
+    ("teaching.html", "Teaching"),
+    ("people.html", "People"),
+    (PROFILE_PAGE, "Saeed&nbsp;Lotfan"),
+    ("contact.html", "Contact"),
+]
+
+
+def site_nav(active="", up=""):
+    """The header. active = the menu page to highlight; up = "../" in subfolders."""
+    links = "\n".join(
+        f'      <a href="{up}{page}"' + (' class="active" aria-current="page"' if page == active else "") + f">{label}</a>"
+        for page, label in MENU)
+    return f"""<nav class="navbar" aria-label="Main navigation">
+    <a class="nav-brand" href="{up}index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M8 45C25 42 34 24 50 15C47 23 38 28 38 37C38 43 46 46 56 47"/></svg>
+      {LAB.replace(" ", "&nbsp;")}</a>
+    <div class="nav-links" id="site-nav">
+{links}
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>"""
+
+
+def site_footer():
+    return (f'<footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; {LAB}, Gebze Technical University '
+            '&middot; All rights reserved.</footer>')
+
 
 STOPWORDS = set("""a an and the of in on for with to by from using based via under
 including its their into toward towards new study analysis approach model models
@@ -284,7 +337,7 @@ def build_paper_page(pub, slug, related=(), project=None):
             node = {"@type": "Person", "name": f"{given} {family}",
                     "givenName": given, "familyName": family, "alternateName": name}
         if ORCID and name.lower().startswith("lotfan"):
-            node["url"] = f"{SITE}/"
+            node["url"] = f"{SITE}/{PROFILE_PAGE}"
             node["identifier"] = f"https://orcid.org/{ORCID}"
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
@@ -359,7 +412,7 @@ def build_paper_page(pub, slug, related=(), project=None):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{SITE}/{esc(pub.get('image',''))}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="{esc(LAB)}" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -374,26 +427,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html">Saeed&nbsp;Lotfan <span class="brand-tag">Vibrations Lab</span></a>
-    <div class="nav-links" id="site-nav">
-      <a href="../index.html">Home</a>
-      <a href="../research.html">Research</a>
-      <a href="../publications.html">Publications</a>
-      <a href="../teaching.html">Teaching</a>
-      <a href="../people.html">People</a>
-      <a href="../contact.html">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      </button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
+  {site_nav(up="../")}
 
   <main id="main" class="container">
     <article class="publication-detail">
@@ -414,7 +448,7 @@ def build_paper_page(pub, slug, related=(), project=None):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  {site_footer()}
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -448,7 +482,7 @@ def build_note_page(note):
     def author_node(name):
         node = {"@type": "Person", "name": " ".join(reversed(name.split(", ", 1)))}
         if ORCID and name.lower().startswith("lotfan"):
-            node["url"] = f"{SITE}/"
+            node["url"] = f"{SITE}/{PROFILE_PAGE}"
             node["identifier"] = f"https://orcid.org/{ORCID}"
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
@@ -485,7 +519,7 @@ def build_note_page(note):
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="{esc(LAB)}" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -500,26 +534,7 @@ def build_note_page(note):
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html">Saeed&nbsp;Lotfan <span class="brand-tag">Vibrations Lab</span></a>
-    <div class="nav-links" id="site-nav">
-      <a href="../index.html">Home</a>
-      <a href="../research.html">Research</a>
-      <a href="../publications.html">Publications</a>
-      <a href="../teaching.html">Teaching</a>
-      <a href="../people.html">People</a>
-      <a href="../contact.html">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      </button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
+  {site_nav(up="../")}
 
   <main id="main" class="container">
     <article class="publication-detail">
@@ -532,7 +547,7 @@ def build_note_page(note):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  {site_footer()}
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -563,7 +578,7 @@ def build_itemlist_jsonld(pubs, slugs):
     author = {
         "@type": "Person",
         "name": "Saeed Lotfan",
-        "url": f"{SITE}/",
+        "url": f"{SITE}/{PROFILE_PAGE}",
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Gebze Technical University"},
     }
     if ORCID:
@@ -742,6 +757,31 @@ def build_project_pages_js():
     return "const PROJECT_PAGES = {\n" + rows + "\n    };"
 
 
+def home_projects():
+    """The short project list on the home page, read from the cards on Research."""
+    def grab(pattern, card):
+        return re.search(pattern, card, re.S).group(1).strip()
+    rows = []
+    for card in strip_comments(read_page("research.html")).replace("\r\n", "\n").split('<article class="project-card"')[1:]:
+        title = grab(r'<h3 class="project-title">(.*?)</h3>', card)
+        page = next((p["page"] for p in PROJECTS.values() if esc(p["name"]) == title),
+                    "research.html#" + grab(r'\bid="([^"]+)"', card))
+        tags = re.findall(r'<span class="pub-tag [^"]*">.*?</span>', grab(r'<p class="project-tags">(.*?)</p>', card))
+        meta = re.findall(r"<span>(.*?)</span>", grab(r'<p class="project-meta">(.*?)</p>', card))
+        meta = [m for m in meta if not m.startswith(("Budget", "No."))]
+        lead = grab(r"<dt>Principal investigator</dt><dd>(.*?)</dd>", card)
+        lead = re.sub(r"<[^>]+>", "", lead)
+        rows.append(f"""        <li>
+          {grab(r'<figure class="project-figure">(.*?)</figure>', card)}
+          <div>
+            <p class="project-tags">{tags[0]}</p>
+            <h3><a href="{page}">{title}</a></h3>
+            <p>{", ".join(meta)}. Principal investigator: {lead}.</p>
+          </div>
+        </li>""")
+    return '      <ul class="home-projects">\n' + "\n".join(rows) + "\n      </ul>\n"
+
+
 def sync_static_pages(pubs):
     counts = site_counts(pubs)
     changed = []
@@ -750,6 +790,14 @@ def sync_static_pages(pubs):
         eol = "\r\n" if "\r\n" in raw else "\n"   # keep each file's own line endings
         doc = raw.replace("\r\n", "\n")
         new = re.sub(r'((?:style|site|teaching|publications-style)\.(?:css|js))\?v=[\w.-]+', rf"\1?v={ASSET_V}", doc)
+        up = "../" * page.count("/")
+        active = re.search(r'<a href="(?:\.\./)*([\w.-]+)" class="active"', new)
+        nav, foot = site_nav(active.group(1) if active else page, up), site_footer()
+        new = re.sub(r'<nav class="navbar".*?</nav>', lambda m: nav, new, count=1, flags=re.S)
+        new = re.sub(r'<footer class="footer">.*?</footer>', lambda m: foot, new, count=1, flags=re.S)
+        if page == "index.html":
+            new = re.sub(r"(<!-- home-projects:start -->\n).*?( *<!-- home-projects:end -->)",
+                         lambda m: m.group(1) + home_projects() + m.group(2), new, count=1, flags=re.S)
         for key in ("publications", "journal", "project-papers", "students", "projects"):
             new = set_numbers(new, "data-count", key, counts[key])
         for key in PROJECTS:

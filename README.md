@@ -1,6 +1,8 @@
 # slotfan-vib.github.io
 
-My personal academic website, [saeedlotfan.com](https://saeedlotfan.com) (GitHub Pages, plain HTML/CSS/JS).
+The website of Eigen Lab at Gebze Technical University and of its director, Saeed Lotfan:
+[saeedlotfan.com](https://saeedlotfan.com) (GitHub Pages, plain HTML/CSS/JS). The home page (`index.html`)
+speaks for the lab; `saeed-lotfan.html` holds the photo, biography, timeline and CV.
 
 ## One source for each thing
 
@@ -16,6 +18,10 @@ Change a fact in its source and every page that shows it follows.
 | Students | `<article class="person-card">` blocks on `people.html` | People, home "Students mentored" |
 | Courses and PDFs | `teaching.html` (folders in `TeachingMaterials/`) | Teaching header counts, download names (`teaching.js`) |
 | CV (PDF) | none of its own: `build_cv.py` reads the pages, `publications_data.json` and `THEMES` | Home "CV (PDF)" button |
+| Lab name, menu, header logo, footer | `LAB`, `MENU`, `site_nav`, `site_footer` in `build_seo.py` | Every page |
+| Biography, positions, degrees | `saeed-lotfan.html` | Profile page, CV |
+| Short project list on the home page | cards on `research.html` | Home "Research Projects" |
+| Logo files, site icons, share image | `build_brand.py` | `brand/`, `favicon.png`, `apple-touch-icon.png` |
 | Asset version (cache busting) | `ASSET_V` in `build_seo.py` | `?v=` on every page |
 
 Numbers are never typed by hand: `site.js` / `teaching.js` recount them in the browser, and
@@ -61,6 +67,13 @@ Read this file first, then make the edit in its source and finish with the comma
    `rel="noopener noreferrer"`.
 6. **CSS/JS changed?** Bump `ASSET_V`.
 7. **Check on localhost** (desktop, mobile, dark mode) before pushing.
+
+## Renaming the lab
+
+1. Replace `Eigen Lab` in the hand-written files: the top-level
+   `*.html` pages, `projects/*.html`, `build_seo.py` (`LAB`; `LAB_FIELD` is the subtitle) and this file. Leave
+   "Vibration and Modal Analysis Lab" (Tabriz) alone.
+2. Run `python build_brand.py`, `python build_seo.py` and `python check_site.py`.
 
 ## How to add…
 
