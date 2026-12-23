@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-labelledby="t">
+  <title id="t">Beam carrying a mass-spring-damper, and its modal amplitudes near 3:1 internal resonance</title>
+  <style>
+    .card{fill:#f6f8fb} .hub{fill:#d9dee6;stroke:#5b6573;stroke-width:1.5;stroke-linejoin:round} .hubtop{fill:#e7ebf1;stroke:#5b6573;stroke-width:1.5}
+    .axisl{stroke:#5b6573;stroke-width:1;stroke-dasharray:7 2.5 1.5 2.5;fill:none} .edge{fill:none;stroke:#14417a;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+    .rib{fill:none;stroke:#14417a;stroke-width:.8;opacity:.6} .f1{fill:#cfe0f5} .f2{fill:#9db9dd}
+    .ghost{fill:none;stroke:#2f7ea8;stroke-width:1.3;stroke-dasharray:4 3;stroke-linecap:round} .und{fill:none;stroke:#d97706;stroke-width:1.3;stroke-dasharray:4 3;stroke-linecap:round}
+    .arr{fill:none;stroke:#d97706;stroke-width:2;stroke-linecap:round} .ah{fill:#d97706} .dim{fill:none;stroke:#5b6573;stroke-width:1}
+    .lbl{font:600 10px Inter,Segoe UI,Arial,sans-serif;fill:#3a424d;letter-spacing:.06em} .sym{font:italic 600 12px Georgia,'Times New Roman',serif;fill:#3a424d} .st{fill:none;stroke:#14417a;stroke-width:2.2;stroke-linecap:round} .un{fill:none;stroke:#14417a;stroke-width:1.8;stroke-dasharray:4 3} .st2{fill:none;stroke:#2f7ea8;stroke-width:2;stroke-linecap:round} .key{font:500 8.5px Inter,Segoe UI,Arial,sans-serif;fill:#3a424d}
+  </style>
+  <rect class="card" width="300" height="200" rx="12"/>
+  <path class="ghost" d="M28 34Q150 4 272 34"/>
+  <rect x="28" y="31" width="244" height="6" rx="2" fill="#cfe0f5" stroke="#14417a" stroke-width="1.6"/>
+  <path d="M30 37l-7 11h14z" fill="#d9dee6" stroke="#5b6573" stroke-width="1.4" stroke-linejoin="round"/><path d="M19 48h22" stroke="#5b6573" stroke-width="1.4"/><path d="M21 48l-4 5M27 48l-4 5M33 48l-4 5M39 48l-4 5" stroke="#5b6573" stroke-width="1"/><path d="M270 37l-7 11h14z" fill="#d9dee6" stroke="#5b6573" stroke-width="1.4" stroke-linejoin="round"/><path d="M259 48h22" stroke="#5b6573" stroke-width="1.4"/><path d="M261 48l-4 5M267 48l-4 5M273 48l-4 5M279 48l-4 5" stroke="#5b6573" stroke-width="1"/>
+  <path d="M110 37v5l5 2l-10 3.4l10 3.4l-10 3.4l10 3.4l-5 2v4" fill="none" stroke="#5b6573" stroke-width="1.4" stroke-linejoin="round"/><path d="M126 37v9M121 46h10M120 51v-7M132 51v-7M120 51h12M126 51v12" fill="none" stroke="#5b6573" stroke-width="1.4"/>
+  <rect x="102" y="63" width="32" height="16" rx="2.5" fill="#d9dee6" stroke="#5b6573" stroke-width="1.5"/>
+  <text class="lbl" x="142" y="75">MASS, SPRING, DAMPER</text>
+  <path class="dim" d="M44 100V182H276" stroke-width="1.2"/><polygon points="44,95 40.5,103 47.5,103" fill="#5b6573"/><polygon points="281,182 273,178.5 273,185.5" fill="#5b6573"/>
+  <path class="st" d="M44 176C96 175 128 160 160 118"/><path class="un" d="M160 118C150 140 146 158 152 170"/><path class="st" d="M152 170C190 178 232 179 272 179.5"/>
+  <path class="st2" d="M44 180C92 179 112 172 136 156S196 132 272 170"/>
+  <circle cx="160" cy="118" r="2.6" fill="#d97706"/><circle cx="152" cy="170" r="2.6" fill="#d97706"/>
+  <text class="sym" x="172" y="118">a<tspan dy="3" font-size="8">1</tspan></text><text class="sym" x="226" y="140" style="fill:#2f7ea8">a<tspan dy="3" font-size="8">2</tspan></text>
+  <text class="sym" x="268" y="196">σ</text><text class="lbl" x="52" y="106">3:1</text>
+  <path class="st" d="M196 104h14"/><text class="key" x="214" y="107">stable</text><path class="un" d="M196 116h14"/><text class="key" x="214" y="119">unstable</text>
+</svg>
