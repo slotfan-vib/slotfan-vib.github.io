@@ -39,7 +39,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261223y"
+ASSET_V = "20261223z"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -375,7 +375,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M12 11.5C21 10.5 26.5 19 31 29.5S42.5 52.5 53 53M31.5 30.5C27 40.5 21 51.5 10.5 53" fill="none" stroke="url(#lab-lg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
+    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M8 17C16 7 26 12 30 24S37 46 59 49M29 22C28 34 26 45 20 55" fill="none" stroke="url(#lab-lg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
     <div class="nav-links" id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>
@@ -502,7 +502,7 @@ def build_note_page(note):
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M12 11.5C21 10.5 26.5 19 31 29.5S42.5 52.5 53 53M31.5 30.5C27 40.5 21 51.5 10.5 53" fill="none" stroke="url(#lab-lg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
+    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M8 17C16 7 26 12 30 24S37 46 59 49M29 22C28 34 26 45 20 55" fill="none" stroke="url(#lab-lg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
     <div class="nav-links" id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>

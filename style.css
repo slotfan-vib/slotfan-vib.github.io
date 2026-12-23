@@ -1661,3 +1661,19 @@ html.pv-lock { overflow: hidden; }
 .lab-card h3 { position: absolute; left: 24px; right: 24px; bottom: 20px; margin: 0; }
 .lab-card-pic img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; min-height: 0; }
 .lab-card-pic { display: block; }
+
+/* Blue: the site's original light colours, offered as a fourth theme. */
+:root[data-palette='blue'] { --lg1: #173a8a; --lg2: #2a6fdb; --lg3: #58b8ee; }
+
+/* Profile page header: the photo spans the height of the text block, and the
+   icon row starts on the same left edge as the text and the CV button. */
+.bio h1 { margin-bottom: 10px; }
+.bio .lab-role { margin: 0 0 12px; }
+.bio p { margin-bottom: 12px; }
+.bio .social-icons { margin: 2px 0 0 -10px; }
+.bio .cv-link { margin-top: 10px; }
+@media (min-width: 681px) {
+  .top-section { grid-template-columns: 220px 1fr; align-items: stretch; }
+  .top-section .profile-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 40% 50%; }
+}
+@media (max-width: 680px) { .bio .social-icons { margin-left: 0; } }
