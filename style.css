@@ -772,8 +772,7 @@ a.metric:active { transform: scale(0.99); }
 .project-story-cta:hover .i { transform: translateX(3px); }
 .project-story-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Research: collaborating labs, one linked card each */
-#collaborators { margin-top: 52px; }
+/* Home: collaborating labs, one linked card each */
 .collab-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .collab-list .project-story-cta { margin-top: 0; }
 
