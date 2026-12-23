@@ -282,6 +282,6 @@
   var me = document.querySelector('script[src*="site.js"]');
   if (!me) return;
   var s = document.createElement('script');
-  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zc');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zd');
   document.head.appendChild(s);
 })();
