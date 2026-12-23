@@ -39,7 +39,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261223zk"
+ASSET_V = "20261223zm"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -290,6 +290,7 @@ def build_paper_page(pub, slug, related=(), project=None):
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
 
+    crumb = short_crumb(title)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
@@ -372,6 +373,9 @@ def build_paper_page(pub, slug, related=(), project=None):
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
   </script>
+  <script type="application/ld+json">
+  {breadcrumb_jsonld("Publications", "publications.html", title, url)}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -380,7 +384,7 @@ def build_paper_page(pub, slug, related=(), project=None):
     <div class="nav-links" id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>
-      <a href="../publications.html">Publications</a>
+      <a href="../publications.html" class="active">Publications</a>
       <a href="../teaching.html">Teaching</a>
       <a href="../people.html">People</a>
       <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
@@ -399,7 +403,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 
   <main id="main" class="container">
     <article class="publication-detail">
-      <p><a href="../publications.html">&larr; All publications</a></p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../publications.html">Publications</a><span aria-hidden="true">/</span><span aria-current="page">{esc(crumb)}</span></nav>
       <h1>{esc(title)}</h1>
       <p class="pub-authors">{esc(pub['authors'])}</p>
       <p class="pub-cite"><em>{esc(pub['cite'])}</em>
@@ -455,6 +459,7 @@ def build_note_page(note):
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
 
+    crumb = short_crumb(title)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Report",
@@ -499,6 +504,9 @@ def build_note_page(note):
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
   </script>
+  <script type="application/ld+json">
+  {breadcrumb_jsonld("Teaching", "teaching.html", title, url)}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -508,7 +516,7 @@ def build_note_page(note):
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>
       <a href="../publications.html">Publications</a>
-      <a href="../teaching.html">Teaching</a>
+      <a href="../teaching.html" class="active">Teaching</a>
       <a href="../people.html">People</a>
       <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
       <a href="../contact.html">Contact</a>
@@ -526,7 +534,7 @@ def build_note_page(note):
 
   <main id="main" class="container">
     <article class="publication-detail">
-      <p><a href="../teaching.html">&larr; Teaching</a></p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><span aria-current="page">{esc(crumb)}</span></nav>
       <h1>{esc(title)}</h1>
       <p class="pub-authors">{esc(shown_authors)}</p>
       <p class="pub-cite"><em>{esc(note['number'])}, {esc(note['course'])}, {esc(note['institution'])}, {esc(year)}.</em></p>
@@ -545,6 +553,24 @@ def build_note_page(note):
 # --------------------------------------------------------------------------- #
 # publications.html injection (JSON-LD ItemList + static crawlable index)
 # --------------------------------------------------------------------------- #
+def short_crumb(title, limit=70):
+    """Title for the last breadcrumb item: whole words, at most `limit` characters."""
+    if len(title) <= limit:
+        return title
+    return title[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def breadcrumb_jsonld(section, section_url, title, url):
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": section, "item": f"{SITE}/{section_url}"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": url},
+        ]}, ensure_ascii=False, indent=2)
+
+
+
 def build_itemlist_jsonld(pubs, slugs):
     items = []
     for i, (pub, slug) in enumerate(zip(pubs, slugs), start=1):
