@@ -1689,8 +1689,8 @@ html.pv-lock { overflow: hidden; }
 
 /* Home hero: five pictures that fade into each other (the blade and the four themes). */
 .lab-slides-stage { position: relative; aspect-ratio: 1680 / 991; }
-.lab-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0s linear 0.9s; }
-.lab-slide.is-on { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease), visibility 0s; }
+.lab-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s; }
+.lab-slide.is-on { opacity: 1; visibility: visible; transition: opacity 0.45s var(--ease), visibility 0s; }
 .lab-hero-fig .lab-slide img { width: 100%; height: 100%; object-fit: contain; }
 .lab-hero-fig .lab-slide:not(:first-child) img { width: 86%; height: 92%; }
 .lab-hero-fig figcaption.lab-slides-bar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 2px; padding-right: 40px; text-align: left; }
