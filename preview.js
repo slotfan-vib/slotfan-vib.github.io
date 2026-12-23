@@ -29,8 +29,8 @@
     bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) apply(b.getAttribute('data-p')); });
     var slot = document.querySelector('.nav-actions');
     if (slot) slot.insertBefore(bar, slot.firstChild); else document.body.appendChild(bar);
-    apply(saved || 'copper');
+    apply(saved || 'charcoal');
   }
-  root.setAttribute('data-palette', saved || 'copper');
+  root.setAttribute('data-palette', saved || 'charcoal');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
