@@ -1686,3 +1686,24 @@ html.pv-lock { overflow: hidden; }
   .project-card { grid-template-columns: 1fr; }
   .project-figure img[src$='.svg'] { max-height: none; max-width: 420px; margin: 0 auto; }
 }
+
+/* Home hero: five pictures that fade into each other (the blade and the four themes). */
+.lab-slides-stage { position: relative; aspect-ratio: 1680 / 991; }
+.lab-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0s linear 0.9s; }
+.lab-slide.is-on { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease), visibility 0s; }
+.lab-hero-fig .lab-slide img { width: 100%; height: 100%; object-fit: contain; }
+.lab-hero-fig .lab-slide:not(:first-child) img { width: 86%; height: 92%; }
+.lab-hero-fig figcaption.lab-slides-bar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 2px; padding-right: 40px; text-align: left; }
+.lab-hero-fig figcaption.lab-slides-bar[hidden] { display: none; }
+.lab-slides-cap { font-size: 0.86rem; color: var(--muted); white-space: nowrap; }
+.lab-slides-ctl { display: inline-flex; align-items: center; gap: 2px; }
+.lab-slides-ctl button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 50%; }
+.lab-slides-ctl button:hover { color: var(--ink); }
+.lab-slides-ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lab-slides-ctl .dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.45; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.lab-slides-ctl .dot[aria-pressed='true'] { color: var(--accent); }
+.lab-slides-ctl .dot[aria-pressed='true']::before { opacity: 1; transform: scale(1.25); }
+.lab-slides-ctl .play svg { width: 14px; height: 14px; fill: currentColor; }
+@media (max-width: 1280px) { .lab-hero-fig figcaption.lab-slides-bar { padding-right: 0; } }
+@media (max-width: 860px) { .lab-hero-fig figcaption.lab-slides-bar { justify-content: space-between; padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .lab-slide, .lab-slide.is-on { transition: none; } }
