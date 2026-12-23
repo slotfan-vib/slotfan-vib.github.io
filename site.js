@@ -282,7 +282,7 @@
   var me = document.querySelector('script[src*="site.js"]');
   if (!me) return;
   var s = document.createElement('script');
-  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zp');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zq');
   document.head.appendChild(s);
 })();
 
@@ -298,7 +298,9 @@
   var cur = 0, timer = null, paused = reduce, hover = false, DELAY = 2000;
   var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  function load(s) { [].forEach.call(s.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }
+  /* Only the pictures of the colour set in use are fetched; the other set follows if the visitor changes colours. */
+  function load(s) { [].forEach.call(s.querySelectorAll('img[data-src]'), function (im) { if (getComputedStyle(im).display === 'none') return; im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }
+  if (window.MutationObserver) new MutationObserver(function () { slides.forEach(load); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
   var dots = slides.map(function (s, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'dot'; b.setAttribute('aria-label', s.getAttribute('data-caption')); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
