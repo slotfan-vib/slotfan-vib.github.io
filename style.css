@@ -1677,3 +1677,7 @@ html.pv-lock { overflow: hidden; }
   .top-section .profile-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 40% 50%; }
 }
 @media (max-width: 680px) { .bio .social-icons { margin-left: 0; } }
+
+/* Project figures that are flat schematic cards keep their own colours in dark themes. */
+:root[data-theme='dark'] .project-figure img[src$='.svg'] { filter: none; background: transparent; border-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .project-figure img[src$='.svg'] { filter: none; background: transparent; border-color: transparent; } }
