@@ -95,4 +95,4 @@ Read this file first, then make the edit in its source and finish with the comma
   - Funded project: "Accepted for funding under *TÜBİTAK 1001* – … (years). My role: PI/Researcher.
     Principal investigator/Researcher: …"
   - M.Sc. thesis: thesis title; "My master's student **Name** successfully defended…"
-- Links: pages on this site open in the same tab (→); other sites open in a new tab (↗).
+- Links: pages on this site open in the same tab (→); other sites open in a new tab (↗). The CV PDF also opens in a new tab.
