@@ -1638,3 +1638,5 @@ html.pv-lock { overflow: hidden; }
 .draft-bar button[aria-pressed='true'] { background: #f3f1ec; color: #101114; font-weight: 600; }
 .draft-bar button:focus-visible { outline: 2px solid #f58a4b; outline-offset: 2px; }
 @media (max-width: 520px) { .draft-bar > span { display: none; } .draft-bar { padding-left: 8px; } }
+.lab-home { overflow-x: clip; }
+@media (max-width: 1280px) { .lab-hero-fig { margin-right: 0; } .lab-hero-fig figcaption { padding-right: 0; } }
