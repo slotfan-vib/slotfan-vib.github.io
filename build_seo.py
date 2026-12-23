@@ -39,7 +39,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261223s"
+ASSET_V = "20261223w"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -346,7 +346,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} | Saeed Lotfan</title>
+  <title>{esc(title)} | Eigen Lab</title>
   <meta name="description" content="{esc(desc)}" />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -366,7 +366,7 @@ def build_paper_page(pub, slug, related=(), project=None):
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
+  <script>(function(){{var d=document.documentElement,p='copper';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
@@ -382,6 +382,7 @@ def build_paper_page(pub, slug, related=(), project=None):
       <a href="../publications.html">Publications</a>
       <a href="../teaching.html">Teaching</a>
       <a href="../people.html">People</a>
+      <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
       <a href="../contact.html">Contact</a>
     </div>
     <div class="nav-actions">
@@ -473,7 +474,7 @@ def build_note_page(note):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} | {esc(note['number'])} | Saeed Lotfan</title>
+  <title>{esc(title)} | {esc(note['number'])} | Eigen Lab</title>
   <meta name="description" content="{esc(desc)}" />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -492,7 +493,7 @@ def build_note_page(note):
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
+  <script>(function(){{var d=document.documentElement,p='copper';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}

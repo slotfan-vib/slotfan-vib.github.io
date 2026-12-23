@@ -29,7 +29,7 @@
   /* -------------------------------------------------------- Mobile nav */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
-  var NAV_BREAKPOINT = 880;   // same width as the menu's media query in style.css
+  var NAV_BREAKPOINT = 980;   // same width as the menu's media query in style.css
   if (toggle && links) {
     var closeNav = function () {
       links.classList.remove('open');
@@ -282,6 +282,6 @@
   var me = document.querySelector('script[src*="site.js"]');
   if (!me) return;
   var s = document.createElement('script');
-  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'preview.js?v=20261223s');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'preview.js?v=20261223w');
   document.head.appendChild(s);
 })();

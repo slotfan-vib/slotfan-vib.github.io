@@ -1,6 +1,6 @@
-/* DRAFT ONLY: lets Saeed try the three colour themes of the Eigen Lab design.
-   Delete this file, its loader at the end of site.js and the two unused
-   [data-palette] blocks in style.css once a theme is chosen. */
+/* Colour themes: a three-colour switch in the header (Charcoal, Stone, Copper).
+   The choice is kept in localStorage; the inline script in each page's <head>
+   applies it before first paint. Loaded from the end of site.js. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -20,15 +20,17 @@
 
   function start() {
     document.querySelectorAll('.theme-toggle').forEach(function (b) { b.hidden = true; b.style.display = 'none'; });
+    var SW = { charcoal: ['#17191d', '#f58a4b'], stone: ['#edebe6', '#55298a'], copper: ['#f5f4f2', '#84391a'] };
     var bar = document.createElement('div');
-    bar.className = 'draft-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Draft colour theme');
-    bar.innerHTML = '<span>Draft colours</span>' + PALETTES.map(function (p) {
-      return '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>';
+    bar.className = 'palette-switch draft-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Colour theme');
+    bar.innerHTML = PALETTES.map(function (p) {
+      return '<button type="button" data-p="' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + ' colours" style="--sw-a:' + SW[p[0]][0] + ';--sw-b:' + SW[p[0]][1] + '"></button>';
     }).join('');
     bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) apply(b.getAttribute('data-p')); });
-    document.body.appendChild(bar);
-    apply(saved || 'charcoal');
+    var slot = document.querySelector('.nav-actions');
+    if (slot) slot.insertBefore(bar, slot.firstChild); else document.body.appendChild(bar);
+    apply(saved || 'copper');
   }
-  root.setAttribute('data-palette', saved || 'charcoal');
+  root.setAttribute('data-palette', saved || 'copper');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
