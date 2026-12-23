@@ -453,7 +453,7 @@ a.metric:active { transform: scale(0.99); }
 }
 
 /* Section wrappers on home */
-#timeline, #news, #research-projects { scroll-margin-top: calc(var(--nav-h) + 24px); }
+#timeline, #news, #research-projects, #collaborators { scroll-margin-top: calc(var(--nav-h) + 24px); }
 #timeline h2, #news h2 { margin-top: 0; }
 
 /* --------------------------------------------------------------- Timeline */
@@ -771,6 +771,17 @@ a.metric:active { transform: scale(0.99); }
 .project-story-cta:hover { border-color: var(--accent); color: var(--accent); }
 .project-story-cta:hover .i { transform: translateX(3px); }
 .project-story-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Home: collaborating labs, one linked card each */
+.collab-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.collab-list .project-story-cta { justify-content: flex-start; gap: 22px; margin-top: 0; }
+.collab-list .i { margin-left: auto; }
+.collab-list .cta-sub { text-wrap: balance; }
+.collab-logo { flex: none; width: 190px; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+@media (max-width: 640px) {
+  .collab-list .project-story-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+  .collab-list .cta-text { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* Publications: link from a paper to its project story */
 .pub-project {
