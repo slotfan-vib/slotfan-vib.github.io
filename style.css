@@ -1569,16 +1569,16 @@ html.pv-lock { overflow: hidden; }
 :root[data-palette='stone'] {
   --bg: #edebe6; --surface: #f6f4f0; --surface-2: #e5e2db; --surface-3: #dbd7cf;
   --ink: #1b1c1f; --ink-2: #3f4147; --muted: #5d5f66; --line: #d6d2ca; --line-strong: #c2bdb3;
-  --accent: #a82a60; --accent-hover: #c8386c; --accent-soft: #f1dbe4; --on-accent: #ffffff;
-  --c-journal: #a82a60; --c-conference: #b8532a; --c-presentation: #7a5a1e; --c-preprint: #5d5f66; --c-thesis: #6a3f9a; --c-project: #96540c;
+  --accent: #8f1f52; --accent-hover: #b02f66; --accent-soft: #f1dbe4; --on-accent: #ffffff;
+  --c-journal: #8f1f52; --c-conference: #8a3d1c; --c-presentation: #5f4612; --c-preprint: #4e5057; --c-thesis: #56308a; --c-project: #7a430a;
   --lg1: #5a2a86; --lg2: #c8386c; --lg3: #f07a3a;
   --ring: 0 0 0 3px rgba(168, 42, 96, 0.28);
 }
 :root[data-palette='copper'] {
   --bg: #f5f4f2; --surface: #ffffff; --surface-2: #eeece8; --surface-3: #e4e1dc;
   --ink: #22252a; --ink-2: #454950; --muted: #60646b; --line: #dedbd6; --line-strong: #cbc7c0;
-  --accent: #9c4a24; --accent-hover: #b0613a; --accent-soft: #f5e6dc; --on-accent: #ffffff;
-  --c-journal: #9c4a24; --c-conference: #7a5a3a; --c-presentation: #5f6a4a; --c-preprint: #60646b; --c-thesis: #6b5080; --c-project: #8a5a10;
+  --accent: #84391a; --accent-hover: #a04e28; --accent-soft: #f5e6dc; --on-accent: #ffffff;
+  --c-journal: #84391a; --c-conference: #5f452a; --c-presentation: #475236; --c-preprint: #4e5258; --c-thesis: #553e69; --c-project: #6e4708;
   --lg1: #3b3f46; --lg2: #b0613a; --lg3: #dd8f5a;
   --ring: 0 0 0 3px rgba(156, 74, 36, 0.28);
 }
@@ -1640,3 +1640,7 @@ html.pv-lock { overflow: hidden; }
 @media (max-width: 520px) { .draft-bar > span { display: none; } .draft-bar { padding-left: 8px; } }
 .lab-home { overflow-x: clip; }
 @media (max-width: 1280px) { .lab-hero-fig { margin-right: 0; } .lab-hero-fig figcaption { padding-right: 0; } }
+:root[data-palette='copper'] .set-heat, :root:not([data-palette='copper']) .set-copper { display: none; }
+.lab-home #news { max-width: none; }
+:root[data-palette] .frf-divider img { filter: grayscale(1); }
+:root[data-palette='charcoal'] .frf-divider img { filter: grayscale(1) brightness(1.5); }
