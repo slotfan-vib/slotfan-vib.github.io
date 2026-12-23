@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupled Nonlinear Oscillators | ME 664 Lecture Notes, Week 10 | Eigen Lab</title>
+  <meta name="description" content="Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear…" />
+  <meta name="author" content="Saeed Lotfan" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://saeedlotfan.com/notes/me664-week10-coupled-nonlinear-oscillators.html" />
+
+  <meta name="citation_title" content="Coupled Nonlinear Oscillators">
+  <meta name="citation_author" content="Lotfan, Saeed">
+  <meta name="citation_publication_date" content="2026/12/23">
+  <meta name="citation_technical_report_institution" content="Gebze Technical University">
+  <meta name="citation_technical_report_number" content="ME 664 Lecture Notes, Week 10">
+  <meta name="citation_pdf_url" content="https://saeedlotfan.com/TeachingMaterials/ME664/lecture10-coupled-nonlinear-oscillators.pdf">
+  <meta name="citation_abstract" content="Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear oscillators: linear modes and modal equations of a two-mass chain with a quadratic spring, small divisors and internal resonance conditions, the method of multiple scales for two modes, the one-to-two internal resonance with its modulation equations, energy exchange and instability of the out-of-phase motion, decay through internal resonance with damping, and the swinging spring. Worked examples, exercises and answers are included.">
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Coupled Nonlinear Oscillators" />
+  <meta property="og:description" content="Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear…" />
+  <meta property="og:url" content="https://saeedlotfan.com/notes/me664-week10-coupled-nonlinear-oscillators.html" />
+  <meta property="og:site_name" content="Eigen Lab" />
+
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css?v=20261223zq" />
+  <link rel="stylesheet" href="../publications-style.css?v=20261223zq" />
+  <script>(function(){var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');})();</script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Report",
+  "name": "Coupled Nonlinear Oscillators",
+  "headline": "Coupled Nonlinear Oscillators",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Saeed Lotfan",
+      "url": "https://saeedlotfan.com/",
+      "identifier": "https://orcid.org/0000-0001-8616-2120",
+      "sameAs": "https://orcid.org/0000-0001-8616-2120"
+    }
+  ],
+  "reportNumber": "ME 664 Lecture Notes, Week 10",
+  "datePublished": "2026-12-23",
+  "publisher": {
+    "@type": "CollegeOrUniversity",
+    "name": "Gebze Technical University"
+  },
+  "learningResourceType": "Lecture notes",
+  "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear oscillators: linear modes and modal equations of a two-mass chain with a quadratic spring, small divisors and internal resonance conditions, the method of multiple scales for two modes, the one-to-two internal resonance with its modulation equations, energy exchange and instability of the out-of-phase motion, decay through internal resonance with damping, and the swinging spring. Worked examples, exercises and answers are included.",
+  "description": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear oscillators: linear modes and modal equations of a two-mass chain with a quadratic spring, small divisors and internal resonance conditions, the method of multiple scales for two modes, the one-to-two internal resonance with its modulation equations, energy exchange and instability of the out-of-phase motion, decay through internal resonance with damping, and the swinging spring. Worked examples, exercises and answers are included.",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://saeedlotfan.com/TeachingMaterials/ME664/lecture10-coupled-nonlinear-oscillators.pdf"
+  },
+  "url": "https://saeedlotfan.com/notes/me664-week10-coupled-nonlinear-oscillators.html"
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://saeedlotfan.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Teaching",
+      "item": "https://saeedlotfan.com/teaching.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Coupled Nonlinear Oscillators",
+      "item": "https://saeedlotfan.com/notes/me664-week10-coupled-nonlinear-oscillators.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" gradientUnits="userSpaceOnUse" x1="6" y1="58" x2="58" y2="6"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M12.0 7.0 L13.1 7.8 L13.8 8.5 L14.5 9.3 L15.2 10.0 L15.8 10.8 L16.5 11.5 L17.1 12.3 L17.7 13.0 L18.3 13.8 L18.9 14.5 L19.4 15.3 L20.0 16.0 L20.5 16.8 L21.1 17.5 L21.6 18.3 L22.2 19.0 L22.7 19.8 L23.2 20.5 L23.7 21.3 L24.3 22.0 L24.8 22.8 L25.3 23.5 L25.8 24.3 L26.3 25.0 L26.7 25.8 L27.2 26.5 L27.7 27.3 L28.2 28.1 L28.7 28.8 L29.1 29.6 L29.6 30.3 L30.1 31.1 L30.5 31.8 L31.0 32.6 L31.5 33.3 L31.9 34.1 L32.4 34.8 L32.8 35.6 L33.3 36.3 L33.8 37.1 L34.2 37.8 L34.7 38.6 L35.2 39.3 L35.7 40.1 L36.2 40.8 L36.7 41.6 L37.2 42.3 L37.7 43.1 L38.2 43.8 L38.8 44.6 L39.4 45.3 L40.0 46.1 L40.6 46.8 L41.3 47.6 L42.0 48.4 L42.7 49.1 L43.5 49.9 L44.3 50.6 L45.3 51.4 L46.3 52.1 L47.4 52.9 L48.7 53.6 L50.1 54.4 L51.7 55.1 L53.5 55.9 L55.7 56.6M7.0 57.0 L9.3 56.2 L11.1 55.5 L12.7 54.7 L14.0 54.0 L15.1 53.2 L16.1 52.5 L16.9 51.7 L17.6 51.0 L18.3 50.2 L18.8 49.5 L19.3 48.7 L19.7 48.0 L20.1 47.2 L20.4 46.5 L20.7 45.7 L20.9 45.0 L21.1 44.2 L21.3 43.5 L21.4 42.7 L21.5 42.0 L21.6 41.2 L21.7 40.5 L21.7 39.7 L21.7 39.0" fill="none" stroke="url(#lab-lg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
+    <div class="nav-links" id="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../teaching.html" class="active">Teaching</a>
+      <a href="../people.html">People</a>
+      <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+    <article class="publication-detail">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><span aria-current="page">Coupled Nonlinear Oscillators</span></nav>
+      <h1>Coupled Nonlinear Oscillators</h1>
+      <p class="pub-authors">Saeed Lotfan</p>
+      <p class="pub-cite"><em>ME 664 Lecture Notes, Week 10, ME 664 Nonlinear Oscillations, Gebze Technical University, 2026.</em></p>
+
+      <h2>Abstract</h2>
+      <p>Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). These lecture notes cover free vibration of coupled nonlinear oscillators: linear modes and modal equations of a two-mass chain with a quadratic spring, small divisors and internal resonance conditions, the method of multiple scales for two modes, the one-to-two internal resonance with its modulation equations, energy exchange and instability of the out-of-phase motion, decay through internal resonance with damping, and the swinging spring. Worked examples, exercises and answers are included.</p>
+
+      <p><a class="news-link" href="../TeachingMaterials/ME664/lecture10-coupled-nonlinear-oscillators.pdf" target="_blank" rel="noopener">Read lecture notes (PDF) <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+    </article>
+  </main>
+
+  <footer class="footer">&copy; 2026 Eigen Lab &middot; Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <script src="../site.js?v=20261223zq" defer></script>
+</body>
+</html>

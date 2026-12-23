@@ -115,6 +115,23 @@ LECTURE_NOTES = [
                      "accuracy tests, Floquet stability and comparison with time integration. Worked examples, "
                      "exercises and answers are included."),
     },
+    {
+        "slug": "me664-week10-coupled-nonlinear-oscillators",
+        "title": "Coupled Nonlinear Oscillators",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/23",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 10",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture10-coupled-nonlinear-oscillators.pdf",
+        "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). "
+                     "These lecture notes cover free vibration of coupled nonlinear oscillators: linear modes and "
+                     "modal equations of a two-mass chain with a quadratic spring, small divisors and internal "
+                     "resonance conditions, the method of multiple scales for two modes, the one-to-two internal "
+                     "resonance with its modulation equations, energy exchange and instability of the "
+                     "out-of-phase motion, decay through internal resonance with damping, and the swinging "
+                     "spring. Worked examples, exercises and answers are included."),
+    },
 ]
 
 STOPWORDS = set("""a an and the of in on for with to by from using based via under
