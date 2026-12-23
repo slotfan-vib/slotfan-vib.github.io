@@ -1545,3 +1545,96 @@ html.pv-lock { overflow: hidden; }
   .contact-card { padding: 20px 18px; }
 
 }
+
+/* ============================================================================
+   Eigen Lab draft (23 Dec 2026): colour themes, lab home page, logo.
+   The three themes are tried with the switch that preview.js adds; the chosen
+   one becomes the default and the other two are deleted.
+   ============================================================================ */
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url('fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url('fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root[data-palette='charcoal'] {
+  --bg: #17191d; --surface: #1d2025; --surface-2: #1f2227; --surface-3: #272b31;
+  --ink: #f3f1ec; --ink-2: #c6c8cd; --muted: #9a9ea6; --line: #2c3036; --line-strong: #3b4048;
+  --accent: #f58a4b; --accent-hover: #ffa66e; --accent-soft: #2e2219; --on-accent: #17191d;
+  --c-journal: #f58a4b; --c-conference: #e0719a; --c-presentation: #c9a26a; --c-preprint: #9a9ea6; --c-thesis: #b892e6; --c-project: #f0b35a;
+  --lg1: #8a3a9a; --lg2: #e2506a; --lg3: #ffc66a;
+  --ring: 0 0 0 3px rgba(245, 138, 75, 0.35);
+}
+:root[data-palette='stone'] {
+  --bg: #edebe6; --surface: #f6f4f0; --surface-2: #e5e2db; --surface-3: #dbd7cf;
+  --ink: #1b1c1f; --ink-2: #3f4147; --muted: #5d5f66; --line: #d6d2ca; --line-strong: #c2bdb3;
+  --accent: #a82a60; --accent-hover: #c8386c; --accent-soft: #f1dbe4; --on-accent: #ffffff;
+  --c-journal: #a82a60; --c-conference: #b8532a; --c-presentation: #7a5a1e; --c-preprint: #5d5f66; --c-thesis: #6a3f9a; --c-project: #96540c;
+  --lg1: #5a2a86; --lg2: #c8386c; --lg3: #f07a3a;
+  --ring: 0 0 0 3px rgba(168, 42, 96, 0.28);
+}
+:root[data-palette='copper'] {
+  --bg: #f5f4f2; --surface: #ffffff; --surface-2: #eeece8; --surface-3: #e4e1dc;
+  --ink: #22252a; --ink-2: #454950; --muted: #60646b; --line: #dedbd6; --line-strong: #cbc7c0;
+  --accent: #9c4a24; --accent-hover: #b0613a; --accent-soft: #f5e6dc; --on-accent: #ffffff;
+  --c-journal: #9c4a24; --c-conference: #7a5a3a; --c-presentation: #5f6a4a; --c-preprint: #60646b; --c-thesis: #6b5080; --c-project: #8a5a10;
+  --lg1: #3b3f46; --lg2: #b0613a; --lg3: #dd8f5a;
+  --ring: 0 0 0 3px rgba(156, 74, 36, 0.28);
+}
+
+/* Brand in the header */
+.nav-brand { align-items: center; font-family: 'Archivo', var(--font-sans); font-size: 1.08rem; font-weight: 650; }
+.nav-brand .lab-logo { width: 28px; height: 28px; flex: none; }
+
+/* Lab home */
+.lab-home { max-width: 1180px; padding-bottom: 20px; }
+.lab-hero { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 12px; padding: 36px 0 20px; }
+.lab-hero h1 { margin: 0; font-family: 'Archivo', var(--font-sans); font-stretch: 112%; font-weight: 700;
+  font-size: clamp(3.4rem, 1.6rem + 6.4vw, 7rem); line-height: 0.94; letter-spacing: -0.035em; }
+.lab-tag { margin: 22px 0 0; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.42rem); font-weight: 550; letter-spacing: -0.01em; color: var(--accent); }
+.lab-motto { margin: 18px 0 0; font-size: 1.16rem; color: var(--ink-2); }
+.lab-dir { margin: 18px 0 0; font-size: 0.97rem; color: var(--muted); }
+.lab-dir a, .lab-role a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lab-dir a:hover, .lab-role a:hover { color: var(--accent); }
+.lab-role { margin: -4px 0 10px; color: var(--muted); }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.lab-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 8px;
+  font-weight: 600; font-size: 0.95rem; color: var(--ink); border: 1.5px solid var(--ink);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lab-btn:hover { background: var(--ink); color: var(--bg); }
+.lab-btn-solid { background: var(--ink); color: var(--bg); }
+.lab-btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lab-hero-fig { margin: 0 -40px 0 0; }
+.lab-hero-fig img { display: block; width: 100%; height: auto; }
+.lab-hero-fig figcaption { margin-top: -6px; padding-right: 40px; text-align: right; font-size: 0.84rem; color: var(--muted); }
+.lab-section { margin-top: 72px; }
+.lab-home h2 { font-family: 'Archivo', var(--font-sans); font-stretch: 108%; }
+.lab-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 28px; margin-top: 8px; }
+.lab-card-pic { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 18px; background: var(--surface-2); border-radius: 14px; overflow: hidden; }
+.lab-card-pic img { max-width: 92%; max-height: 100%; width: auto; height: auto; }
+.lab-card h3 { margin: 18px 0 6px; font-family: 'Archivo', var(--font-sans); font-size: 1.36rem; font-weight: 650; letter-spacing: -0.015em; }
+.lab-card p { margin: 0; max-width: 34em; color: var(--ink-2); }
+.lab-row { display: grid; grid-template-columns: 110px 190px 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.lab-row:last-of-type { border-bottom: 1px solid var(--line); }
+.lab-row-a, .lab-row-b { font-size: 0.9rem; color: var(--muted); }
+.lab-row-a.is-on { color: var(--accent); font-weight: 600; }
+.lab-row-t { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+.lab-row:hover .lab-row-t { color: var(--accent); }
+.lab-home #news { max-width: 880px; }
+@media (max-width: 860px) {
+  .lab-hero { grid-template-columns: 1fr; padding-top: 20px; }
+  .lab-hero-fig { margin: 8px -12px 0; }
+  .lab-hero-fig figcaption { padding-right: 12px; }
+  .lab-cards { grid-template-columns: 1fr; }
+  .lab-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Draft-only switch (preview.js) */
+.draft-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2000; display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px 6px 14px; border-radius: 999px; background: #101114; color: #f3f1ec; font-size: 0.84rem; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.draft-bar button { font: inherit; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: #c6c8cd; }
+.draft-bar button[aria-pressed='true'] { background: #f3f1ec; color: #101114; font-weight: 600; }
+.draft-bar button:focus-visible { outline: 2px solid #f58a4b; outline-offset: 2px; }
+@media (max-width: 520px) { .draft-bar > span { display: none; } .draft-bar { padding-left: 8px; } }

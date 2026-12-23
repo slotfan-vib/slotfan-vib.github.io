@@ -276,3 +276,12 @@
     setTimeout(function () { if (onscreen) startWave(); }, 2200);
   }
 })();
+
+/* DRAFT ONLY (Eigen Lab preview): load the colour-theme switch on every page. */
+(function () {
+  var me = document.querySelector('script[src*="site.js"]');
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'preview.js?v=20261223p');
+  document.head.appendChild(s);
+})();
