@@ -10,7 +10,7 @@
     root.setAttribute('data-palette', p[0]);
     root.setAttribute('data-theme', p[2]);
     try { localStorage.setItem('palette', p[0]); localStorage.setItem('theme', p[2]); } catch (e) {}
-    document.querySelectorAll('.draft-bar button').forEach(function (b) {
+    document.querySelectorAll('.palette-bar button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-p') === p[0] ? 'true' : 'false');
     });
   }
@@ -22,7 +22,7 @@
     document.querySelectorAll('.theme-toggle').forEach(function (b) { b.hidden = true; b.style.display = 'none'; });
     var SW = { charcoal: ['#17191d', '#f58a4b'], stone: ['#edebe6', '#55298a'], copper: ['#f5f4f2', '#84391a'], blue: ['#ffffff', '#1f5fd0'] };
     var bar = document.createElement('div');
-    bar.className = 'palette-switch draft-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Colour theme');
+    bar.className = 'palette-switch palette-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Colour theme');
     bar.innerHTML = PALETTES.map(function (p) {
       return '<button type="button" data-p="' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + ' colours" style="--sw-a:' + SW[p[0]][0] + ';--sw-b:' + SW[p[0]][1] + '"></button>';
     }).join('');

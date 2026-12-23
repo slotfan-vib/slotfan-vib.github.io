@@ -277,11 +277,11 @@
   }
 })();
 
-/* DRAFT ONLY (Eigen Lab preview): load the colour-theme switch on every page. */
+/* Load the colour-theme switch on every page. */
 (function () {
   var me = document.querySelector('script[src*="site.js"]');
   if (!me) return;
   var s = document.createElement('script');
-  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zj');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zk');
   document.head.appendChild(s);
 })();

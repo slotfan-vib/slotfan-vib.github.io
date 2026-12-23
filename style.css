@@ -1547,9 +1547,8 @@ html.pv-lock { overflow: hidden; }
 }
 
 /* ============================================================================
-   Eigen Lab draft (23 Dec 2026): colour themes, lab home page, logo.
-   The three themes are tried with the switch that preview.js adds; the chosen
-   one becomes the default and the other two are deleted.
+   Eigen Lab (23 Dec 2026): colour themes, lab home page, logo.
+   Visitors choose a theme with the switch that palette.js adds; Charcoal is the default.
    ============================================================================ */
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
   src: url('fonts/archivo-latin.woff2') format('woff2');
@@ -1633,7 +1632,7 @@ html.pv-lock { overflow: hidden; }
   .lab-row { grid-template-columns: 1fr; gap: 2px; }
 }
 
-/* Draft-only colour switch in the header (preview.js) */
+/* Colour switch in the header (palette.js) */
 .palette-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; }
 .palette-switch button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .palette-switch button::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--sw-a) 50%, var(--sw-b) 50%); box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.55); }
