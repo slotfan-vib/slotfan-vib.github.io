@@ -1,0 +1,21 @@
+# Eigen Lab
+
+> Eigen Lab is the research group of Saeed Lotfan, Assistant Professor in the Department of Mechanical Engineering at Gebze Technical University (Gebze, Kocaeli, Türkiye). The lab studies vibrations, waves, and nonlinear dynamics of machines and structures.
+
+Research themes: nonlinear vibrations; rotating blades and rotors; waves in structures (periodic and phononic sandwich structures, band gaps); inverse problems and sensing (full-field reconstruction from few sensors).
+
+## Pages
+
+- [Home](https://saeedlotfan.com/): the lab, its themes, funded projects, and news
+- [Saeed Lotfan](https://saeedlotfan.com/saeed-lotfan.html): biography, positions, education, and CV of the lab director
+- [Research](https://saeedlotfan.com/research.html): funded TÜBİTAK projects and research themes
+- [Publications](https://saeedlotfan.com/publications.html): journal papers, conference papers, and talks, each with its own page under /papers/
+- [Dynamics of Rotating Blades](https://saeedlotfan.com/projects/rotating-blades.html): TÜBİTAK 1001 project 123M046 (2023–2025)
+- [People](https://saeedlotfan.com/people.html): current students, alumni, and open positions
+- [Teaching](https://saeedlotfan.com/teaching.html): courses, lecture slides, and lecture notes
+- [Contact](https://saeedlotfan.com/contact.html)
+
+## Machine-readable
+
+- [Sitemap](https://saeedlotfan.com/sitemap.xml)
+- [Publication data](https://saeedlotfan.com/publications_data.json)

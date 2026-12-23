@@ -39,7 +39,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261222c"
+ASSET_V = "20261223zp"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -48,6 +48,7 @@ TYPE_LABELS = {"Journal": "Journal paper", "Conference": "Conference paper", "Pr
 
 STATIC_PAGES = [
     ("index.html", "1.0", "weekly"),
+    ("saeed-lotfan.html", "0.8", "monthly"),
     ("research.html", "0.8", "monthly"),
     ("publications.html", "0.9", "weekly"),
     ("teaching.html", "0.6", "monthly"),
@@ -289,6 +290,7 @@ def build_paper_page(pub, slug, related=(), project=None):
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
 
+    crumb = short_crumb(title)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
@@ -346,7 +348,7 @@ def build_paper_page(pub, slug, related=(), project=None):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} | Saeed Lotfan</title>
+  <title>{esc(title)} | Eigen Lab</title>
   <meta name="description" content="{esc(desc)}" />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -359,29 +361,33 @@ def build_paper_page(pub, slug, related=(), project=None):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{SITE}/{esc(pub.get('image',''))}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="Eigen Lab" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{try{{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+  <script>(function(){{var d=document.documentElement,p='charcoal';try{{p=localStorage.getItem('palette')||p;}}catch(e){{}}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
+  </script>
+  <script type="application/ld+json">
+  {breadcrumb_jsonld("Publications", "publications.html", title, url)}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html">Saeed&nbsp;Lotfan <span class="brand-tag">Vibrations Lab</span></a>
+    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" gradientUnits="userSpaceOnUse" x1="6" y1="58" x2="58" y2="6"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M12.0 7.0 L13.1 7.8 L13.8 8.5 L14.5 9.3 L15.2 10.0 L15.8 10.8 L16.5 11.5 L17.1 12.3 L17.7 13.0 L18.3 13.8 L18.9 14.5 L19.4 15.3 L20.0 16.0 L20.5 16.8 L21.1 17.5 L21.6 18.3 L22.2 19.0 L22.7 19.8 L23.2 20.5 L23.7 21.3 L24.3 22.0 L24.8 22.8 L25.3 23.5 L25.8 24.3 L26.3 25.0 L26.7 25.8 L27.2 26.5 L27.7 27.3 L28.2 28.1 L28.7 28.8 L29.1 29.6 L29.6 30.3 L30.1 31.1 L30.5 31.8 L31.0 32.6 L31.5 33.3 L31.9 34.1 L32.4 34.8 L32.8 35.6 L33.3 36.3 L33.8 37.1 L34.2 37.8 L34.7 38.6 L35.2 39.3 L35.7 40.1 L36.2 40.8 L36.7 41.6 L37.2 42.3 L37.7 43.1 L38.2 43.8 L38.8 44.6 L39.4 45.3 L40.0 46.1 L40.6 46.8 L41.3 47.6 L42.0 48.4 L42.7 49.1 L43.5 49.9 L44.3 50.6 L45.3 51.4 L46.3 52.1 L47.4 52.9 L48.7 53.6 L50.1 54.4 L51.7 55.1 L53.5 55.9 L55.7 56.6M7.0 57.0 L9.3 56.2 L11.1 55.5 L12.7 54.7 L14.0 54.0 L15.1 53.2 L16.1 52.5 L16.9 51.7 L17.6 51.0 L18.3 50.2 L18.8 49.5 L19.3 48.7 L19.7 48.0 L20.1 47.2 L20.4 46.5 L20.7 45.7 L20.9 45.0 L21.1 44.2 L21.3 43.5 L21.4 42.7 L21.5 42.0 L21.6 41.2 L21.7 40.5 L21.7 39.7 L21.7 39.0" fill="none" stroke="url(#lab-lg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
     <div class="nav-links" id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>
-      <a href="../publications.html">Publications</a>
+      <a href="../publications.html" class="active">Publications</a>
       <a href="../teaching.html">Teaching</a>
       <a href="../people.html">People</a>
+      <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
       <a href="../contact.html">Contact</a>
     </div>
     <div class="nav-actions">
@@ -397,14 +403,14 @@ def build_paper_page(pub, slug, related=(), project=None):
 
   <main id="main" class="container">
     <article class="publication-detail">
-      <p><a href="../publications.html">&larr; All publications</a></p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../publications.html">Publications</a><span aria-hidden="true">/</span><span aria-current="page">{esc(crumb)}</span></nav>
       <h1>{esc(title)}</h1>
       <p class="pub-authors">{esc(pub['authors'])}</p>
       <p class="pub-cite"><em>{esc(pub['cite'])}</em>
         <span class="pub-tag {pub['type']}">{esc(type_label)}</span></p>
 
       <figure class="pub-figure">
-        <img src="../{esc(pub.get('image',''))}" alt="Figure for {esc(title)}"{size_attrs(pub.get('image',''))} loading="lazy" />
+        <img src="../{esc(pub.get('image',''))}" alt="{esc(pub.get('imageAlt') or 'Figure for ' + title)}"{size_attrs(pub.get('image',''))} loading="lazy" />
       </figure>
 
       <h2>Abstract</h2>
@@ -414,7 +420,7 @@ def build_paper_page(pub, slug, related=(), project=None):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <footer class="footer">&copy; {date.today().year} Eigen Lab &middot; Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -453,6 +459,7 @@ def build_note_page(note):
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
 
+    crumb = short_crumb(title)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Report",
@@ -473,7 +480,7 @@ def build_note_page(note):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} | {esc(note['number'])} | Saeed Lotfan</title>
+  <title>{esc(title)} | {esc(note['number'])} | Eigen Lab</title>
   <meta name="description" content="{esc(desc)}" />
   <meta name="author" content="Saeed Lotfan" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -485,29 +492,33 @@ def build_note_page(note):
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="Eigen Lab" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{try{{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+  <script>(function(){{var d=document.documentElement,p='charcoal';try{{p=localStorage.getItem('palette')||p;}}catch(e){{}}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
+  </script>
+  <script type="application/ld+json">
+  {breadcrumb_jsonld("Teaching", "teaching.html", title, url)}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <a class="nav-brand" href="../index.html">Saeed&nbsp;Lotfan <span class="brand-tag">Vibrations Lab</span></a>
+    <a class="nav-brand" href="../index.html"><svg class="lab-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lab-lg" gradientUnits="userSpaceOnUse" x1="6" y1="58" x2="58" y2="6"><stop offset="0" stop-color="var(--lg1)"/><stop offset=".5" stop-color="var(--lg2)"/><stop offset="1" stop-color="var(--lg3)"/></linearGradient></defs><path d="M12.0 7.0 L13.1 7.8 L13.8 8.5 L14.5 9.3 L15.2 10.0 L15.8 10.8 L16.5 11.5 L17.1 12.3 L17.7 13.0 L18.3 13.8 L18.9 14.5 L19.4 15.3 L20.0 16.0 L20.5 16.8 L21.1 17.5 L21.6 18.3 L22.2 19.0 L22.7 19.8 L23.2 20.5 L23.7 21.3 L24.3 22.0 L24.8 22.8 L25.3 23.5 L25.8 24.3 L26.3 25.0 L26.7 25.8 L27.2 26.5 L27.7 27.3 L28.2 28.1 L28.7 28.8 L29.1 29.6 L29.6 30.3 L30.1 31.1 L30.5 31.8 L31.0 32.6 L31.5 33.3 L31.9 34.1 L32.4 34.8 L32.8 35.6 L33.3 36.3 L33.8 37.1 L34.2 37.8 L34.7 38.6 L35.2 39.3 L35.7 40.1 L36.2 40.8 L36.7 41.6 L37.2 42.3 L37.7 43.1 L38.2 43.8 L38.8 44.6 L39.4 45.3 L40.0 46.1 L40.6 46.8 L41.3 47.6 L42.0 48.4 L42.7 49.1 L43.5 49.9 L44.3 50.6 L45.3 51.4 L46.3 52.1 L47.4 52.9 L48.7 53.6 L50.1 54.4 L51.7 55.1 L53.5 55.9 L55.7 56.6M7.0 57.0 L9.3 56.2 L11.1 55.5 L12.7 54.7 L14.0 54.0 L15.1 53.2 L16.1 52.5 L16.9 51.7 L17.6 51.0 L18.3 50.2 L18.8 49.5 L19.3 48.7 L19.7 48.0 L20.1 47.2 L20.4 46.5 L20.7 45.7 L20.9 45.0 L21.1 44.2 L21.3 43.5 L21.4 42.7 L21.5 42.0 L21.6 41.2 L21.7 40.5 L21.7 39.7 L21.7 39.0" fill="none" stroke="url(#lab-lg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigen Lab</span></a>
     <div class="nav-links" id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../research.html">Research</a>
       <a href="../publications.html">Publications</a>
-      <a href="../teaching.html">Teaching</a>
+      <a href="../teaching.html" class="active">Teaching</a>
       <a href="../people.html">People</a>
+      <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
       <a href="../contact.html">Contact</a>
     </div>
     <div class="nav-actions">
@@ -523,7 +534,7 @@ def build_note_page(note):
 
   <main id="main" class="container">
     <article class="publication-detail">
-      <p><a href="../teaching.html">&larr; Teaching</a></p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><span aria-current="page">{esc(crumb)}</span></nav>
       <h1>{esc(title)}</h1>
       <p class="pub-authors">{esc(shown_authors)}</p>
       <p class="pub-cite"><em>{esc(note['number'])}, {esc(note['course'])}, {esc(note['institution'])}, {esc(year)}.</em></p>
@@ -532,7 +543,7 @@ def build_note_page(note):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <footer class="footer">&copy; {date.today().year} Eigen Lab &middot; Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -542,6 +553,24 @@ def build_note_page(note):
 # --------------------------------------------------------------------------- #
 # publications.html injection (JSON-LD ItemList + static crawlable index)
 # --------------------------------------------------------------------------- #
+def short_crumb(title, limit=70):
+    """Title for the last breadcrumb item: whole words, at most `limit` characters."""
+    if len(title) <= limit:
+        return title
+    return title[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def breadcrumb_jsonld(section, section_url, title, url):
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": section, "item": f"{SITE}/{section_url}"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": url},
+        ]}, ensure_ascii=False, indent=2)
+
+
+
 def build_itemlist_jsonld(pubs, slugs):
     items = []
     for i, (pub, slug) in enumerate(zip(pubs, slugs), start=1):
@@ -643,7 +672,7 @@ def inject_publications_html(pubs, slugs):
 
 
 def image_size(rel):
-    """(width, height) of a PNG, JPEG or SVG file, read with the standard library."""
+    """(width, height) of a PNG, JPEG, WebP or SVG file, read with the standard library."""
     path = os.path.join(ROOT, rel)
     try:
         with open(path, "rb") as f:
@@ -652,6 +681,15 @@ def image_size(rel):
         return None
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        kind = head[12:16]
+        if kind == b"VP8X":
+            return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
+        if kind == b"VP8L":
+            b = int.from_bytes(head[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
     if head[:2] == b"\xff\xd8":
         with open(path, "rb") as f:
             data = f.read()

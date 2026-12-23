@@ -29,7 +29,7 @@
   /* -------------------------------------------------------- Mobile nav */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
-  var NAV_BREAKPOINT = 880;   // same width as the menu's media query in style.css
+  var NAV_BREAKPOINT = 980;   // same width as the menu's media query in style.css
   if (toggle && links) {
     var closeNav = function () {
       links.classList.remove('open');
@@ -275,4 +275,59 @@
     // Kick off after the one-time draw-in animation completes.
     setTimeout(function () { if (onscreen) startWave(); }, 2200);
   }
+})();
+
+/* Load the colour-theme switch on every page. */
+(function () {
+  var me = document.querySelector('script[src*="site.js"]');
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zp');
+  document.head.appendChild(s);
+})();
+
+/* Home hero: fade between the five pictures. Auto-advance stops on hover, on focus,
+   when the tab is hidden, with the pause button, and for reduced-motion visitors. */
+(function () {
+  var fig = document.querySelector('[data-slides]');
+  if (!fig) return;
+  var slides = [].slice.call(fig.querySelectorAll('.lab-slide'));
+  var bar = fig.querySelector('.lab-slides-bar'), cap = fig.querySelector('.lab-slides-cap'), ctl = fig.querySelector('.lab-slides-ctl');
+  if (slides.length < 2 || !bar) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = null, paused = reduce, hover = false, DELAY = 2000;
+  var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  function load(s) { [].forEach.call(s.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }
+  var dots = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot'; b.setAttribute('aria-label', s.getAttribute('data-caption')); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { show(i); schedule(); });
+    ctl.appendChild(b); return b;
+  });
+  var pp = document.createElement('button');
+  pp.type = 'button'; pp.className = 'play'; ctl.appendChild(pp);
+  function paint() { pp.innerHTML = paused ? PLAY : PAUSE; pp.setAttribute('aria-label', paused ? 'Play the pictures' : 'Pause the pictures'); }
+  pp.addEventListener('click', function () { paused = !paused; paint(); schedule(); });
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    load(slides[cur]);
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
+    cap.textContent = slides[cur].getAttribute('data-caption');
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || hover || document.hidden) return;
+    load(slides[(cur + 1) % slides.length]);
+    timer = setTimeout(function () { show(cur + 1); schedule(); }, DELAY);
+  }
+  fig.addEventListener('mouseenter', function () { hover = true; schedule(); });
+  fig.addEventListener('mouseleave', function () { hover = false; schedule(); });
+  fig.addEventListener('focusin', function () { hover = true; schedule(); });
+  fig.addEventListener('focusout', function () { hover = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  bar.hidden = false; paint();
+  function begin() { slides.forEach(load); schedule(); }   /* fetch the later pictures once the page itself has loaded */
+  if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin);
 })();
