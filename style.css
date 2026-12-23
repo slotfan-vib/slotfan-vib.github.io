@@ -453,7 +453,7 @@ a.metric:active { transform: scale(0.99); }
 }
 
 /* Section wrappers on home */
-#timeline, #news, #research-projects { scroll-margin-top: calc(var(--nav-h) + 24px); }
+#timeline, #news, #research-projects, #collaborators { scroll-margin-top: calc(var(--nav-h) + 24px); }
 #timeline h2, #news h2 { margin-top: 0; }
 
 /* --------------------------------------------------------------- Timeline */
@@ -771,6 +771,11 @@ a.metric:active { transform: scale(0.99); }
 .project-story-cta:hover { border-color: var(--accent); color: var(--accent); }
 .project-story-cta:hover .i { transform: translateX(3px); }
 .project-story-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Research: collaborating labs, one linked card each */
+#collaborators { margin-top: 52px; }
+.collab-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.collab-list .project-story-cta { margin-top: 0; }
 
 /* Publications: link from a paper to its project story */
 .pub-project {
