@@ -39,7 +39,7 @@ ORCID = "0000-0001-8616-2120"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
-ASSET_V = "20261223za"
+ASSET_V = "20261223zb"
 
 # Display names for publication types (data keys stay Journal/Conference/
 # Presentation so filters and ?type= links keep working). Same wording as the
@@ -48,6 +48,7 @@ TYPE_LABELS = {"Journal": "Journal paper", "Conference": "Conference paper", "Pr
 
 STATIC_PAGES = [
     ("index.html", "1.0", "weekly"),
+    ("saeed-lotfan.html", "0.8", "monthly"),
     ("research.html", "0.8", "monthly"),
     ("publications.html", "0.9", "weekly"),
     ("teaching.html", "0.6", "monthly"),
@@ -359,14 +360,14 @@ def build_paper_page(pub, slug, related=(), project=None):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{SITE}/{esc(pub.get('image',''))}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="Eigen Lab" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
+  <script>(function(){{var d=document.documentElement,p='charcoal';try{{p=localStorage.getItem('palette')||p;}}catch(e){{}}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
@@ -405,7 +406,7 @@ def build_paper_page(pub, slug, related=(), project=None):
         <span class="pub-tag {pub['type']}">{esc(type_label)}</span></p>
 
       <figure class="pub-figure">
-        <img src="../{esc(pub.get('image',''))}" alt="Figure for {esc(title)}"{size_attrs(pub.get('image',''))} loading="lazy" />
+        <img src="../{esc(pub.get('image',''))}" alt="{esc(pub.get('imageAlt') or 'Figure for ' + title)}"{size_attrs(pub.get('image',''))} loading="lazy" />
       </figure>
 
       <h2>Abstract</h2>
@@ -415,7 +416,7 @@ def build_paper_page(pub, slug, related=(), project=None):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <footer class="footer">&copy; {date.today().year} Eigen Lab &middot; Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -486,14 +487,14 @@ def build_note_page(note):
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="Eigen Lab" />
 
   <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css?v={ASSET_V}" />
   <link rel="stylesheet" href="../publications-style.css?v={ASSET_V}" />
-  <script>(function(){{var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
+  <script>(function(){{var d=document.documentElement,p='charcoal';try{{p=localStorage.getItem('palette')||p;}}catch(e){{}}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');}})();</script>
 
   <script type="application/ld+json">
   {json.dumps(jsonld, ensure_ascii=False, indent=2)}
@@ -509,6 +510,7 @@ def build_note_page(note):
       <a href="../publications.html">Publications</a>
       <a href="../teaching.html">Teaching</a>
       <a href="../people.html">People</a>
+      <a href="../saeed-lotfan.html">Saeed&nbsp;Lotfan</a>
       <a href="../contact.html">Contact</a>
     </div>
     <div class="nav-actions">
@@ -533,7 +535,7 @@ def build_note_page(note):
     </article>
   </main>
 
-  <footer class="footer">&copy; {date.today().year} Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
+  <footer class="footer">&copy; {date.today().year} Eigen Lab &middot; Saeed Lotfan &middot; Gebze Technical University &middot; All rights reserved.</footer>
   <script src="../site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -644,7 +646,7 @@ def inject_publications_html(pubs, slugs):
 
 
 def image_size(rel):
-    """(width, height) of a PNG, JPEG or SVG file, read with the standard library."""
+    """(width, height) of a PNG, JPEG, WebP or SVG file, read with the standard library."""
     path = os.path.join(ROOT, rel)
     try:
         with open(path, "rb") as f:
@@ -653,6 +655,15 @@ def image_size(rel):
         return None
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        kind = head[12:16]
+        if kind == b"VP8X":
+            return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
+        if kind == b"VP8L":
+            b = int.from_bytes(head[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
     if head[:2] == b"\xff\xd8":
         with open(path, "rb") as f:
             data = f.read()

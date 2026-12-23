@@ -101,7 +101,8 @@
     "authors": "Lotfan, S., Dedekoy, D., Bediz, B., and Ciğeroğlu, E.",
     "cite": "Mechanics of Advanced Materials and Structures, 31(16), pp.3651–3665, 2024.",
     "abstract": "This study presents the spectral Chebyshev technique (SCT) for nonlinear vibrations of rotating beams based on a weak formulation. In addition to providing a fast-converging and precise solution for linear vibrations of structures with complex geometry, material, and physics, this method is further advanced to be able to analyze the nonlinear vibration behavior of continuous systems. Rotational motion and material gradation further complicate this nonlinear behavior. Accordingly, the beam is considered to be axially functionally graded (FG) and a model representing the forced nonlinear vibrations of the beam about steady-state equilibrium deformations (SSEDs) is developed. The model includes Coriolis, centrifugal softening, and nonlinear stiffening effects caused by coupling of the axial, chordwise, and flapwise motions, and large amplitude deformations. The integral boundary value problem for the rotating structure is discretized using the SCT and element-wise multiplication definition. As a result, mass, damping, and stiffness matrices, as well as internal nonlinear forcing functions and external forcing vectors, are obtained for a given rotating beam. This formulation provides a general representation of nonlinear strain relations in matrix form and circumvents the complexity rising from obtaining and solving the partial differential equations directly. In addition, nonlinear forcing functions are obtained in matrix form which facilitates the application of harmonic balance method easier to obtain the forced nonlinear response.",
-    "image": "PublicationPage/Rotating FGM Beam.svg",
+    "image": "newsimages/rotating-graded-beam.webp",
+    "imageAlt": "Illustration: a beam on a rotating hub, with its material graded along the length",
     "doi": "https://doi.org/10.1080/15376494.2023.2181472"
   },
 {
@@ -128,7 +129,8 @@
     "authors": "Lotfan, S., Bediz, B.",
     "cite": "Journal of Sound and Vibration, 535, pp.117109, 2022.",
     "abstract": "The steady-state equilibrium deformations (SSEDs) caused by centrifugal force field in rotating blades are not necessarily perturbed disturbances. These deformations can be considered as large amplitude deformations, especially for high values of the rotating speed. Accordingly, in the current study, geometrically nonlinear terms are included in the static analysis under centrifugal forces (SACF) to accurately model the stiffening/softening effects in the vibrations of rotating pre-twisted blades. To this end, by developing a shell model based on first-order shear deformation theory (FSDT), nonlinear and linear integral boundary value problems (IBVPs) governing the SSEDs and vibrations of the blade are obtained, respectively. Multi-mode discretization of these IBVPs is carried out by the spectral Chebyshev technique. The discretization of the nonlinear IBVP results in nonlinear algebraic equations. By solving these equations, nonlinear pre-stressed analysis (NPA) is performed to achieve the SACF. Then, the free vibrations of the rotating pre-twisted blade about the determined equilibrium position is investigated. The numerical results show that the natural frequencies obtained in the presence of the nonlinear terms are extremely lower than those of the linear pre-stressed analysis.",
-    "image": "PublicationPage/Freevib-2022.svg",
+    "image": "newsimages/pretwisted-blades-hub.webp",
+    "imageAlt": "Illustration: three pre-twisted blades on a rotating hub in their first mode",
     "doi": "https://doi.org/10.1016/j.jsv.2022.117109"
   },
 {
@@ -137,7 +139,8 @@
     "authors": "Lotfan, S., Anamagh, M.R., Bediz, B. and Ciğeroğlu, E.",
     "cite": "Nonlinear Dynamics, 107, pp.533-558, 2022.",
     "abstract": "The purpose of the current study was to develop an accurate model to investigate the nonlinear resonances in an axially functionally graded beam rotating with time-dependent speed. To this end, two important features including stiffening and Coriolis effects are modeled based on nonlinear strain relations. Equations governing the axial, chordwise, and flapwise deformations about the determined steady-state equilibrium position are obtained, and the rotating speed variation is considered as a periodic disturbance about this equilibrium condition. Multi-mode discretization of the equations is performed via the spectral Chebyshev approach and the method of multiple scales for gyroscopic systems is employed to study the nonlinear behavior. After determining the required polynomial number based on convergence analysis, results obtained are verified by comparing to those found in literature and numerical simulations. Moreover, the model is validated based on simulations carried out by commercial finite element software. Properties of the functionally graded material and the values of average rotating speed leading to 2:1 internal resonance in the system are found. Time and steady-state responses of the system under primary and parametric resonances caused by the time-dependent rotating speed are investigated when the system is tuned to 2:1 internal resonance. A comprehensive study on the time response, frequency response, and stability behavior shows that the rotating axially functionally graded beam exhibits a complicated nonlinear behavior under the effect of the rotating speed fluctuation frequency, damping coefficient, and properties of the functionally graded material.",
-    "image": "PublicationPage/Rotating FGM Beam.svg",
+    "image": "newsimages/rotating-graded-beam.webp",
+    "imageAlt": "Illustration: a beam on a rotating hub, with its material graded along the length",
     "doi": "https://doi.org/10.1007/s11071-021-07055-1"
   },
 {
@@ -146,7 +149,8 @@
     "authors": "Lotfan, S.",
     "cite": "Mechanical Systems and Signal Processing, 164, pp.108221, 2022.",
     "abstract": "This study establishes a correspondence between the multiple time scales (MTS) method and the nonlinear system identification (NSI) approach to identify nonlinear modal interactions in the large-amplitude vibrations of a coupled dynamical system. The system considered is a beam carrying a mass-spring-damper (MSD) whose parameters are tuned to 3:1 and combination internal resonances among the first vibration modes. The equations governing the transverse vibrations of the beam and the motion of the mass are analyzed via the MTS method, from which the modulation equations, the modal amplitudes, and their stability and bifurcations are obtained, and the energy-exchange mechanisms among the interacting modes are interpreted. In parallel, the vibration response is decomposed into mono-frequency intrinsic mode functions using an advanced empirical mode decomposition with masking signals, so that the modes participating in the internal resonance can be separated without mode mixing. The frequency contents and amplitude variations of these intrinsic mode functions are then compared with the modal amplitudes predicted by the MTS method. The close agreement between the two independent approaches demonstrates that the identification-based framework can reveal the same modal interactions, energy exchanges, and non-stationary behavior obtained from the analytical solution, providing a reliable tool for characterizing internal resonances in coupled continuous systems from their vibration response.",
-    "image": "newsimages/Nonlinear-2021.jpg",
+    "image": "newsimages/beam-with-mass.webp",
+    "imageAlt": "Illustration: a beam carrying a mass, vibrating in its first and third modes together",
     "doi": "https://doi.org/10.1016/j.ymssp.2021.108221"
   },
 {

@@ -96,3 +96,10 @@ Read this file first, then make the edit in its source and finish with the comma
     Principal investigator/Researcher: …"
   - M.Sc. thesis: thesis title; "My master's student **Name** successfully defended…"
 - Links: pages on this site open in the same tab (→); other sites open in a new tab (↗). The CV PDF also opens in a new tab.
+
+## Eigen Lab identity and colour themes
+
+- The home page `index.html` is the lab page (name, motto, four theme tiles, projects, news). Saeed Lotfan's own page (photo, biography, counts, timeline, CV) is `saeed-lotfan.html`; `build_cv.py` reads the CV data from it.
+- Four colour themes (Charcoal, Stone, Copper, Blue) are token sets under `:root[data-palette=...]` in `style.css`. The inline script in each page's `<head>` applies the saved choice (localStorage key `palette`, default Charcoal) before first paint, and `palette.js` (loaded by `site.js`) draws the switch in the header.
+- The 3D pictures in `home/` and the 2021 to 2023 news pictures in `newsimages/` are rendered illustrations, not figures from the papers.
+- `llms.txt` is a short plain-text summary of the site for AI search tools; update it when pages are added or renamed.

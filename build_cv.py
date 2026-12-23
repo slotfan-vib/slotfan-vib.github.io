@@ -3,7 +3,7 @@
 build_cv.py — build cv/Saeed-Lotfan-CV.pdf from the website's own data.
 
 Nothing in the CV is typed here. Each part is read from its source:
-  * name, position, email, profile links, positions, degrees -> index.html
+  * name, position, email, profile links, positions, degrees -> saeed-lotfan.html
   * research interests                                       -> THEMES in site.js
   * funded projects (no budget, no team names)               -> research.html
   * publications                                             -> publications_data.json
@@ -67,9 +67,9 @@ def by_class(cls, doc, what=None):
 
 
 def person():
-    doc = read("index.html")
+    doc = read("saeed-lotfan.html")
     bio = first(r'<div class="bio">(.*?)</header>', doc, "the home page introduction")
-    lines = first(r"</h1>\s*<p>(.*?)</p>", bio, "the position under the name").split("<br>")
+    lines = first(r"</h1>\s*(?:<p class=\"lab-role\">.*?</p>\s*)?<p>(.*?)</p>", bio, "the position under the name").split("<br>")
     links = dict((label, html.unescape(url)) for url, label in
                  re.findall(r'<a href="([^"]+)"[^>]*aria-label="([^"]+)"', bio))
     return {
@@ -81,7 +81,7 @@ def person():
 
 
 def timeline():
-    doc = first(r'<section[^>]*id="timeline"[^>]*>(.*?)</section>', read("index.html"), "the timeline")
+    doc = first(r'<section[^>]*id="timeline"[^>]*>(.*?)</section>', read("saeed-lotfan.html"), "the timeline")
     positions, degrees = [], []
     for entry in some(doc.split('<div class="timeline-badge">')[1:], "timeline entries"):
         place, dept = by_class("institution", entry), by_class("subtext", entry)

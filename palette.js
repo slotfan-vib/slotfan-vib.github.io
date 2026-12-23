@@ -9,14 +9,14 @@
     var p = PALETTES.filter(function (x) { return x[0] === key; })[0] || PALETTES[0];
     root.setAttribute('data-palette', p[0]);
     root.setAttribute('data-theme', p[2]);
-    try { localStorage.setItem('draft-palette', p[0]); localStorage.setItem('theme', p[2]); } catch (e) {}
+    try { localStorage.setItem('palette', p[0]); localStorage.setItem('theme', p[2]); } catch (e) {}
     document.querySelectorAll('.draft-bar button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-p') === p[0] ? 'true' : 'false');
     });
   }
 
   var saved = null;
-  try { saved = localStorage.getItem('draft-palette'); } catch (e) {}
+  try { saved = localStorage.getItem('palette'); } catch (e) {}
 
   function start() {
     document.querySelectorAll('.theme-toggle').forEach(function (b) { b.hidden = true; b.style.display = 'none'; });

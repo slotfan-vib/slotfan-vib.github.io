@@ -20,16 +20,16 @@
   <link rel="alternate" type="application/json" href="https://saeedlotfan.com/publications_data.json" title="Saeed Lotfan publications data" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Publications | Saeed Lotfan" />
+  <meta property="og:title" content="Publications | Eigen Lab" />
   <meta
     property="og:description"
     content="Journal papers, conference papers, talks, and posters by Saeed Lotfan in vibrations, structural dynamics, rotordynamics, and computational mechanics."
   />
   <meta property="og:image" content="https://saeedlotfan.com/profile.jpg" />
   <meta property="og:url" content="https://saeedlotfan.com/publications.html" />
-  <meta property="og:site_name" content="Saeed Lotfan" />
+  <meta property="og:site_name" content="Eigen Lab" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Publications | Saeed Lotfan" />
+  <meta name="twitter:title" content="Publications | Eigen Lab" />
   <meta
     name="twitter:description"
     content="Publications by Saeed Lotfan in nonlinear vibrations, structural dynamics, and computational mechanics."
@@ -39,8 +39,8 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261223za" />
-  <link rel="stylesheet" href="publications-style.css?v=20261223za" />
+  <link rel="stylesheet" href="style.css?v=20261223zb" />
+  <link rel="stylesheet" href="publications-style.css?v=20261223zb" />
 
   <script type="application/ld+json">
   {
@@ -1101,7 +1101,7 @@
   }
 }
   </script>
-  <script>(function(){var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('draft-palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');})();</script>
+  <script>(function(){var d=document.documentElement,p='charcoal';try{p=localStorage.getItem('palette')||p;}catch(e){}d.setAttribute('data-palette',p);d.setAttribute('data-theme',p==='charcoal'?'dark':'light');})();</script>
 </head>
 
 <body>
@@ -1503,7 +1503,7 @@
               ${isLongAbstract ? '<button class="news-more pub-seemore" type="button" aria-expanded="false">Read more</button>' : ''}
             </div>
             <div class="pub-figure">
-              <img src="${safeImage}" alt="Figure for ${safeTitle}" loading="lazy" />
+              <img src="${safeImage}" alt="${pub.imageAlt ? escapeHtml(pub.imageAlt) : 'Figure for ' + safeTitle}" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1669,6 +1669,6 @@
       loadPublications();
     });
   </script>
-  <script src="site.js?v=20261223za" defer></script>
+  <script src="site.js?v=20261223zb" defer></script>
 </body>
 </html>
