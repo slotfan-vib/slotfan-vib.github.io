@@ -82,12 +82,97 @@ PROJECTS = {
 # stays in TeachingMaterials/ and its row on teaching.html is unchanged.
 LECTURE_NOTES = [
     {
+        "slug": "me664-week01-modeling-and-qualitative-dynamics",
+        "title": "Modeling and Qualitative Dynamics",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 1",
+        "topics": "nonlinear forces, scaling, phase portraits, energy and stability",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture01-modeling-and-qualitative-dynamics.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 1). These lecture notes introduce nonlinear oscillators and their qualitative dynamics: linear and nonlinear restoring forces, geometric nonlinearity and other sources of nonlinearity, loss of superposition, nondimensionalization, the energy integral and phase portraits of conservative systems, centers and saddles, hardening and softening springs, the simple pendulum and its separatrix, stability of equilibria from the potential, the bead on a rotating hoop, and linearization at an equilibrium. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week02-conservative-oscillations-and-perturbation",
+        "title": "Conservative Oscillations and Perturbation",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 2",
+        "topics": "backbone curves, secular terms, Lindstedt–Poincaré and multiple scales",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture02-conservative-oscillations-and-perturbation.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 2). These lecture notes cover free vibration of conservative nonlinear oscillators: the exact period and the backbone curve for a cubic spring and the pendulum, the straightforward expansion and its secular terms, the Lindstedt–Poincaré method, nonlinear inertia, springs with quadratic and cubic stiffness, and the method of multiple scales with a comparison of the two methods. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week03-multiple-scales-and-averaging",
+        "title": "Damped Oscillations: Multiple Scales and Averaging",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 3",
+        "topics": "damped motion in the phase plane, slow amplitude and phase for three damping laws",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture03-multiple-scales-and-averaging.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 3). These lecture notes cover free vibration of damped nonlinear oscillators: damping and the energy rate in the phase plane, the damped double well, negative damping, the method of multiple scales with linear damping and a general small force, the damped cubic spring, the method of averaging, quadratic damping and dry friction, and identification of the damping law from a free decay. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week04-self-excited-oscillations-and-limit-cycles",
+        "title": "Self-Excited Oscillations and Limit Cycles",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 4",
+        "topics": "negative damping, amplitude selection, stability of limit cycles and the Hopf bifurcation",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture04-self-excited-oscillations-and-limit-cycles.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 4). These lecture notes cover self-excited oscillations: energy input and negative damping, the block on a moving belt, the van der Pol oscillator, amplitude selection from the slow equations and the energy balance over one cycle, orbital stability of limit cycles, strong self-excitation, and supercritical and subcritical Hopf bifurcations with hysteresis. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week05-forced-primary-resonance",
+        "title": "Forced Primary Resonance",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 5",
+        "topics": "modulation equations, frequency response, jumps and hysteresis, forced self-excited oscillators",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture05-forced-primary-resonance.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 5). These lecture notes cover the primary resonance of weakly nonlinear oscillators: ordering of the small terms, modulation equations for amplitude and phase, hardening and softening frequency response, stability of steady responses, jumps, hysteresis and multistability, the critical force and passage through resonance, combined quadratic and cubic stiffness, and frequency locking and quenching of forced self-excited oscillators. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week06-secondary-and-combination-resonances",
+        "title": "Secondary and Combination Resonances",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 6",
+        "topics": "superharmonic, subharmonic and combination resonances under hard excitation",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture06-secondary-and-combination-resonances.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 6). These lecture notes cover resonances away from the natural frequency under hard excitation: forced and free parts of the response, the terms that resonate, superharmonic resonance and its frequency response, existence of the subharmonic response and its coexistence with the forced response, and combination resonances under two-frequency excitation, including quadratic nonlinearity. Worked examples, exercises and answers are included.",
+    },
+    {
+        "slug": "me664-week07-parametric-excitation-and-floquet-theory",
+        "title": "Parametric Excitation and Floquet Theory",
+        "authors": ["Lotfan, Saeed"],
+        "date": "2026/12/26",
+        "institution": "Gebze Technical University",
+        "number": "ME 664 Lecture Notes, Week 7",
+        "topics": "Mathieu equation, instability tongues, saturation and the stability of periodic responses",
+        "course": "ME 664 Nonlinear Oscillations",
+        "pdf": "TeachingMaterials/ME664/lecture07-parametric-excitation-and-floquet-theory.pdf",
+        "abstract": "Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 7). These lecture notes cover parametric excitation and the stability of periodic motion: the pendulum on a vibrating pivot, the Mathieu equation, the monodromy matrix and Floquet multipliers, principal parametric resonance, instability tongues and the stability chart, nonlinear saturation, the variational equation for periodic responses, the upright pendulum, and dynamic buckling under a pulsating axial load. Worked examples, exercises and answers are included.",
+    },
+    {
         "slug": "me664-week08-harmonic-balance-fundamentals",
         "title": "Harmonic Balance Fundamentals",
         "authors": ["Lotfan, Saeed"],
         "date": "2026/12/10",
         "institution": "Gebze Technical University",
         "number": "ME 664 Lecture Notes, Week 8",
+        "topics": "periodic response, force equilibrium and harmonic convergence",
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture08-harmonic-balance-fundamentals.pdf",
         "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 8). "
@@ -105,6 +190,7 @@ LECTURE_NOTES = [
         "date": "2026/12/15",
         "institution": "Gebze Technical University",
         "number": "ME 664 Lecture Notes, Week 9",
+        "topics": "force sampling, Newton iteration, continuation and verification",
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture09-computational-harmonic-balance.pdf",
         "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 9). "
@@ -122,6 +208,7 @@ LECTURE_NOTES = [
         "date": "2026/12/23",
         "institution": "Gebze Technical University",
         "number": "ME 664 Lecture Notes, Week 10",
+        "topics": "modal coordinates, internal resonance and energy exchange",
         "course": "ME 664 Nonlinear Oscillations",
         "pdf": "TeachingMaterials/ME664/lecture10-coupled-nonlinear-oscillators.pdf",
         "abstract": ("Course material for ME 664 Nonlinear Oscillations at Gebze Technical University (Week 10). "
@@ -466,6 +553,8 @@ def build_note_page(note):
     abstract_html = f"\n      <h2>Abstract</h2>\n      <p>{esc(abstract)}</p>\n" if abstract else ""
     if abstract:
         desc = abstract[:155].rsplit(" ", 1)[0] + "…"
+    if note.get("topics"):
+        desc = f"{title}: {note['topics']}. {note['number']}, {note['institution']}."
     shown_authors = ", ".join(" ".join(reversed(a.split(", ", 1))) for a in note["authors"])
 
     def author_node(name):
@@ -479,7 +568,7 @@ def build_note_page(note):
     crumb = short_crumb(title)
     jsonld = {
         "@context": "https://schema.org",
-        "@type": "Report",
+        "@type": ["Report", "LearningResource"],
         "name": title,
         "headline": title,
         "author": [author_node(a) for a in note["authors"]],
@@ -487,6 +576,8 @@ def build_note_page(note):
         "datePublished": note["date"].replace("/", "-"),
         "publisher": {"@type": "CollegeOrUniversity", "name": note["institution"]},
         "learningResourceType": "Lecture notes",
+        "inLanguage": "en",
+        "isAccessibleForFree": True,
         **({"abstract": abstract, "description": abstract} if abstract else {}),
         "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": pdf_url},
         "url": url,

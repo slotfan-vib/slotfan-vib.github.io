@@ -15,6 +15,21 @@ Research themes: nonlinear vibrations; rotating blades and rotors; waves in stru
 - [Teaching](https://saeedlotfan.com/teaching.html): courses, lecture slides, and lecture notes
 - [Contact](https://saeedlotfan.com/contact.html)
 
+## Lecture notes: ME 664 Nonlinear Oscillations
+
+Written by Saeed Lotfan for the graduate course at Gebze Technical University. Each page has an abstract and the full PDF.
+
+- [Week 1: Modeling and Qualitative Dynamics](https://saeedlotfan.com/notes/me664-week01-modeling-and-qualitative-dynamics.html)
+- [Week 2: Conservative Oscillations and Perturbation](https://saeedlotfan.com/notes/me664-week02-conservative-oscillations-and-perturbation.html)
+- [Week 3: Damped Oscillations: Multiple Scales and Averaging](https://saeedlotfan.com/notes/me664-week03-multiple-scales-and-averaging.html)
+- [Week 4: Self-Excited Oscillations and Limit Cycles](https://saeedlotfan.com/notes/me664-week04-self-excited-oscillations-and-limit-cycles.html)
+- [Week 5: Forced Primary Resonance](https://saeedlotfan.com/notes/me664-week05-forced-primary-resonance.html)
+- [Week 6: Secondary and Combination Resonances](https://saeedlotfan.com/notes/me664-week06-secondary-and-combination-resonances.html)
+- [Week 7: Parametric Excitation and Floquet Theory](https://saeedlotfan.com/notes/me664-week07-parametric-excitation-and-floquet-theory.html)
+- [Week 8: Harmonic Balance Fundamentals](https://saeedlotfan.com/notes/me664-week08-harmonic-balance-fundamentals.html)
+- [Week 9: Computational Harmonic Balance](https://saeedlotfan.com/notes/me664-week09-computational-harmonic-balance.html)
+- [Week 10: Coupled Nonlinear Oscillators](https://saeedlotfan.com/notes/me664-week10-coupled-nonlinear-oscillators.html)
+
 ## Machine-readable
 
 - [Sitemap](https://saeedlotfan.com/sitemap.xml)
