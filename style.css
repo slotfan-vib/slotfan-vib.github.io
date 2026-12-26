@@ -1540,16 +1540,15 @@ html.pv-lock { overflow: hidden; }
   .bio p { max-width: none; }
   .social-icons { justify-content: center; }
   .about-section { text-align: left; }
-  .news-item {
-    grid-template-columns: minmax(0, 1fr) 64px; grid-template-areas: 'meta thumb' 'title thumb' 'desc desc' 'actions actions';
-    column-gap: 14px; row-gap: 0; align-items: start; padding: 16px 16px 12px;
-  }
-  .news-content { display: contents; }
-  .news-meta { grid-area: meta; }
-  .news-title { grid-area: title; font-size: 0.98rem; }
-  .news-desc { grid-area: desc; margin-top: 2px; }
-  .news-actions { grid-area: actions; margin-top: 6px; }
-  .news-thumbnail { grid-area: thumb; width: 64px; height: 64px; padding: 3px; }
+  /* Phones: the picture sits top right and the title and text flow around and under it.
+     The picture comes after the text in the page, so a floated spacer keeps its place. */
+  .news-item { display: block; position: relative; padding: 16px 16px 12px; }
+  .news-content::before { content: ''; float: right; width: 120px; height: 80px; margin: 0 0 8px 14px; }
+  .news-content:only-child::before { content: none; }
+  .news-title { font-size: 0.98rem; }
+  .news-desc { margin-top: 2px; clear: both; }
+  .news-actions { margin-top: 6px; }
+  .news-thumbnail { position: absolute; top: 16px; right: 16px; width: 120px; height: 80px; padding: 0; border: 0; background: none; border-radius: 8px; }
   .section-divider { margin: 36px 0; }
   .home-intro-panel { margin-bottom: 40px; }
   .contact-grid, .contact-paths { grid-template-columns: 1fr; }
