@@ -1541,7 +1541,7 @@ html.pv-lock { overflow: hidden; }
   .social-icons { justify-content: center; }
   .about-section { text-align: left; }
   .news-item {
-    grid-template-columns: minmax(0, 1fr) 64px; grid-template-areas: 'meta thumb' 'title thumb' 'desc desc' 'actions actions';
+    grid-template-columns: minmax(0, 1fr) 120px; grid-template-areas: 'meta thumb' 'title thumb' 'desc desc' 'actions actions';
     column-gap: 14px; row-gap: 0; align-items: start; padding: 16px 16px 12px;
   }
   .news-content { display: contents; }
@@ -1549,7 +1549,7 @@ html.pv-lock { overflow: hidden; }
   .news-title { grid-area: title; font-size: 0.98rem; }
   .news-desc { grid-area: desc; margin-top: 2px; }
   .news-actions { grid-area: actions; margin-top: 6px; }
-  .news-thumbnail { grid-area: thumb; width: 64px; height: 64px; padding: 3px; }
+  .news-thumbnail { grid-area: thumb; width: 120px; height: 80px; padding: 0; border: 0; background: none; border-radius: 8px; }
   .section-divider { margin: 36px 0; }
   .home-intro-panel { margin-bottom: 40px; }
   .contact-grid, .contact-paths { grid-template-columns: 1fr; }
