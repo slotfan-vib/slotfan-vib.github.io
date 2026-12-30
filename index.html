@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261226b">
+  <link rel="stylesheet" href="style.css?v=20261230e">
 
   <script type="application/ld+json">
   {
@@ -115,7 +115,6 @@
         <div class="lab-slides-stage">
           <div class="lab-slide is-on" data-caption="Blade vibration modes"><img class="lab-img set-heat" src="home/hero-heat.webp" alt="A pre-twisted blade vibrating in one of its modes" width="1680" height="991" decoding="async"><img class="lab-img set-copper" src="home/hero-copper.webp" alt="A pre-twisted blade vibrating in one of its modes" width="1680" height="991" decoding="async" loading="lazy"></div>
           <div class="lab-slide" data-caption="Nonlinear vibrations"><img class="lab-img set-heat" data-src="home/frf-heat-lg.webp" alt="Frequency-response curves that bend over as the forcing increases" width="1600" height="987" decoding="async"><img class="lab-img set-copper" data-src="home/frf-copper-lg.webp" alt="Frequency-response curves that bend over as the forcing increases" width="1600" height="986" decoding="async"></div>
-          <div class="lab-slide" data-caption="Rotating blades and rotors"><img class="lab-img set-heat" data-src="home/blisk-heat-lg.webp" alt="Bladed disk vibrating in a nodal-diameter mode" width="1600" height="1146" decoding="async"><img class="lab-img set-copper" data-src="home/blisk-copper-lg.webp" alt="Bladed disk vibrating in a nodal-diameter mode" width="1600" height="1146" decoding="async"></div>
           <div class="lab-slide" data-caption="Waves in structures"><img class="lab-img set-heat" data-src="home/waves-heat-lg.webp" alt="Waves in a plate that stop at a periodic row of resonators" width="1600" height="1146" decoding="async"><img class="lab-img set-copper" data-src="home/waves-copper-lg.webp" alt="Waves in a plate that stop at a periodic row of resonators" width="1600" height="1146" decoding="async"></div>
           <div class="lab-slide" data-caption="Inverse problems and sensing"><img class="lab-img set-heat" data-src="home/sensing-heat-lg.webp" alt="Deformed plate with a few strain sensors" width="1600" height="1146" decoding="async"><img class="lab-img set-copper" data-src="home/sensing-copper-lg.webp" alt="Deformed plate with a few strain sensors" width="1600" height="1146" decoding="async"></div>
         </div>
@@ -132,10 +131,6 @@
           <h3>Nonlinear vibrations</h3>
         </article>
         <article class="lab-card">
-          <div class="lab-card-pic"><img class="lab-img set-heat" src="home/blisk-heat.webp" alt="Bladed disk vibrating in a nodal-diameter mode" width="960" height="688" decoding="async" loading="lazy"><img class="lab-img set-copper" src="home/blisk-copper.webp" alt="Bladed disk vibrating in a nodal-diameter mode" width="960" height="688" decoding="async" loading="lazy"></div>
-          <h3>Rotating blades and rotors</h3>
-        </article>
-        <article class="lab-card">
           <div class="lab-card-pic"><img class="lab-img set-heat" src="home/waves-heat.webp" alt="Waves in a plate that stop at a periodic row of resonators" width="960" height="586" decoding="async" loading="lazy"><img class="lab-img set-copper" src="home/waves-copper.webp" alt="Waves in a plate that stop at a periodic row of resonators" width="960" height="586" decoding="async" loading="lazy"></div>
           <h3>Waves in structures</h3>
         </article>
@@ -146,8 +141,73 @@
       </div>
     </section>
 
+    <!-- ========================= Highlights ========================= -->
+    <!-- A short, hand-picked slideshow from the news. Add one: copy an <li>. The jet engine slide stays first, then newest to oldest. Picture 3:2, 1280 px wide, in home/. -->
+    <section aria-labelledby="highlights-heading" id="highlights" class="lab-section">
+      <p class="eyebrow"><span class="idx">02</span> From the news</p>
+      <h2 id="highlights-heading">Highlights</h2>
+      <div class="hl" data-highlights role="group" aria-roledescription="carousel" aria-labelledby="highlights-heading">
+        <ul class="hl-track">
+          <li class="hl-slide">
+            <div class="hl-pic"><img src="home/highlight-jet-engine.webp" alt="The eight members of the Gök Vatan team holding their engine model in front of a jet engine fan" width="1280" height="853" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Students">Student project</span><time class="news-date" datetime="2024-11">Nov 2024</time></p>
+              <h3>Third place in the Jet Engine Design Competition</h3>
+              <p>Our student team Gök Vatan placed third in the competition organized with TEI – TUSAŞ Engine Industries and TEKNOFEST.</p>
+            </div>
+          </li>
+          <li class="hl-slide">
+            <div class="hl-pic"><img src="newsimages/LayerwiseSEM-CompStruct-2026.svg" alt="Schematic of the periodic sandwich beam modelled layer by layer with spectral elements" width="300" height="200" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Journal">Journal paper</span><time class="news-date" datetime="2026-11">Nov 2026</time></p>
+              <h3>New paper accepted in Composite Structures</h3>
+              <p>Layerwise spectral element method for band-gap analysis in periodic polymeric sandwich structures.</p>
+              <a class="news-link" href="papers/layerwise-spectral-element-method-with-frequency-dependent-material-identificati.html">About the paper<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="hl-slide">
+            <div class="hl-pic"><img src="home/highlight-graduation-project.webp" alt="Four students holding their certificates and Saeed Lotfan beside the project poster on wave propagation in periodic sandwich structures" width="1280" height="853" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Students">Student project</span><time class="news-date" datetime="2026-06">Jun 2026</time></p>
+              <h3>Graduation project on wave propagation exhibited</h3>
+              <p>Hüseyin Aydın’s group presented their graduation project on periodic sandwich structures and received TÜBİTAK 2209-A certificates.</p>
+              <a class="news-link" href="people.html#ug-heading">Our students<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="hl-slide">
+            <div class="hl-pic"><img class="is-whole" src="home/highlight-tubitak-2209.webp" alt="TÜBİTAK 2209-A and 2209-B student project announcement" width="1280" height="609" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Students">Student project</span><time class="news-date" datetime="2026-05">May 2026</time></p>
+              <h3>Three student projects funded by TÜBİTAK 2209-A and 2209-B</h3>
+              <p>Eight undergraduate students from our group received support for their own research projects.</p>
+              <a class="news-link" href="people.html#ug-heading">Our students<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="hl-slide">
+            <div class="hl-pic"><img src="newsimages/PhononicSandwich-Project-2026.svg" alt="Schematic of the phononic sandwich structure studied in the TÜBİTAK 1001 project" width="300" height="200" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Project">Funded project</span><time class="news-date" datetime="2026-02">Feb 2026</time></p>
+              <h3>TÜBİTAK 1001 project on phononic sandwich structures accepted</h3>
+              <p>Design and 4D printing of structures with tunable band gaps, 2026–2029. Principal investigator: Dr. B. Bediz (Sabancı University).</p>
+              <a class="news-link" href="research.html#project-phononic">View project<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+          <li class="hl-slide">
+            <div class="hl-pic"><img src="home/highlight-spaghetti-bridge.webp" alt="Students of the Statics course standing behind their spaghetti bridges" width="1280" height="853" decoding="async" loading="lazy"></div>
+            <div class="hl-text">
+              <p class="news-meta"><span class="pub-tag Students">Student project</span><time class="news-date" datetime="2024-12">Dec 2024</time></p>
+              <h3>Spaghetti Bridge Competition in ME 231 Statics</h3>
+              <p>Students designed and built bridges from only spaghetti and glue, aiming for the highest load-to-weight ratio.</p>
+              <a class="news-link" href="teaching.html#me231">ME 231 course<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </li>
+        </ul>
+        <div class="hl-ctl" hidden></div>
+      </div>
+    </section>
+
     <section aria-labelledby="projects-heading" id="projects" class="lab-section">
-      <p class="eyebrow"><span class="idx">02</span> Funded work</p>
+      <p class="eyebrow"><span class="idx">03</span> Funded work</p>
       <h2 id="projects-heading">Research Projects</h2>
       <a class="lab-row" href="research.html#project-phononic"><span class="lab-row-a is-on">Ongoing</span><span class="lab-row-b">TÜBİTAK 1001, 2026–2029</span><span class="lab-row-t">Design and Fabrication of Phononic Sandwich Composite Structures</span></a>
       <a class="lab-row" href="projects/rotating-blades.html"><span class="lab-row-a">Completed</span><span class="lab-row-b">TÜBİTAK 1001, 2023–2025</span><span class="lab-row-t">Dynamics of Rotating Blades</span></a>
@@ -156,7 +216,7 @@
     <!-- ========================= Collaborators ========================= -->
     <!-- Add a lab: copy one <li>. Ask the lab first. Logo unaltered, on its own white plate. -->
     <section aria-labelledby="collaborators-heading" id="collaborators" class="lab-section">
-      <p class="eyebrow"><span class="idx">03</span> Joint work</p>
+      <p class="eyebrow"><span class="idx">04</span> Joint work</p>
       <h2 id="collaborators-heading">Collaborators</h2>
       <ul class="collab-list">
         <li>
@@ -170,7 +230,7 @@
     <hr class="section-divider">
 
     <section aria-labelledby="news-heading" id="news">
-      <p class="eyebrow"><span class="idx">04</span> Latest</p>
+      <p class="eyebrow"><span class="idx">05</span> Latest</p>
       <h2 id="news-heading">News</h2>
 
       <div class="news-list" id="news-list">
@@ -262,6 +322,19 @@
             </div>
           </div>
           <img src="newsimages/ShapeSensing-ECCM22-2026.svg" alt="Schematic of shape sensing of a composite plate from strain sensors" class="news-thumbnail" width="164" height="108" decoding="async" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div class="news-content">
+            <p class="news-meta"><span class="pub-tag Students">Student project</span><time class="news-date" datetime="2026-06">Jun 2026</time></p>
+            <h3 class="news-title">Graduation project exhibited: Wave Propagation Analysis in Periodic Sandwich Structures</h3>
+            <p class="news-desc">Our undergraduate students <strong>Hüseyin Aydın</strong>, <strong>Emir Mert Polat</strong>, <strong>Barış Mutlu</strong> and <strong>Tuğberk Buğra Çatay</strong> presented their graduation project, funded by TÜBİTAK 2209-A, at the Undergraduate Graduation Projects Exhibition of the Department of Mechanical Engineering, Gebze Technical University, on 4 June 2026, and received certificates of achievement for it. Congratulations!</p>
+            <div class="news-actions">
+              <a class="news-link" href="people.html#ug-heading">Our students<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <button class="news-more" type="button" aria-expanded="false" hidden>Read more</button>
+            </div>
+          </div>
+          <img src="newsimages/GraduationProject-2026.jpg" alt="Four students holding their certificates and Saeed Lotfan beside the project poster on wave propagation in periodic sandwich structures" class="news-thumbnail" width="164" height="108" decoding="async" loading="lazy">
         </article>
 
         <article class="news-item">
@@ -377,7 +450,7 @@
               <button class="news-more" type="button" aria-expanded="false" hidden>Read more</button>
             </div>
           </div>
-          <img src="newsimages/GokVatan-2024.jpg" alt="Jet Engine Design Competition" class="news-thumbnail" width="164" height="108" decoding="async" loading="lazy">
+          <img src="newsimages/GokVatan-2024.jpg" alt="The Gök Vatan team holding their engine model in front of a jet engine fan" class="news-thumbnail" width="164" height="108" decoding="async" loading="lazy">
         </article>
 
         <article class="news-item">
@@ -481,6 +554,6 @@
     &copy; 2026 Eigen Lab · Saeed Lotfan · Gebze Technical University · All rights reserved.
   </footer>
 
-  <script src="site.js?v=20261226b" defer></script>
+  <script src="site.js?v=20261230e" defer></script>
 </body>
 </html>
