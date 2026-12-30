@@ -342,7 +342,7 @@
   var track = box.querySelector('.hl-track'), ctl = box.querySelector('.hl-ctl'), n = track.children.length;
   if (n < 2) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var playing = !reduce && 'IntersectionObserver' in window, seen = false, over = false, timer = null, DELAY = 6000;
+  var playing = !reduce && 'IntersectionObserver' in window, seen = !('IntersectionObserver' in window), over = false, timer = null, DELAY = 6000;
   function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   ctl.innerHTML = '<button type="button" class="prev" aria-label="Previous highlight">' + icon('M15 5l-7 7 7 7') + '</button>' +
     '<span class="hl-count"></span><button type="button" class="next" aria-label="Next highlight">' + icon('M9 5l7 7-7 7') + '</button><button type="button" class="play"></button>';
@@ -369,6 +369,6 @@
   track.addEventListener('mouseleave', function () { over = false; plan(); });
   track.addEventListener('focusin', stop);
   document.addEventListener('visibilitychange', plan);
-  if (playing) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }, { threshold: 0.5 }).observe(track);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }, { threshold: 0.5 }).observe(track);
   ctl.hidden = false; paint();
 })();
