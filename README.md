@@ -102,7 +102,7 @@ Read this file first, then make the edit in its source and finish with the comma
 
 ## Eigen Lab identity and colour themes
 
-- The home page `index.html` is the lab page (name, motto, three theme tiles, highlights, projects, collaborators, news). Saeed Lotfan's own page (photo, biography, counts, timeline, CV) is `saeed-lotfan.html`; `build_cv.py` reads the CV data from it.
+- The home page `index.html` is the lab page (name, motto, three theme tiles, highlights, projects, collaborations, news). Saeed Lotfan's own page (photo, biography, counts, timeline, CV) is `saeed-lotfan.html`; `build_cv.py` reads the CV data from it.
 - Four colour themes (Charcoal, Stone, Copper, Blue) are token sets under `:root[data-palette=...]` in `style.css`. The inline script in each page's `<head>` applies the saved choice (localStorage key `palette`, default Charcoal) before first paint, and `palette.js` (loaded by `site.js`) draws the "Colors" menu in the header.
 - The 3D pictures in `home/` are rendered illustrations. The 2021 to 2023 news pictures are schematics, flat SVG drawings in the same style as the motion cueing picture; none are figures from the papers.
 - `llms.txt` is a short plain-text summary of the site for AI search tools; update it when pages are added or renamed.
