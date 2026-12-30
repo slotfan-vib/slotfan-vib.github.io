@@ -1336,7 +1336,11 @@ html.pv-lock { overflow: hidden; }
 
 .people-grid { display: grid; gap: 16px; }
 .people-grid.is-featured { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
-.people-grid.is-compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+/* Flex, not grid: whatever the number of students, an incomplete last row sits in the middle. */
+.people-grid.is-compact { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; }
+.people-grid.is-compact > .person-card { flex: 0 0 calc((100% - 16px * (var(--cols) - 1)) / var(--cols)); min-width: 0; }
+@media (max-width: 1047px) { .people-grid.is-compact { --cols: 2; } }
+@media (max-width: 711px) { .people-grid.is-compact { --cols: 1; } }
 
 .person-card {
   display: flex; align-items: flex-start; gap: 18px;
