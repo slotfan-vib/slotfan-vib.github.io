@@ -69,6 +69,8 @@ Read this file first, then make the edit in its source and finish with the comma
   produced it. Add its search notes to `papers_seo.json`. Run `build_seo.py`. Add a news card on the home page if wanted.
 - **A news card:** copy one `<article class="news-item">` on `index.html`, newest first. Follow the
   wording patterns below. The "Show all news (N)" count updates itself.
+- **A home highlight:** copy one `<li class="hl-slide">` in the Highlights section of `index.html` (own short title and one
+  sentence; the full story stays in its news card). Picture 3:2, about 1280 px wide, WebP, in `home/`. Keep it to five or six.
 - **A student:** copy one `person-card` on `people.html` into the right group. Run `build_seo.py`.
 - **A funded project:** copy a `project-card` on `research.html`; add a news card. If it gets a story page,
   add it to `PROJECTS` and `STATIC_PAGES` in `build_seo.py`. Run `build_seo.py`.
@@ -100,7 +102,7 @@ Read this file first, then make the edit in its source and finish with the comma
 
 ## Eigen Lab identity and colour themes
 
-- The home page `index.html` is the lab page (name, motto, four theme tiles, projects, news). Saeed Lotfan's own page (photo, biography, counts, timeline, CV) is `saeed-lotfan.html`; `build_cv.py` reads the CV data from it.
-- Four colour themes (Charcoal, Stone, Copper, Blue) are token sets under `:root[data-palette=...]` in `style.css`. The inline script in each page's `<head>` applies the saved choice (localStorage key `palette`, default Charcoal) before first paint, and `palette.js` (loaded by `site.js`) draws the switch in the header.
+- The home page `index.html` is the lab page (name, motto, three theme tiles, highlights, projects, collaborators, news). Saeed Lotfan's own page (photo, biography, counts, timeline, CV) is `saeed-lotfan.html`; `build_cv.py` reads the CV data from it.
+- Four colour themes (Charcoal, Stone, Copper, Blue) are token sets under `:root[data-palette=...]` in `style.css`. The inline script in each page's `<head>` applies the saved choice (localStorage key `palette`, default Charcoal) before first paint, and `palette.js` (loaded by `site.js`) draws the "Colors" menu in the header.
 - The 3D pictures in `home/` are rendered illustrations. The 2021 to 2023 news pictures are schematics, flat SVG drawings in the same style as the motion cueing picture; none are figures from the papers.
 - `llms.txt` is a short plain-text summary of the site for AI search tools; update it when pages are added or renamed.

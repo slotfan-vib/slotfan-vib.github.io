@@ -282,11 +282,11 @@
   var me = document.querySelector('script[src*="site.js"]');
   if (!me) return;
   var s = document.createElement('script');
-  s.src = me.getAttribute('src').replace(/site\.js.*$/, 'palette.js?v=20261223zq');
+  s.src = me.getAttribute('src').replace('site.js', 'palette.js');   // same ?v= as site.js
   document.head.appendChild(s);
 })();
 
-/* Home hero: fade between the five pictures. Auto-advance stops on hover, on focus,
+/* Home hero: fade between the pictures. Auto-advance stops on hover, on focus,
    when the tab is hidden, with the pause button, and for reduced-motion visitors. */
 (function () {
   var fig = document.querySelector('[data-slides]');
@@ -332,4 +332,43 @@
   bar.hidden = false; paint();
   function begin() { slides.forEach(load); schedule(); }   /* fetch the later pictures once the page itself has loaded */
   if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin);
+})();
+
+/* Home highlights: the list scrolls and swipes by itself; this adds previous/next, a counter
+   and a slow advance (only while on screen; it ends once the visitor takes over). */
+(function () {
+  var box = document.querySelector('[data-highlights]');
+  if (!box) return;
+  var track = box.querySelector('.hl-track'), ctl = box.querySelector('.hl-ctl'), n = track.children.length;
+  if (n < 2) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing = !reduce && 'IntersectionObserver' in window, seen = false, over = false, timer = null, DELAY = 6000;
+  function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  ctl.innerHTML = '<button type="button" class="prev" aria-label="Previous highlight">' + icon('M15 5l-7 7 7 7') + '</button>' +
+    '<span class="hl-count"></span><button type="button" class="next" aria-label="Next highlight">' + icon('M9 5l7 7-7 7') + '</button><button type="button" class="play"></button>';
+  var count = ctl.querySelector('.hl-count'), pp = ctl.querySelector('.play');
+  function at() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function paint() {
+    count.textContent = (at() + 1) + ' / ' + n;
+    pp.innerHTML = icon(playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
+    pp.setAttribute('aria-label', playing ? 'Pause the highlights' : 'Play the highlights');
+  }
+  function go(i) { track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+  function plan() {
+    clearTimeout(timer);
+    if (playing && seen && !over && !document.hidden) timer = setTimeout(function () { go(at() + 1); plan(); }, DELAY);
+  }
+  function stop() { playing = false; paint(); plan(); }
+  ctl.querySelector('.prev').addEventListener('click', function () { stop(); go(at() - 1); });
+  ctl.querySelector('.next').addEventListener('click', function () { stop(); go(at() + 1); });
+  pp.addEventListener('click', function () { playing = !playing; paint(); plan(); });
+  track.addEventListener('scroll', paint, { passive: true });
+  track.addEventListener('touchstart', stop, { passive: true });
+  track.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+  track.addEventListener('mouseenter', function () { over = true; plan(); });
+  track.addEventListener('mouseleave', function () { over = false; plan(); });
+  track.addEventListener('focusin', stop);
+  document.addEventListener('visibilitychange', plan);
+  if (playing) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }, { threshold: 0.5 }).observe(track);
+  ctl.hidden = false; paint();
 })();
