@@ -342,7 +342,7 @@
   var track = box.querySelector('.hl-track'), ctl = box.querySelector('.hl-ctl'), n = track.children.length;
   if (n < 2) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var playing = !reduce && 'IntersectionObserver' in window, seen = !('IntersectionObserver' in window), over = false, timer = null, DELAY = 6000;
+  var playing = !reduce && 'IntersectionObserver' in window, seen = !('IntersectionObserver' in window), over = false, timer = null, DELAY = 8000;
   function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   ctl.innerHTML = '<button type="button" class="prev" aria-label="Previous highlight">' + icon('M15 5l-7 7 7 7') + '</button>' +
     '<span class="hl-count"></span><button type="button" class="next" aria-label="Next highlight">' + icon('M9 5l7 7-7 7') + '</button><button type="button" class="play"></button>';
@@ -353,7 +353,14 @@
     pp.innerHTML = icon(playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
     pp.setAttribute('aria-label', playing ? 'Pause the highlights' : 'Play the highlights');
   }
-  function go(i) { track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+  function go(i) {
+    var k = (i + n) % n, left = k * track.clientWidth;
+    if (reduce) { track.scrollTo({ left: left, behavior: 'auto' }); return; }
+    if (Math.abs(k - at()) < 2) { track.scrollTo({ left: left, behavior: 'smooth' }); return; }
+    /* From the last slide to the first (or back): fade across instead of racing past the others. */
+    track.classList.add('is-jumping');
+    setTimeout(function () { track.scrollTo({ left: left, behavior: 'instant' }); track.classList.remove('is-jumping'); }, 220);
+  }
   function plan() {
     clearTimeout(timer);
     if (playing && seen && !over && !document.hidden) timer = setTimeout(function () { go(at() + 1); plan(); }, DELAY);
