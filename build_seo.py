@@ -36,6 +36,9 @@ TODAY = date.today().isoformat()
 
 # ORCID iD, e.g. "0000-0002-1825-0097". Leave "" to omit ORCID markup.
 ORCID = "0000-0001-8616-2120"
+# One address and id for Saeed everywhere: the home page is the lab, not the person
+PROFILE = f"{SITE}/saeed-lotfan.html"
+PERSON_ID = f"{PROFILE}#person"
 
 # Cache-busting version for shared CSS/JS. Bump it whenever style.css,
 # site.js or teaching.js change; running this script writes it into every page.
@@ -389,7 +392,8 @@ def build_paper_page(pub, slug, related=(), project=None):
             node = {"@type": "Person", "name": f"{given} {family}",
                     "givenName": given, "familyName": family, "alternateName": name}
         if ORCID and name.lower().startswith("lotfan"):
-            node["url"] = f"{SITE}/"
+            node["@id"] = PERSON_ID
+            node["url"] = PROFILE
             node["identifier"] = f"https://orcid.org/{ORCID}"
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
@@ -560,7 +564,8 @@ def build_note_page(note):
     def author_node(name):
         node = {"@type": "Person", "name": " ".join(reversed(name.split(", ", 1)))}
         if ORCID and name.lower().startswith("lotfan"):
-            node["url"] = f"{SITE}/"
+            node["@id"] = PERSON_ID
+            node["url"] = PROFILE
             node["identifier"] = f"https://orcid.org/{ORCID}"
             node["sameAs"] = f"https://orcid.org/{ORCID}"
         return node
@@ -699,8 +704,9 @@ def build_itemlist_jsonld(pubs, slugs):
 
     author = {
         "@type": "Person",
+        "@id": PERSON_ID,
         "name": "Saeed Lotfan",
-        "url": f"{SITE}/",
+        "url": PROFILE,
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Gebze Technical University"},
     }
     if ORCID:
@@ -710,7 +716,7 @@ def build_itemlist_jsonld(pubs, slugs):
     data = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Publications | Saeed Lotfan",
+        "name": "Publications | Eigen Lab",
         "url": f"{SITE}/publications.html",
         "description": "Publications by Saeed Lotfan in nonlinear vibrations, structural "
         "dynamics, computational mechanics, rotordynamics, reduced-order modeling, "
