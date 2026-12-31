@@ -1361,6 +1361,7 @@ html.pv-lock { overflow: hidden; }
 .person-role { margin: 0 0 10px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 .person-year { color: var(--muted); font-variant-numeric: tabular-nums; }
 .person-year::before { content: '·'; margin: 0 0.5em; }
+.person-coadvised { margin: -4px 0 10px; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
 .person-topic { margin: 0 0 12px; font-size: 0.87rem; line-height: 1.55; color: var(--ink-2); }
 .person-topic-label {
   display: block; margin-bottom: 2px;
@@ -1421,6 +1422,7 @@ html.pv-lock { overflow: hidden; }
   .is-featured .person-photo { width: 72px; height: 72px; }
   .person-name, .is-featured .person-name { padding-right: 34px; font-size: 1rem; }
   .person-role { margin-bottom: 6px; }
+  .person-coadvised { margin: -2px 0 6px; }
   .person-topic, .is-featured .person-topic { margin: 0; font-size: 0.86rem; }
   .person-topic-label { display: inline; margin: 0 6px 0 0; }
   /* LinkedIn collapses to a 44px icon button in the card corner */
