@@ -72,6 +72,7 @@ Read this file first, then make the edit in its source and finish with the comma
 - **A home highlight:** copy one `<li class="hl-slide">` in the Highlights section of `index.html` (own short title and one
   sentence; the full story stays in its news card). Picture 3:2, about 1280 px wide, WebP, in `home/`. Keep it to five or six.
 - **A student:** copy one `person-card` on `people.html` into the right group. Run `build_seo.py`.
+  Co-advised with another university: same card and group, plus a `person-coadvised` line ("METU, co-advised with" / "Prof./Dr. Name"; short university name so the box stays low). News card only if Saeed asks for one.
 - **A funded project:** copy a `project-card` on `research.html`; add a news card. If it gets a story page,
   add it to `PROJECTS` and `STATIC_PAGES` in `build_seo.py`. Run `build_seo.py`.
 - **A lecture PDF:** compress it, name it like the others (e.g. `lecture07-topic-words.pdf`) in the course
